@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navy-50 text-navy-900 antialiased font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold;
+  }
+  input, textarea, select {
+    @apply font-body focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow duration-200;
+  }
+}
+
+@layer components {
+  /* ───────── Buttons ───────── */
+  .btn {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-button font-semibold text-sm tracking-wide transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500;
+  }
+  .btn-primary {
+    @apply bg-primary-500 text-white hover:bg-primary-600 active:bg-primary-700 shadow-sm hover:shadow-md;
+  }
+  .btn-secondary {
+    @apply bg-navy-100 text-navy-700 hover:bg-navy-200 active:bg-navy-300 focus-visible:ring-navy-400;
+  }
+  .btn-outline {
+    @apply border-2 border-primary-500 text-primary-600 hover:bg-primary-50 active:bg-primary-100;
+  }
+  .btn-danger {
+    @apply bg-error text-white hover:bg-red-600 active:bg-red-700 focus-visible:ring-red-500;
+  }
+  .btn-ghost {
+    @apply text-navy-600 hover:bg-navy-100 active:bg-navy-200;
+  }
+
+  /* ───────── Cards ───────── */
+  .card {
+    @apply bg-white rounded-card shadow-card hover:shadow-card-hover transition-shadow duration-300 overflow-hidden;
+  }
+
+  /* ───────── Inputs ───────── */
+  .input-field {
+    @apply w-full px-4 py-2.5 border border-navy-200 rounded-button bg-white text-navy-900 placeholder-navy-400 transition-all duration-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20;
+  }
+  .label {
+    @apply block text-sm font-medium text-navy-700 mb-1.5;
+  }
+
+  /* ───────── Badges ───────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide;
+  }
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  .badge-error {
+    @apply bg-red-100 text-red-800;
+  }
+  .badge-info {
+    @apply bg-primary-100 text-primary-800;
+  }
+  .badge-neutral {
+    @apply bg-navy-100 text-navy-700;
+  }
+
+  /* ───────── Skeleton / Loading ───────── */
+  .skeleton {
+    @apply bg-gradient-to-r from-navy-100 via-navy-200 to-navy-100 bg-[length:200%_100%] animate-shimmer rounded-button;
+  }
+
+  /* ───────── Page Headers ───────── */
+  .page-header {
+    @apply mb-8;
+  }
+  .page-header h2 {
+    @apply text-2xl font-bold leading-7 text-navy-900 sm:truncate sm:text-3xl sm:tracking-tight;
+  }
+  .page-header p {
+    @apply mt-1 text-sm text-navy-500;
+  }
+
+  /* ───────── Modals ───────── */
+  .modal-overlay {
+    @apply fixed inset-0 bg-navy-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in;
+  }
+  .modal-content {
+    @apply bg-white rounded-card shadow-modal p-6 max-w-md w-full animate-slide-up;
+  }
+}
+
+/* ───────── Custom Scrollbar ───────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: theme('colors.navy.50');
+}
+::-webkit-scrollbar-thumb {
+  background: theme('colors.navy.300');
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.navy.400');
+}
+
+/* ───────── Date Picker ───────── */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: 0.2s;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* ───────── Screen Reader Only ───────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
