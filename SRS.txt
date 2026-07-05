@@ -1,0 +1,14066 @@
+SOFTWARE REQUIREMENTS SPECIFICATION
+(SRS)
+Project Name
+( TurfBook Pro )
+
+Organization :
+GMG Software Solution
+Date:
+26/06/2026
+Documentation Status:
+Final
+
+Chapter 1 – Project Overview
+Document Information
+Field
+
+Value
+
+Document
+Name
+
+Software Requirements Specification (SRS)
+
+Project Name
+
+TurfBook Pro
+
+Project Type
+
+Sports Turf Booking SaaS Platform
+
+Version
+
+1.0
+
+Status
+
+Draft – Pending Review
+
+Document
+Owner
+
+Product & Solution Architecture
+
+Target Release
+
+Version 1.0
+
+Intended
+Audience
+
+Client, Product Owner, Business Analyst, UI/UX Designer, Software
+Architects, Developers, QA Engineers
+
+1.1 Purpose
+This Software Requirements Specification (SRS) defines the complete business and functional
+requirements of TurfBook Pro, a centralized sports turf booking platform.
+The primary purpose of this document is to establish a single source of truth for all stakeholders
+before software development begins.
+This document defines:
+•
+
+Business objectives
+
+•
+
+Project scope
+
+•
+
+Product vision
+
+•
+
+User categories
+
+•
+
+Business processes
+
+•
+
+Functional requirements
+
+•
+
+Non-functional requirements
+
+•
+
+Business rules
+
+•
+
+Acceptance criteria
+
+Every feature implemented within the application shall originate from a documented
+requirement contained in this specification.
+No feature shall be implemented outside the scope of this document unless approved through
+the project's formal change management process.
+
+1.2 Project Overview
+TurfBook Pro is a centralized web-based sports turf booking platform that enables customers to
+discover, reserve and pay for sports turf bookings through a unified digital ecosystem.
+The platform connects three primary stakeholders:
+•
+
+Customers
+
+•
+
+Turf Owners
+
+•
+
+Super Administrators
+
+Customers can search available sports facilities, check real-time slot availability, complete
+secure online payments, manage bookings and submit verified reviews.
+Turf Owners can manage their business through a dedicated dashboard that allows them to
+manage turf information, pricing, operating hours, bookings and customer engagement.
+Super Administrators operate the platform by managing owner approvals, promotional
+campaigns, referral programs, wallet policies, platform configuration, announcements and
+business analytics.
+Version 1.0 will initially operate within a single city. However, the overall solution shall be
+architected to support future expansion into multiple cities without requiring significant
+architectural redesign.
+
+1.3 Business Objectives
+The primary business objectives of TurfBook Pro are divided into three stakeholder groups.
+
+1.3.1 Customer Objectives
+The platform shall enable customers to:
+•
+
+Discover sports turfs within the supported city.
+
+•
+
+View real-time slot availability.
+
+•
+
+Complete bookings through a simple workflow.
+
+•
+
+Perform secure online payments.
+
+•
+
+View current and historical bookings.
+
+•
+
+Receive booking confirmations and notifications.
+
+•
+
+Earn promotional rewards and wallet credits.
+
+•
+
+Submit verified reviews after completed bookings.
+
+1.3.2 Turf Owner Objectives
+The platform shall enable turf owners to:
+•
+
+Register their business.
+
+•
+
+Complete the onboarding and approval process.
+
+•
+
+Manage one or more sports turfs.
+
+•
+
+Configure pricing and operating schedules.
+
+•
+
+Monitor bookings.
+
+•
+
+Respond to customer reviews.
+
+•
+
+View operational insights related to their business.
+
+1.3.3 Platform Objectives
+The platform shall:
+•
+
+Centralize sports turf management.
+
+•
+
+Standardize the booking lifecycle.
+
+•
+
+Reduce manual operational effort.
+
+•
+
+Support configurable promotions.
+
+•
+
+Provide administrative control over platform operations.
+
+•
+
+Generate business analytics for informed decision-making.
+
+•
+
+Support long-term business scalability.
+
+1.4 Project Scope
+1.4.1 Functional Scope
+Version 1.0 includes the following functional areas.
+Customer
+•
+
+Account Registration
+
+•
+
+Authentication
+
+•
+
+Turf Discovery
+
+•
+
+Turf Search
+
+•
+
+Turf Details
+
+•
+
+Slot Selection
+
+•
+
+Booking Management
+
+•
+
+Online Payment
+
+•
+
+Booking History
+
+•
+
+Wallet
+
+•
+
+Promotions
+
+•
+
+Notifications
+
+•
+
+Review Management
+
+Turf Owner
+•
+
+Registration
+
+•
+
+KYC Submission
+
+•
+
+Turf Management
+
+•
+
+Pricing Management
+
+•
+
+Working Hours Management
+
+•
+
+Booking Management
+
+•
+
+Review Management
+
+Super Administrator
+•
+
+Owner Approval
+
+•
+
+Promotion Management
+
+•
+
+Referral Management
+
+•
+
+Booking Reward Management
+
+•
+
+Coupon Management
+
+•
+
+Wallet Rule Configuration
+
+•
+
+Platform Settings
+
+•
+
+Announcement Management
+
+•
+
+Analytics Dashboard
+
+•
+
+Audit Monitoring
+
+Core Platform Services
+•
+
+Booking Engine
+
+•
+
+Slot Engine
+
+•
+
+Payment Processing
+
+•
+
+Promotion Engine
+
+•
+
+Wallet Engine
+
+•
+
+Notification Engine
+
+•
+
+Analytics Engine
+
+1.4.2 Non-Functional Scope
+The system shall be designed to satisfy the following quality attributes:
+•
+
+Security
+
+•
+
+Scalability
+
+•
+
+Availability
+
+•
+
+Reliability
+
+•
+
+Maintainability
+
+•
+
+Performance
+
+•
+
+Auditability
+
+•
+
+Configurability
+
+Detailed non-functional requirements are defined in Chapter 5.
+
+1.5 Out of Scope (Version 1)
+The following capabilities are intentionally excluded from the initial production release.
+•
+
+Native Android Application
+
+•
+
+Native iOS Application
+
+•
+
+AI-based Turf Recommendations
+
+•
+
+Dynamic AI Pricing
+
+•
+
+Subscription Plans
+
+•
+
+Multi-language Support
+
+•
+
+White Label Deployment
+
+•
+
+Sports Equipment Marketplace
+
+•
+
+Live Customer Chat
+
+These features may be considered for future product releases.
+
+1.6 Target Users
+User Category
+
+Description
+
+Customer
+
+Books sports turf slots and manages personal bookings.
+
+Turf Owner
+
+Manages sports facilities and booking operations.
+
+Super Administrator Governs and operates the entire platform.
+
+1.7 Business Vision
+The long-term vision of TurfBook Pro is to become a scalable Software-as-a-Service (SaaS)
+platform for sports facility management.
+The platform shall prioritize:
+•
+
+Configuration-driven business management
+
+•
+
+Operational automation
+
+•
+
+Maintainability
+
+•
+
+Scalability
+
+•
+
+Security
+
+•
+
+Business transparency
+
+The architecture shall support business expansion without requiring major application redesign.
+
+1.8 Product Principles
+The following principles govern all future development activities.
+
+PR-001 Configuration over Hardcoding
+Business rules shall be configurable through administrative interfaces wherever practical.
+Examples include:
+•
+
+Promotions
+
+•
+
+Referral Programs
+
+•
+
+Booking Rewards
+
+•
+
+Wallet Rules
+
+•
+
+Platform Settings
+
+PR-002 Security by Design
+Security shall be integrated into every architectural layer rather than added as a postdevelopment activity.
+
+PR-003 Scalability
+The architecture shall support future business growth while minimizing structural changes.
+
+PR-004 Maintainability
+Each functional module shall remain independently maintainable while integrating consistently
+with the overall platform.
+
+PR-005 Auditability
+Critical business events shall be recorded to provide operational traceability and accountability.
+
+PR-006 Automation
+Operational processes should be automated wherever practical to reduce manual
+administrative effort.
+
+1.9 Success Criteria
+The project shall be considered successful when the following objectives are achieved.
+
+Business Success
+•
+
+Customers successfully complete online bookings.
+
+•
+
+Turf owners independently manage business operations.
+
+•
+
+Promotions are configurable without software modifications.
+
+•
+
+Administrative operations remain centralized.
+
+Technical Success
+•
+
+Double booking is prevented.
+
+•
+
+Payment verification is reliable.
+
+•
+
+Slot availability remains consistent.
+
+•
+
+System performance satisfies defined operational targets.
+
+Operational Success
+•
+
+Administrative configuration changes require no code modifications.
+
+•
+
+Expansion to additional cities requires only configuration and operational onboarding.
+
+Quality Success
+•
+
+Architecture review is approved.
+
+•
+
+Documentation remains complete and traceable.
+
+•
+
+Critical security issues are eliminated before production.
+
+•
+
+System satisfies predefined quality standards.
+
+1.10 Assumptions
+The following assumptions apply to Version 1.0.
+•
+
+Operations initially target a single city.
+
+•
+
+Users have reliable internet connectivity.
+
+•
+
+Customers possess a valid mobile number.
+
+•
+
+Payment gateway services remain operational.
+
+•
+
+Turf owners complete the required onboarding process.
+
+1.11 Constraints
+The following constraints apply to Version 1.0.
+•
+
+Initial deployment supports only one operational city.
+
+•
+
+Platform is delivered as a responsive web application.
+
+•
+
+Online payments shall be processed through the selected payment gateway.
+
+•
+
+Platform behavior shall comply with documented business rules.
+
+1.12 References
+The following references were considered while defining the project scope and requirements.
+•
+
+Client Requirement Document
+
+•
+
+Firebase Documentation
+
+•
+
+Razorpay Integration Documentation
+
+•
+
+Google Maps Platform Documentation
+
+•
+
+Internal Architecture Decision Records (ADR)
+
+1.13 Chapter Acceptance Criteria
+This chapter shall be considered complete when:
+•
+
+Project objectives are clearly defined.
+
+•
+
+Business scope is approved.
+
+•
+
+Included and excluded functionality is documented.
+
+•
+
+Product principles are accepted.
+
+•
+
+Business vision is agreed upon by stakeholders.
+
+Chapter 2 – Business Process & User Journeys
+Section A – Customer Business Processes
+BP-AUTH-001 – Customer Registration
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-AUTH-001
+
+Process Name
+
+Customer Registration
+
+Domain
+
+Authentication
+
+Module
+
+Customer Authentication
+
+Primary Actor
+
+Customer
+
+Supporting
+Actors
+
+Authentication Service, OTP Service, User Management Service, Notification
+Service
+
+Priority
+
+Critical
+
+Frequency
+
+High
+
+Automation
+Level
+
+Fully Automated
+
+Process Owner
+
+Authentication Service
+
+Status
+
+Draft (Review Pending)
+
+2. Purpose
+The Customer Registration process enables a new user to securely create an account on the
+TurfBook Pro platform using mobile number verification.
+The objective of this process is to establish a verified digital identity before allowing access to
+booking, wallet, promotions, reviews and other platform services.
+The registration process shall minimize onboarding friction while ensuring security, uniqueness
+of user identity and future maintainability.
+
+3. Business Goal
+This process aims to:
+•
+
+Provide a fast and simple onboarding experience.
+
+•
+
+Ensure every customer account is linked to a verified mobile number.
+
+•
+
+Prevent duplicate customer accounts.
+
+•
+
+Create a trusted identity for future bookings, payments, referrals and wallet
+transactions.
+
+•
+
+Reduce fraudulent registrations through OTP verification.
+
+4. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+Authentication Service
+
+•
+
+OTP Service Provider
+
+•
+
+User Management Service
+
+•
+
+Notification Service
+
+5. Trigger
+The process begins when a visitor selects "Continue with Mobile Number" from the
+application's authentication screen.
+
+6. Preconditions
+The following conditions must be satisfied before this process can begin:
+•
+
+The application is available.
+
+•
+
+Internet connectivity is available.
+
+•
+
+The OTP provider is operational.
+
+•
+
+The customer has a valid mobile number capable of receiving OTP messages.
+
+7. Main Workflow
+Step 1
+
+Customer opens the application.
+↓
+Step 2
+Customer selects Continue with Mobile Number.
+↓
+Step 3
+Customer enters a valid mobile number.
+↓
+Step 4
+The system validates the mobile number format.
+↓
+Step 5
+If validation succeeds, an OTP is generated.
+↓
+Step 6
+The OTP is sent to the customer's mobile number.
+↓
+Step 7
+Customer enters the received OTP.
+↓
+Step 8
+The system verifies the OTP.
+↓
+Step 9
+If the mobile number does not already exist, a new customer account is created.
+If the mobile number already exists, the existing customer account is retrieved.
+↓
+Step 10
+The customer's profile is initialized with default platform settings.
+↓
+Step 11
+
+The customer is authenticated and redirected to the application home page.
+↓
+Process Completed
+
+8. Alternative Workflows
+AW-001 — Existing Customer
+If the entered mobile number already belongs to an existing account:
+•
+
+No new account shall be created.
+
+•
+
+The existing account shall be authenticated after successful OTP verification.
+
+AW-002 — OTP Resend
+If the customer does not receive the OTP:
+•
+
+Customer selects Resend OTP.
+
+•
+
+The system validates resend eligibility.
+
+•
+
+A new OTP is generated.
+
+•
+
+Previous OTP becomes invalid.
+
+•
+
+The new OTP is delivered.
+
+9. Exception Workflows
+EX-001 — Invalid Mobile Number
+If the mobile number format is invalid:
+•
+
+Registration shall not proceed.
+
+•
+
+Validation error shall be displayed.
+
+EX-002 — Incorrect OTP
+If the entered OTP is incorrect:
+•
+
+Verification fails.
+
+•
+
+Remaining attempts are reduced.
+
+•
+
+Customer may retry until the configured attempt limit is reached.
+
+EX-003 — OTP Expired
+
+If the OTP expires before verification:
+•
+
+Verification fails.
+
+•
+
+Customer must request a new OTP.
+
+EX-004 — OTP Service Failure
+If the OTP service is unavailable:
+•
+
+Registration is suspended.
+
+•
+
+Customer receives an informative error message.
+
+•
+
+No account shall be created.
+
+EX-005 — Network Failure
+If network connectivity is lost during registration:
+•
+
+Current operation shall terminate safely.
+
+•
+
+Customer may restart the registration process.
+
+10. Business Rules
+Rule ID
+
+Business Rule
+
+BRULE-AUTH001
+
+One verified mobile number shall be associated with only one customer
+account.
+
+BRULE-AUTH002
+
+Account creation shall occur only after successful OTP verification.
+
+BRULE-AUTH003
+
+Duplicate customer accounts shall never be created for the same verified
+mobile number.
+
+BRULE-AUTH004
+
+OTP validity duration shall be configurable through platform settings.
+
+BRULE-AUTH005
+
+Maximum OTP verification attempts shall be configurable.
+
+BRULE-AUTH006
+
+OTP resend cooldown shall be configurable.
+
+11. Postconditions
+Upon successful completion:
+
+•
+
+Customer account exists.
+
+•
+
+Mobile number is verified.
+
+•
+
+Customer profile is initialized.
+
+•
+
+Customer is authenticated.
+
+•
+
+Customer session begins.
+
+•
+
+Registration activity is recorded for auditing purposes.
+
+12. Success Criteria
+The process shall be considered successful when:
+•
+
+Mobile number is successfully verified.
+
+•
+
+Customer account is available.
+
+•
+
+Authentication is completed.
+
+•
+
+Customer reaches the home page without manual intervention.
+
+13. Risks & Failure Scenarios
+The system shall safely handle the following situations:
+•
+
+Delayed OTP delivery.
+
+•
+
+OTP provider outage.
+
+•
+
+Incorrect OTP entry.
+
+•
+
+OTP expiration.
+
+•
+
+Network interruption.
+
+•
+
+Multiple OTP requests.
+
+•
+
+Duplicate registration attempts.
+
+•
+
+Simultaneous registration requests using the same mobile number.
+
+•
+
+Customer closes the application during verification.
+
+14. Related Business Requirements
+Requirement ID Description
+BR-AUTH-001
+
+Customer Registration
+
+BR-AUTH-002
+
+Customer Authentication
+
+15. Future Enhancements
+The following enhancements are outside Version 1 but supported by the architecture:
+•
+
+Google Sign-In.
+
+•
+
+Apple Sign-In.
+
+•
+
+Email-based Registration.
+
+•
+
+Social Authentication.
+
+•
+
+Multi-Factor Authentication (MFA).
+
+•
+
+Trusted Device Recognition.
+
+16. Business Process Flow (BPMN Style)
+Start
+│
+▼
+Open Application
+│
+▼
+Select Continue with Mobile Number
+│
+▼
+Enter Mobile Number
+│
+▼
+Validate Mobile Number
+│
+▼
+Generate OTP
+│
+▼
+Send OTP
+│
+▼
+Enter OTP
+│
+▼
+OTP Verified?
+│
+┌──────┴───────┐
+│
+│
+Yes
+No
+│
+│
+▼
+▼
+
+Create/Retrieve Show Error
+Account
+Retry
+│
+▼
+Initialize Profile
+│
+▼
+Authenticate User
+│
+▼
+Redirect to Home
+│
+▼
+End
+
+17. Sequence Flow
+Customer
+│
+▼
+Frontend
+│
+▼
+Authentication Service
+│
+▼
+OTP Provider
+│
+▼
+Authentication Service
+│
+▼
+User Management Service
+│
+▼
+Customer Profile Created / Retrieved
+│
+▼
+Frontend
+│
+▼
+Home Screen
+
+18. Cross References
+
+Artifact
+
+Reference
+
+Business Requirement BR-AUTH-001
+Functional Requirement FR-AUTH-001 (Chapter 4)
+Module
+
+Authentication
+
+Test Case
+
+TC-AUTH-001 (Testing Document)
+
+19. Quality Checklist
+Item
+Business Goal Defined
+Workflow Complete
+Alternative Flows Covered
+Exception Flows Covered
+Business Rules Defined
+Risks Documented
+Future Scalability Considered
+Cross References Added
+
+Status
+
+Chapter 2 – Business Process & User Journeys
+Section A – Customer Business Processes
+BP-AUTH-002 – Customer Authentication (Unified Login
+Flow)
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-AUTH-002
+
+Process Name
+
+Customer Authentication (Unified Login Flow)
+
+Domain
+
+Authentication
+
+Module
+
+Customer Authentication
+
+Primary Actor
+
+Customer
+
+Supporting Actors Authentication Service, OTP Service, Session Management Service
+Priority
+
+Critical
+
+Frequency
+
+Very High
+
+Automation Level Fully Automated
+Process Owner
+
+Authentication Service
+
+Status
+
+Draft (Review Pending)
+
+2. Purpose
+The Customer Authentication process securely verifies the identity of a customer before
+granting access to protected platform resources.
+The system shall use a unified authentication flow where the same mobile number and OTP
+process supports both new customer registration and existing customer login, ensuring a
+simple and consistent user experience.
+
+3. Business Goal
+
+This process aims to:
+•
+
+Provide secure customer authentication.
+
+•
+
+Eliminate separate Login and Register workflows.
+
+•
+
+Reduce user onboarding friction.
+
+•
+
+Prevent unauthorized platform access.
+
+•
+
+Maintain secure user sessions.
+
+4. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+Authentication Service
+
+•
+
+OTP Service Provider
+
+•
+
+Session Management Service
+
+•
+
+User Management Service
+
+5. Trigger
+The process begins when a customer enters a mobile number and requests OTP verification.
+
+6. Preconditions
+The following conditions shall exist before authentication begins:
+•
+
+Customer has internet connectivity.
+
+•
+
+Authentication service is available.
+
+•
+
+OTP service is operational.
+
+•
+
+Mobile number is valid.
+
+7. Main Workflow
+Step 1
+Customer opens the application.
+↓
+Step 2
+
+Customer enters the registered mobile number.
+↓
+Step 3
+System validates the number format.
+↓
+Step 4
+OTP is generated.
+↓
+Step 5
+OTP is delivered to the customer's mobile number.
+↓
+Step 6
+Customer enters the OTP.
+↓
+Step 7
+System validates the OTP.
+↓
+Step 8
+System searches for an existing customer account.
+↓
+Step 9
+If an account exists:
+•
+
+Customer identity is verified.
+
+•
+
+A secure authenticated session is created.
+
+↓
+Step 10
+Customer is redirected to the home screen.
+↓
+Process Completed
+
+8. Alternative Workflows
+
+AW-001 – New Customer
+If no customer account exists for the verified mobile number:
+•
+
+Registration process (BP-AUTH-001) is executed.
+
+•
+
+Customer is authenticated after successful account creation.
+
+AW-002 – Session Already Active
+If a valid authenticated session already exists:
+•
+
+Customer skips OTP verification.
+
+•
+
+Customer is redirected directly to the application.
+
+(Applicable only when session validity rules permit.)
+
+9. Exception Workflows
+EX-001 – Invalid OTP
+Authentication fails.
+Customer may retry within configured limits.
+
+EX-002 – Expired OTP
+OTP expires before verification.
+Customer requests a new OTP.
+
+EX-003 – Authentication Service Failure
+Authentication cannot proceed.
+Customer receives an error message.
+
+EX-004 – User Account Disabled
+If the customer account is disabled by Super Admin:
+Authentication is denied.
+Customer is informed that access is restricted.
+
+EX-005 – Too Many Failed Attempts
+If the configured attempt limit is exceeded:
+
+Authentication is temporarily blocked according to platform security policy.
+
+10. Business Rules
+Rule ID
+
+Business Rule
+
+BRULE-AUTH-007 Successful OTP verification is mandatory before authentication.
+BRULE-AUTH-008 Authentication shall create only one active session per supported policy.
+BRULE-AUTH-009 Disabled customer accounts cannot access protected resources.
+BRULE-AUTH-010 Failed authentication attempts shall be monitored for security purposes.
+BRULE-AUTH-011 Session duration shall be configurable through platform settings.
+
+11. Postconditions
+After successful authentication:
+•
+
+Customer identity is verified.
+
+•
+
+Secure session is established.
+
+•
+
+Customer gains access to authorized platform features.
+
+•
+
+Authentication event is recorded for audit purposes.
+
+12. Success Criteria
+The authentication process is considered successful when:
+•
+
+Customer identity is verified.
+
+•
+
+Authorized session is established.
+
+•
+
+Home screen loads successfully.
+
+13. Risks & Failure Scenarios
+The system shall safely handle:
+•
+
+Expired OTP.
+
+•
+
+Multiple failed authentication attempts.
+
+•
+
+Network interruption.
+
+•
+
+OTP delivery failure.
+
+•
+
+Session timeout.
+
+•
+
+Disabled customer accounts.
+
+•
+
+Simultaneous login requests.
+
+14. Related Business Requirements
+Requirement ID Description
+BR-AUTH-002
+
+Customer Authentication
+
+BR-AUTH-003
+
+Session Management
+
+15. Future Enhancements
+Future versions may support:
+•
+
+Biometric Authentication.
+
+•
+
+Passkey Authentication.
+
+•
+
+Trusted Device Login.
+
+•
+
+Google Sign-In.
+
+•
+
+Apple Sign-In.
+
+•
+
+Multi-Factor Authentication (MFA).
+
+16. Business Process Flow (BPMN Style)
+Start
+│
+▼
+Enter Mobile Number
+│
+▼
+Generate OTP
+│
+▼
+Send OTP
+│
+▼
+Enter OTP
+│
+▼
+OTP Verified?
+│
+┌──────┴────────┐
+│
+│
+
+Yes
+No
+│
+│
+▼
+▼
+Account Exists? Retry
+│
+┌──────┴──────────┐
+│
+│
+Yes
+No
+│
+│
+▼
+▼
+Login User Execute Registration
+│
+│
+└────────┬────────┘
+▼
+Create Session
+│
+▼
+Home Screen
+│
+▼
+End
+
+17. Sequence Flow
+Customer
+│
+▼
+Frontend
+│
+▼
+Authentication Service
+│
+▼
+OTP Provider
+│
+▼
+Authentication Service
+│
+▼
+User Management Service
+│
+▼
+Session Management Service
+│
+▼
+Frontend
+│
+
+▼
+Home Screen
+
+18. Cross References
+Artifact
+
+Reference
+
+Business Requirement BR-AUTH-002
+Functional Requirement FR-AUTH-002 (Chapter 4)
+Module
+
+Authentication
+
+Test Case
+
+TC-AUTH-002 (Testing Document)
+
+19. Quality Checklist
+Item
+Business Goal Defined
+Authentication Flow Complete
+Alternative Flows Covered
+Exception Flows Covered
+Security Rules Defined
+Risks Documented
+Scalability Considered
+Cross References Added
+
+Status
+
+Chapter 2 – Business Process & User Journeys
+Section A – Customer Business Processes
+BP-AUTH-003 – Customer Profile Initialization
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-AUTH-003
+
+Process Name
+
+Customer Profile Initialization
+
+Domain
+
+Authentication
+
+Module
+
+Customer Profile
+
+Primary Actor
+
+Customer
+
+Supporting Actors User Management Service, Settings Service
+Priority
+
+High
+
+Frequency
+
+Once Per Customer
+
+Automation Level Fully Automated
+Process Owner
+
+User Management Service
+
+Status
+
+Draft (Review Pending)
+
+2. Purpose
+The Customer Profile Initialization process automatically creates and prepares a customer's
+default profile immediately after successful account creation.
+The objective is to ensure that every customer account starts with a complete and valid system
+profile without requiring manual configuration.
+
+3. Business Goal
+This process aims to:
+•
+
+Create a standard customer profile.
+
+•
+
+Apply platform default settings.
+
+•
+
+Prepare the customer for future bookings.
+
+•
+
+Ensure profile consistency across all users.
+
+•
+
+Eliminate incomplete account records.
+
+4. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+User Management Service
+
+•
+
+Platform Settings Service
+
+•
+
+Notification Service
+
+5. Trigger
+The process starts immediately after successful completion of BP-AUTH-001 (Customer
+Registration).
+
+6. Preconditions
+The following conditions must exist before profile initialization begins:
+•
+
+Customer registration has been completed successfully.
+
+•
+
+Mobile number has been verified.
+
+•
+
+Customer account has been created.
+
+•
+
+Default platform configuration is available.
+
+7. Main Workflow
+Step 1
+Registration completes successfully.
+↓
+Step 2
+System creates the customer profile.
+↓
+Step 3
+Default customer preferences are applied.
+
+↓
+Step 4
+Customer wallet is initialized with zero balance.
+↓
+Step 5
+Customer booking statistics are initialized.
+↓
+Step 6
+Customer promotion eligibility is initialized.
+↓
+Step 7
+Customer notification preferences are initialized using platform defaults.
+↓
+Step 8
+Customer profile is marked as Active.
+↓
+Step 9
+Customer is redirected to the application home screen.
+↓
+Process Completed
+
+8. Alternative Workflows
+AW-001 – Existing Customer
+If the customer profile already exists:
+•
+
+Initialization is skipped.
+
+•
+
+Existing profile is loaded.
+
+AW-002 – Optional Profile Completion
+Customer may later add:
+•
+
+Full Name
+
+•
+
+Profile Photo
+
+•
+
+Gender (Optional)
+
+•
+
+Date of Birth (Optional)
+
+These details are not mandatory for account creation.
+
+9. Exception Workflows
+EX-001 – Profile Creation Failure
+If profile creation fails:
+•
+
+Customer account remains inactive until initialization completes successfully.
+
+•
+
+Error is logged for administrative review.
+
+EX-002 – Default Settings Unavailable
+If platform defaults cannot be loaded:
+•
+
+System applies predefined fallback defaults.
+
+•
+
+Incident is recorded.
+
+EX-003 – Database Write Failure
+If profile data cannot be stored:
+•
+
+Registration process is rolled back or marked incomplete according to system recovery
+policy.
+
+•
+
+Customer is informed to retry later.
+
+10. Business Rules
+Rule ID
+
+Business Rule
+
+BRULE-AUTH012
+
+Every customer account shall have exactly one customer profile.
+
+BRULE-AUTH013
+
+Default settings shall be automatically applied during profile creation.
+
+BRULE-AUTH014
+
+Wallet shall be initialized with a zero balance.
+
+BRULE-AUTH015
+
+Customer profile shall remain active until manually disabled by Super
+Admin.
+
+Rule ID
+
+Business Rule
+
+BRULE-AUTH016
+
+Optional profile information shall not block account usage.
+
+11. Postconditions
+After successful completion:
+•
+
+Customer profile exists.
+
+•
+
+Wallet is initialized.
+
+•
+
+Booking statistics are initialized.
+
+•
+
+Notification preferences are available.
+
+•
+
+Customer account is fully operational.
+
+12. Success Criteria
+The process shall be considered successful when:
+•
+
+Customer profile is created successfully.
+
+•
+
+Default settings are applied.
+
+•
+
+Customer can immediately access all permitted platform features.
+
+13. Risks & Failure Scenarios
+The system shall safely handle:
+•
+
+Partial profile creation.
+
+•
+
+Database write failures.
+
+•
+
+Missing default configuration.
+
+•
+
+Duplicate initialization requests.
+
+•
+
+Network interruption during initialization.
+
+14. Related Business Requirements
+Requirement ID Description
+BR-AUTH-004
+
+Customer Profile Initialization
+
+BR-WALLET-001
+
+Wallet Initialization
+
+Requirement ID Description
+BR-SETTINGS-001 Default Platform Settings
+
+15. Future Enhancements
+Future versions may support:
+•
+
+Profile completion progress indicator.
+
+•
+
+Multiple profile avatars.
+
+•
+
+Social profile synchronization.
+
+•
+
+Preferred sports selection.
+
+•
+
+Favorite turfs.
+
+•
+
+Language preferences.
+
+16. Business Process Flow (BPMN Style)
+Start
+│
+▼
+Registration Successful
+│
+▼
+Create Customer Profile
+│
+▼
+Apply Default Settings
+│
+▼
+Initialize Wallet
+│
+▼
+Initialize Statistics
+│
+▼
+Initialize Notification Preferences
+│
+▼
+Activate Profile
+│
+▼
+Redirect to Home
+│
+▼
+End
+
+17. Sequence Flow
+Registration Service
+│
+▼
+User Management Service
+│
+▼
+Settings Service
+│
+▼
+Wallet Service
+│
+▼
+Notification Service
+│
+▼
+Customer Profile Ready
+
+18. Cross References
+Artifact
+
+Reference
+
+Business Requirement BR-AUTH-004
+Functional Requirement FR-AUTH-003 (Chapter 4)
+Module
+
+Customer Profile
+
+Test Case
+
+TC-AUTH-003 (Testing Document)
+
+19. Quality Checklist
+Item
+Business Goal Defined
+Workflow Complete
+Alternative Flows Covered
+Exception Flows Covered
+Business Rules Defined
+Risks Documented
+
+Status
+
+Item
+Future Scalability Considered
+Cross References Added
+
+Status
+
+Chapter 2 – Business Process & User Journeys
+Section A – Customer Business Processes
+BP-TURF-001 – Turf Discovery
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-TURF-001
+
+Process Name
+
+Turf Discovery
+
+Domain
+
+Turf Discovery
+
+Module
+
+Customer Application
+
+Primary Actor
+
+Customer
+
+Supporting Actors Search Service, City Management Service, Turf Management Service
+Priority
+
+Critical
+
+Frequency
+
+Very High
+
+Automation Level Fully Automated
+Process Owner
+
+Turf Discovery Service
+
+Status
+
+Draft (Review Pending)
+
+2. Purpose
+The Turf Discovery process enables customers to discover sports turfs that are available within
+the currently supported service area.
+The system shall display only approved and active turfs belonging to cities where the platform is
+operational.
+The objective is to provide a fast, reliable and location-aware browsing experience while
+preventing customers from viewing unavailable services.
+
+3. Business Goal
+This process aims to:
+•
+
+Display available turfs within the supported city.
+
+•
+
+Prevent customers from attempting bookings in unsupported locations.
+
+•
+
+Provide a simple browsing experience.
+
+•
+
+Improve booking conversion by presenting relevant turf information.
+
+•
+
+Support future multi-city expansion without changing the user experience.
+
+4. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+City Management Service
+
+•
+
+Turf Discovery Service
+
+•
+
+Search Service
+
+•
+
+Media Service
+
+5. Trigger
+The process begins when the customer opens the application after successful authentication or
+launches the application with an active session.
+
+6. Preconditions
+The following conditions shall exist before the discovery process begins:
+•
+
+Customer has an active session or guest access (if enabled).
+
+•
+
+Platform services are available.
+
+•
+
+At least one city is configured in the system.
+
+•
+
+Turf data is available.
+
+7. Main Workflow
+Step 1
+Customer opens the application.
+↓
+Step 2
+System identifies the selected service city.
+
+↓
+Step 3
+System verifies whether the city is currently operational.
+↓
+Step 4
+If the city is supported:
+•
+
+Active turfs are retrieved.
+
+•
+
+Only approved turfs are included.
+
+↓
+Step 5
+System displays the available turf listings.
+Each listing shall include:
+•
+
+Turf Name
+
+•
+
+Primary Image
+
+•
+
+Sport Type
+
+•
+
+Area / Locality
+
+•
+
+Starting Price
+
+•
+
+Average Rating
+
+•
+
+Operating Status
+
+↓
+Step 6
+Customer browses available turfs.
+↓
+Step 7
+Customer selects a turf to continue to the Turf Details process.
+↓
+Process Completed
+
+8. Alternative Workflows
+AW-001 – No Turfs Available
+If no active turfs exist:
+
+•
+
+System displays an informative message.
+
+•
+
+Customer may refresh or search another supported area (future).
+
+AW-002 – City Not Supported
+If the customer's selected city is not operational:
+System displays:
+"TurfBook Pro is currently not available in your city."
+The screen may also display:
+•
+
+Coming Soon message
+
+•
+
+Notify Me option (Future Enhancement)
+
+AW-003 – Guest Browsing
+If guest browsing is supported:
+Customers may browse turf listings.
+Booking requires authentication.
+
+9. Exception Workflows
+EX-001 – Service Unavailable
+If discovery services are unavailable:
+•
+
+Turf listings cannot be loaded.
+
+•
+
+Customer receives a retry option.
+
+EX-002 – Network Failure
+If internet connectivity is lost:
+•
+
+Loading fails safely.
+
+•
+
+Customer may retry.
+
+EX-003 – Media Loading Failure
+If turf images fail to load:
+•
+
+Placeholder image is displayed.
+
+•
+
+Turf information remains accessible.
+
+10. Business Rules
+Rule ID
+
+Business Rule
+
+BRULE-TURF-001 Only approved turfs shall be visible to customers.
+BRULE-TURF-002 Only active turfs shall appear in discovery results.
+BRULE-TURF-003 Only cities marked as operational shall allow bookings.
+BRULE-TURF-004 Hidden or suspended turfs shall never appear in customer listings.
+BRULE-TURF-005 Turf listings shall display the latest approved business information.
+
+11. Postconditions
+After successful completion:
+•
+
+Customer views available turf listings.
+
+•
+
+Customer may continue to Turf Details.
+
+•
+
+No booking or reservation is created during this process.
+
+12. Success Criteria
+The process shall be considered successful when:
+•
+
+Customer sees only valid turf listings.
+
+•
+
+Unsupported cities are handled gracefully.
+
+•
+
+Discovery page loads successfully.
+
+13. Risks & Failure Scenarios
+The system shall safely handle:
+•
+
+Empty city inventory.
+
+•
+
+Unsupported city.
+
+•
+
+Network interruption.
+
+•
+
+Missing turf images.
+
+•
+
+Temporarily suspended turf.
+
+•
+
+High traffic during discovery.
+
+14. Related Business Requirements
+Requirement ID Description
+BR-TURF-001
+
+Turf Discovery
+
+BR-CITY-001
+
+City Availability Management
+
+15. Future Enhancements
+Future versions may support:
+•
+
+Multi-city selection.
+
+•
+
+Nearby turf discovery using GPS.
+
+•
+
+Personalized recommendations.
+
+•
+
+Recently viewed turfs.
+
+•
+
+Featured turfs.
+
+•
+
+Sponsored listings.
+
+16. Business Process Flow (BPMN Style)
+Start
+│
+▼
+Open Application
+│
+▼
+Identify Service City
+│
+▼
+City Active?
+│
+┌──────┴─────────┐
+│
+│
+Yes
+No
+│
+│
+▼
+▼
+Load Turfs Show "Coming Soon"
+│
+▼
+Display Turf List
+│
+▼
+Select Turf
+│
+
+▼
+Open Turf Details
+│
+▼
+End
+
+17. Sequence Flow
+Customer
+│
+▼
+Frontend
+│
+▼
+City Service
+│
+▼
+Turf Discovery Service
+│
+▼
+Media Service
+│
+▼
+Frontend
+│
+▼
+Turf Listing Screen
+
+18. Cross References
+Artifact
+
+Reference
+
+Business Requirement BR-TURF-001
+Functional Requirement FR-TURF-001 (Chapter 4)
+Module
+
+Turf Discovery
+
+Test Case
+
+TC-TURF-001 (Testing Document)
+
+19. Quality Checklist
+Item
+Business Goal Defined
+
+Status
+
+Item
+Workflow Complete
+Alternative Flows Covered
+Exception Flows Covered
+Business Rules Defined
+Risks Documented
+Future Scalability Considered
+Cross References Added
+
+Status
+
+Chapter 2 – Business Process & User Journeys
+Section A – Customer Business Processes
+BP-TURF-002 – Turf Search & Filtering
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-TURF-002
+
+Process Name
+
+Turf Search & Filtering
+
+Domain
+
+Turf Discovery
+
+Module
+
+Search & Discovery
+
+Primary Actor
+
+Customer
+
+Supporting Actors Search Service, Turf Discovery Service
+Priority
+
+Critical
+
+Frequency
+
+Very High
+
+Automation Level Fully Automated
+Process Owner
+
+Search Service
+
+Status
+
+Draft (Review Pending)
+
+2. Purpose
+The Turf Search & Filtering process enables customers to quickly locate relevant sports turfs
+using search keywords, filters and sorting options.
+The objective is to minimize the effort required to discover suitable turfs while ensuring search
+results remain relevant, accurate and performant.
+
+3. Business Goal
+This process aims to:
+•
+
+Reduce search time for customers.
+
+•
+
+Improve booking conversion.
+
+•
+
+Display relevant search results.
+
+•
+
+Allow customers to narrow results using filters.
+
+•
+
+Support future search enhancements without changing the overall user experience.
+
+4. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+Search Service
+
+•
+
+Turf Discovery Service
+
+5. Trigger
+The process begins when a customer:
+•
+
+Types a search keyword.
+
+•
+
+Applies one or more filters.
+
+•
+
+Changes sorting preferences.
+
+6. Preconditions
+The following conditions shall exist before search begins:
+•
+
+Customer has access to the Turf Discovery page.
+
+•
+
+Turf data is available.
+
+•
+
+Search service is operational.
+
+7. Main Workflow
+Step 1
+Customer opens the Turf Discovery page.
+↓
+Step 2
+Customer enters a search keyword or selects one or more filters.
+↓
+Step 3
+System validates the search request.
+
+↓
+Step 4
+Matching turfs are identified.
+↓
+Step 5
+Applied filters are evaluated.
+↓
+Step 6
+Remaining results are sorted according to the selected option.
+↓
+Step 7
+Filtered turf list is displayed.
+↓
+Step 8
+Customer selects a turf.
+↓
+Customer proceeds to BP-TURF-003 – Turf Details.
+
+8. Supported Search Criteria
+Customers shall be able to search using:
+•
+
+Turf Name
+
+•
+
+Area / Locality
+
+•
+
+Sport Type (Cricket, Football, Badminton, etc.)
+
+9. Supported Filters
+Version 1 shall support:
+•
+
+Sport Type
+
+•
+
+Price Range
+
+•
+
+Customer Rating
+
+•
+
+Open Now
+
+•
+
+Indoor / Outdoor (if applicable)
+
+•
+
+Amenities (Parking, Washroom, Floodlights, etc.)
+
+10. Supported Sorting
+Customers may sort results by:
+•
+
+Recommended
+
+•
+
+Price (Low to High)
+
+•
+
+Price (High to Low)
+
+•
+
+Highest Rated
+
+•
+
+Most Popular
+
+•
+
+Newest Listed
+
+Distance-based sorting will be added in a future release when GPS-based discovery is
+introduced.
+
+11. Alternative Workflows
+AW-001 – Empty Search
+If no keyword is entered:
+•
+
+Default turf listing is displayed.
+
+AW-002 – No Matching Results
+If no turf matches the search:
+System displays:
+"No turfs match your search criteria."
+Customer may:
+•
+
+Clear Filters
+
+•
+
+Modify Search
+
+•
+
+Return to Default Listing
+
+AW-003 – Filter Reset
+Customer selects Clear Filters.
+All filters are removed.
+Default listing is restored.
+
+12. Exception Workflows
+EX-001 – Search Service Failure
+Search request fails.
+Customer receives retry option.
+
+EX-002 – Network Failure
+Search cannot complete.
+Appropriate error message is displayed.
+
+EX-003 – Invalid Filter Combination
+If filters produce no valid result:
+System returns an empty result set.
+No application error shall occur.
+
+13. Business Rules
+Rule ID
+
+Business Rule
+
+BRULE-TURF-006 Search results shall include only approved and active turfs.
+BRULE-TURF-007 Suspended or hidden turfs shall never appear in search results.
+BRULE-TURF-008 Search shall respect the currently selected operational city.
+BRULE-TURF-009 Filters shall be combinable.
+BRULE-TURF-010 Sorting shall not modify filter conditions.
+
+14. Postconditions
+After successful completion:
+•
+
+Matching turfs are displayed.
+
+•
+
+Customer may continue to Turf Details.
+
+•
+
+Search preferences remain active until cleared or changed.
+
+15. Success Criteria
+
+The process shall be considered successful when:
+•
+
+Relevant search results are returned.
+
+•
+
+Filters work correctly.
+
+•
+
+Sorting behaves as expected.
+
+•
+
+Customer successfully navigates to the selected turf.
+
+16. Risks & Failure Scenarios
+The system shall safely handle:
+•
+
+Empty search keyword.
+
+•
+
+Large result sets.
+
+•
+
+Invalid filter combinations.
+
+•
+
+Missing turf data.
+
+•
+
+Search timeout.
+
+•
+
+Temporary service outage.
+
+17. Related Business Requirements
+Requirement ID Description
+BR-TURF-002
+
+Turf Search
+
+BR-TURF-003
+
+Turf Filtering
+
+18. Future Enhancements
+Future releases may support:
+•
+
+Voice Search.
+
+•
+
+AI Search Suggestions.
+
+•
+
+Search History.
+
+•
+
+Recently Viewed Turfs.
+
+•
+
+Nearby Turf Discovery.
+
+•
+
+Personalized Recommendations.
+
+•
+
+Search Autocomplete.
+
+19. Business Process Flow (BPMN Style)
+Start
+│
+▼
+Open Turf Discovery
+│
+▼
+Enter Search / Apply Filters
+│
+▼
+Search Service
+│
+▼
+Results Found?
+│
+┌──────┴─────────┐
+│
+│
+Yes
+No
+│
+│
+▼
+▼
+Display Results Show Empty State
+│
+│
+▼
+▼
+Select Turf Modify Search
+│
+▼
+Open Turf Details
+│
+▼
+End
+
+20. Sequence Flow
+Customer
+│
+▼
+Frontend
+│
+▼
+Search Service
+│
+▼
+Turf Discovery Service
+│
+▼
+Frontend
+│
+
+▼
+Search Results
+
+21. Cross References
+Artifact
+
+Reference
+
+Business Requirement BR-TURF-002
+Functional Requirement FR-TURF-002 (Chapter 4)
+Module
+
+Search
+
+Test Case
+
+TC-TURF-002 (Testing Document)
+
+22. Quality Checklist
+Item
+Business Goal Defined
+Search Flow Complete
+Filters Defined
+Sorting Defined
+Exception Handling Covered
+Risks Documented
+Future Scalability Considered
+Cross References Added
+
+Status
+
+Chapter 2 – Business Process & User Journeys
+Section A – Customer Business Processes
+BP-TURF-003 – Turf Details & Booking Initiation
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-TURF-003
+
+Process Name
+
+Turf Details & Booking Initiation
+
+Domain
+
+Turf Discovery
+
+Module
+
+Turf Details
+
+Primary Actor
+
+Customer
+
+Supporting Actors Turf Service, Pricing Service, Review Service, Media Service
+Priority
+
+Critical
+
+Frequency
+
+Very High
+
+Automation Level Fully Automated
+Process Owner
+
+Turf Service
+
+Status
+
+Under Architecture Review
+
+2. Purpose
+The Turf Details & Booking Initiation process enables customers to view complete and up-todate information about a selected turf before initiating the booking process.
+The objective of this process is to provide sufficient business information, pricing transparency
+and facility details so that customers can make informed booking decisions without requiring
+additional communication with the turf owner.
+
+3. Business Goal
+This process aims to:
+•
+
+Present complete and verified turf information.
+
+•
+
+Display transparent pricing information.
+
+•
+
+Build customer confidence before booking.
+
+•
+
+Reduce booking cancellations caused by insufficient information.
+
+•
+
+Allow customers to begin the booking journey directly from the turf details page.
+
+4. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+Turf Service
+
+•
+
+Pricing Service
+
+•
+
+Media Service
+
+•
+
+Review Service
+
+5. Trigger
+The process begins when a customer selects a turf from the Turf Discovery or Search Results
+page.
+
+6. Preconditions
+Before this process begins:
+•
+
+Selected turf must be approved.
+
+•
+
+Selected turf must be active.
+
+•
+
+Turf information must be available.
+
+•
+
+Customer must have access to the application.
+
+7. Main Workflow
+Step 1
+Customer selects a turf.
+↓
+Step 2
+System retrieves the latest approved turf information.
+↓
+
+Step 3
+System displays complete business information.
+↓
+Step 4
+Customer reviews:
+•
+
+Turf Information
+
+•
+
+Facilities
+
+•
+
+Images
+
+•
+
+Reviews
+
+•
+
+Pricing Information
+
+•
+
+Policies
+
+↓
+Step 5
+Customer selects Book Now.
+↓
+Step 6
+Customer is redirected to
+BP-BOOK-001 – Slot Selection & Dynamic Price Calculation
+↓
+Process Completed
+
+8. Information Displayed
+The Turf Details page shall display the following information.
+
+8.1 Basic Information
+•
+
+Turf Name
+
+•
+
+Turf Description
+
+•
+
+Sports Available
+
+•
+
+Address
+
+•
+
+Google Maps Location
+
+8.2 Media
+•
+
+Cover Image
+
+•
+
+Image Gallery
+
+8.3 Operating Information
+•
+
+Opening Time
+
+•
+
+Closing Time
+
+•
+
+Current Operational Status
+
+Examples:
+•
+
+Open
+
+•
+
+Closed
+
+•
+
+Temporarily Closed
+
+8.4 Available Facilities
+Examples include:
+•
+
+Parking
+
+•
+
+Washroom
+
+•
+
+Floodlights
+
+•
+
+Drinking Water
+
+•
+
+Seating Area
+
+•
+
+Changing Room
+
+•
+
+Equipment Rental (if available)
+
+8.5 Customer Reviews
+•
+
+Average Rating
+
+•
+
+Total Reviews
+
+•
+
+Verified Customer Reviews
+
+8.6 Pricing Information
+The Turf Details page shall display indicative pricing only.
+Displayed information shall include:
+
+Starting From ₹XXX
+The customer shall also be informed that the final payable amount depends on the selected
+booking slot and applicable pricing rules.
+Applicable pricing rules include:
+•
+
+Base Pricing
+
+•
+
+Peak Hour Pricing
+
+•
+
+Weekend Pricing
+
+•
+
+Festival / Holiday Pricing
+
+•
+
+Owner-defined Slot Pricing
+
+A pricing notice shall be displayed:
+Final price will be calculated after selecting the booking date and time.
+
+8.7 Platform Policies
+The following business policies shall be displayed.
+•
+
+Booking Policy
+
+•
+
+Cancellation Policy
+
+•
+
+Refund Policy Summary
+
+•
+
+General Turf Rules
+
+9. Alternative Workflows
+AW-001 — No Customer Reviews
+If no verified reviews exist:
+Display:
+"No customer reviews available yet."
+
+AW-002 — Limited Images
+If only one image exists:
+Display the available image without showing an empty gallery.
+
+AW-003 — Turf Temporarily Closed
+If the turf is temporarily unavailable:
+
+Display the current operational status.
+Booking shall not proceed until the turf becomes operational.
+
+10. Exception Workflows
+EX-001 — Turf Removed
+If the turf is removed before loading:
+Display:
+"This turf is no longer available."
+Return customer to Turf Discovery.
+
+EX-002 — Information Service Failure
+If turf information cannot be loaded:
+Display retry option.
+
+EX-003 — Media Loading Failure
+If images fail to load:
+Placeholder images shall be displayed.
+Business information shall remain available.
+
+11. Business Rules
+Rule ID
+
+Business Rule
+
+BRULE-TURFOnly approved and active turfs shall be visible to customers.
+011
+BRULE-TURFOnly verified customer reviews shall contribute to ratings.
+012
+BRULE-TURFHidden facilities shall not be displayed.
+013
+BRULE-TURFBooking shall not begin if the turf is inactive or unavailable.
+014
+BRULE-TURFCustomers shall begin booking only through the Book Now action.
+015
+
+Rule ID
+
+Business Rule
+
+BRULEPRICE-001
+
+Final slot pricing shall be calculated only after evaluating all applicable pricing
+rules.
+
+BRULEPRICE-002
+
+Turf Details shall display indicative pricing only and shall not guarantee the final
+payable amount.
+
+BRULEPRICE-003
+
+Pricing calculations shall support Base Pricing, Peak Hour Pricing, Weekend
+Pricing, Festival Pricing and Owner-defined Slot Pricing.
+
+12. Postconditions
+Upon successful completion:
+•
+
+Customer understands the selected turf.
+
+•
+
+Customer understands pricing behavior.
+
+•
+
+Customer may proceed to slot selection.
+
+•
+
+No booking is created during this process.
+
+13. Success Criteria
+The process shall be considered successful when:
+•
+
+Turf information loads successfully.
+
+•
+
+Pricing information is clearly communicated.
+
+•
+
+Customer proceeds to slot selection without confusion.
+
+14. Risks & Failure Scenarios
+The system shall safely handle:
+•
+
+Missing images.
+
+•
+
+Missing reviews.
+
+•
+
+Incorrect pricing configuration.
+
+•
+
+Overlapping pricing rules.
+
+•
+
+Expired festival pricing.
+
+•
+
+Missing owner pricing configuration.
+
+•
+
+Turf removal during viewing.
+
+•
+
+Temporary service outage.
+
+•
+
+Slow network connection.
+
+15. Related Business Requirements
+Requirement ID Description
+BR-TURF-004
+
+Turf Details
+
+BR-TURF-005
+
+Customer Review Display
+
+BR-PRICE-001
+
+Pricing Engine
+
+BR-BOOK-001
+
+Booking Initiation
+
+16. Future Enhancements
+Future releases may support:
+•
+
+360° Virtual Turf Tour
+
+•
+
+Video Gallery
+
+•
+
+AI-generated Review Summary
+
+•
+
+Frequently Asked Questions (FAQ)
+
+•
+
+Similar Turf Recommendations
+
+•
+
+Live Occupancy Indicator
+
+17. Business Process Flow (BPMN Style)
+Start
+│
+▼
+Select Turf
+│
+▼
+Load Turf Information
+│
+▼
+Display Images
+Display Facilities
+Display Reviews
+Display Pricing Information
+Display Policies
+│
+▼
+Customer Selects
+
+Book Now
+│
+▼
+Redirect to
+BP-BOOK-001
+Slot Selection &
+Dynamic Price Calculation
+│
+▼
+End
+
+18. Sequence Flow
+Customer
+│
+▼
+Frontend
+│
+▼
+Turf Service
+│
+▼
+Media Service
+│
+▼
+Review Service
+│
+▼
+Pricing Service
+│
+▼
+Frontend
+│
+▼
+Turf Details Screen
+
+19. Cross References
+Artifact
+
+Reference
+
+Business Requirement BR-TURF-004
+Functional Requirement FR-TURF-003 (Chapter 4)
+Module
+
+Turf Details
+
+Test Case
+
+TC-TURF-003 (Testing Document)
+
+20. Quality Checklist
+Item
+Business Goal Defined
+Complete Information Coverage
+Pricing Transparency Included
+Business Rules Defined
+Risks Documented
+Scalability Considered
+Cross References Added
+Ready for Business Review
+
+Status
+
+Chapter 2 – Business Process & User Journeys
+Section B – Booking Business Processes
+BP-BOOK-001 – Slot Selection & Dynamic Price
+Calculation
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-BOOK-001
+
+Process Name
+
+Slot Selection & Dynamic Price Calculation
+
+Domain
+
+Booking
+
+Module
+
+Booking Engine
+
+Primary Actor
+
+Customer
+
+Supporting Actors Booking Engine, Slot Management Service, Pricing Engine, Calendar Service
+Priority
+
+Critical
+
+Frequency
+
+Very High
+
+Automation Level Fully Automated
+Process Owner
+
+Booking Engine
+
+Status
+
+Final Draft (Review Pending)
+
+2. Purpose
+The Slot Selection & Dynamic Price Calculation process enables customers to select a booking
+date, view available slots, understand the exact payable amount for each slot and temporarily
+reserve their preferred slots before proceeding to booking confirmation.
+The objective of this process is to ensure pricing transparency, prevent double booking, and
+provide a seamless booking experience.
+
+3. Business Goal
+The process shall:
+•
+
+Display only valid and bookable slots.
+
+•
+
+Prevent double bookings.
+
+•
+
+Calculate the final payable amount using the Pricing Engine.
+
+•
+
+Explain the pricing applied to each slot.
+
+•
+
+Reserve selected slots for a limited duration.
+
+•
+
+Generate an accurate booking summary before payment.
+
+4. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+Booking Engine
+
+•
+
+Slot Management Service
+
+•
+
+Pricing Engine
+
+•
+
+Calendar Service
+
+5. Trigger
+The process begins when the customer selects Book Now from the Turf Details page.
+
+6. Preconditions
+Before this process begins:
+•
+
+Customer has selected a turf.
+
+•
+
+Turf is active and approved.
+
+•
+
+Customer has internet connectivity.
+
+•
+
+Booking services are operational.
+
+7. Main Workflow
+Step 1
+Customer opens the booking calendar.
+↓
+Step 2
+Customer selects a booking date.
+
+↓
+Step 3
+System validates whether the selected date is bookable.
+↓
+Step 4
+System loads all configured slots for the selected date.
+↓
+Step 5
+System checks the real-time availability of every slot.
+↓
+Step 6
+Pricing Engine evaluates every available slot independently.
+↓
+Step 7
+Each slot displays:
+•
+
+Time
+
+•
+
+Current Status
+
+•
+
+Final Price
+
+•
+
+Applied Pricing Rule (if any)
+
+↓
+Step 8
+Customer selects one or more available slots.
+↓
+Step 9
+System immediately re-validates the selected slots.
+↓
+Step 10
+Selected slots are reserved for 5 minutes.
+↓
+Step 11
+Booking Summary is generated.
+
+↓
+Customer proceeds to
+BP-BOOK-002 – Booking Confirmation
+
+8. Booking Calendar Rules
+The booking calendar shall:
+•
+
+Disable past dates.
+
+•
+
+Display only dates within the configured booking window.
+
+•
+
+Show festival indicators.
+
+•
+
+Show weekend indicators.
+
+•
+
+Show owner-blocked dates.
+
+•
+
+Show maintenance dates.
+
+Example:
+Date
+
+Status
+
+15 Aug
+
+Festival
+
+16 Aug Weekend
+18 Aug Owner Closed
+20 Aug Available
+
+9. Slot Status
+Every slot shall have one of the following statuses.
+Status
+
+Description
+
+Available
+
+Slot can be booked
+
+Reserved
+
+Temporarily held by another customer
+
+Booked
+
+Successfully booked
+
+Closed
+
+Outside operating hours
+
+Maintenance Owner has disabled the slot
+
+10. Slot Information Display
+
+Each slot shall display:
+•
+
+Slot Time
+
+•
+
+Availability Status
+
+•
+
+Final Price
+
+•
+
+Applied Pricing Badge
+
+Example:
+Time
+
+Price Status
+
+6–7 PM
+
+₹800 Available
+
+7–8 PM
+
+₹1200
+
+Peak Hour
+
+8–9 PM
+
+₹1800
+
+Festival
+
+9–10 PM ₹2500
+10–11 PM —
+
+Owner Special
+Booked
+
+11. Dynamic Price Calculation
+The Pricing Engine shall evaluate every available slot using the following pricing models:
+•
+
+Base Pricing
+
+•
+
+Peak Hour Pricing
+
+•
+
+Weekend Pricing
+
+•
+
+Festival / Holiday Pricing
+
+•
+
+Owner-defined Slot Pricing
+
+Pricing Priority
+The final payable amount shall be determined according to the following priority:
+1. Owner-defined Slot Pricing
+2. Festival / Holiday Pricing
+3. Weekend Pricing
+4. Peak Hour Pricing
+5. Base Pricing
+Only the highest-priority applicable rule shall determine the final slot price.
+
+12. Price Breakdown
+
+Customers shall be able to view a pricing breakdown for each selected slot.
+Example:
+Item
+
+Amount
+
+Base Price
+
+₹800
+
+Peak Hour Adjustment +₹400
+Final Price
+
+₹1200
+
+If another pricing rule is applied, the breakdown shall reflect that rule instead.
+
+13. Multiple Slot Selection
+The platform shall support booking one or more slots in a single booking.
+Business rules:
+•
+
+Consecutive slots shall be supported.
+
+•
+
+Non-consecutive slots shall also be supported.
+
+•
+
+The maximum number of slots per booking shall be configurable by Super Admin.
+
+•
+
+The Booking Summary shall include the total payable amount for all selected slots.
+
+14. Slot Hold Management
+After successful slot selection:
+•
+
+Selected slots shall be reserved for 5 minutes.
+
+•
+
+A visible countdown timer shall be displayed.
+
+•
+
+Refreshing the page shall not reset the timer.
+
+•
+
+If the hold expires before booking confirmation, the reserved slots shall be released
+automatically.
+
+15. Availability Revalidation
+Slot availability shall be verified:
+1. When the customer selects a slot.
+2. Again immediately before booking confirmation.
+This ensures that stale slot information does not result in double booking.
+
+16. Alternative Workflows
+
+AW-001 – No Slots Available
+Customer shall be informed that no slots are available for the selected date.
+
+AW-002 – Multiple Slot Booking
+Customer selects multiple slots.
+Booking Summary displays the combined total.
+
+AW-003 – Normal Pricing
+If no special pricing rules apply:
+Only Base Pricing shall be displayed.
+
+17. Exception Workflows
+EX-001 – Slot Becomes Unavailable
+If a selected slot becomes unavailable before confirmation:
+•
+
+The system identifies the affected slot(s).
+
+•
+
+The customer is informed immediately.
+
+•
+
+The customer may:
+o
+
+Continue with the remaining available slots, or
+
+o
+
+Modify the slot selection.
+
+No automatic modification of the booking shall occur.
+
+EX-002 – Hold Time Expired
+Reserved slots are released automatically.
+Customer must restart the booking process.
+
+EX-003 – Pricing Configuration Error
+Booking cannot continue until pricing is calculated successfully.
+
+EX-004 – Service Failure
+Retry option shall be displayed.
+
+18. Business Rules
+Rule ID
+
+Business Rule
+
+BRULE-BOOKOnly available slots shall be selectable.
+001
+BRULE-BOOKFinal pricing shall be calculated before booking confirmation.
+002
+BRULE-BOOKSelected slots shall be reserved for exactly 5 minutes.
+003
+BRULE-BOOKExpired reservations shall be released automatically.
+004
+BRULE-BOOKCustomers shall always see the final payable amount before payment.
+005
+BRULE-BOOKSlot availability shall be revalidated before booking confirmation.
+006
+BRULE-BOOK- The system shall never modify customer-selected slots without explicit
+007
+customer confirmation.
+BRULE-BOOKMaximum slots per booking shall be configurable by Super Admin.
+008
+BRULE-BOOKPricing priority shall follow the configured Pricing Engine hierarchy.
+009
+
+19. Postconditions
+Upon successful completion:
+•
+
+Selected slots are temporarily reserved.
+
+•
+
+Booking Summary is created.
+
+•
+
+Final payable amount is generated.
+
+•
+
+Customer proceeds to Booking Confirmation.
+
+20. Success Criteria
+The process is considered successful when:
+•
+
+Available slots are displayed correctly.
+
+•
+
+Pricing is calculated accurately.
+
+•
+
+Slot reservation is created successfully.
+
+•
+
+Booking Summary is generated.
+
+•
+
+Customer proceeds to the next stage.
+
+21. Risks & Failure Scenarios
+The system shall safely handle:
+•
+
+Simultaneous booking attempts.
+
+•
+
+Hold timer expiration.
+
+•
+
+Pricing configuration errors.
+
+•
+
+Overlapping pricing rules.
+
+•
+
+Partial slot unavailability.
+
+•
+
+High booking traffic.
+
+•
+
+Network interruption.
+
+22. Related Business Requirements
+Requirement ID Description
+BR-BOOK-001
+
+Slot Selection
+
+BR-SLOT-001
+
+Slot Availability
+
+BR-PRICE-001
+
+Pricing Engine
+
+BR-PAY-001
+
+Payment Initiation
+
+23. Future Enhancements
+•
+
+AI Slot Recommendations
+
+•
+
+Demand-based Dynamic Pricing
+
+•
+
+Group Booking Discounts
+
+•
+
+Smart Calendar Suggestions
+
+Chapter 2 – Business Process & User Journeys
+Section B – Booking Business Processes
+BP-BOOK-002 – Booking Confirmation
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-BOOK-002
+
+Process Name
+
+Booking Confirmation
+
+Domain
+
+Booking
+
+Module
+
+Booking Engine
+
+Primary Actor
+
+Customer
+
+Supporting Actors Booking Engine, Pricing Engine, Promotion Engine
+Priority
+
+Critical
+
+Frequency
+
+Very High
+
+Automation Level Fully Automated
+Process Owner
+
+Booking Engine
+
+Status
+
+Final Draft (Review Pending)
+
+2. Purpose
+The Booking Confirmation process allows the customer to review all booking details before
+initiating payment.
+The objective is to provide complete transparency regarding the booking, pricing, promotions
+and platform policies, ensuring that the customer explicitly confirms the booking request before
+any payment transaction begins.
+
+3. Business Goal
+The process shall:
+•
+
+Present a complete booking summary.
+
+•
+
+Allow customers to review selected slots.
+
+•
+
+Apply eligible promotions and discounts.
+
+•
+
+Display the final payable amount.
+
+•
+
+Obtain explicit customer confirmation before payment.
+
+4. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+Booking Engine
+
+•
+
+Pricing Engine
+
+•
+
+Promotion Engine
+
+5. Trigger
+The process begins immediately after successful completion of BP-BOOK-001 – Slot Selection
+& Dynamic Price Calculation.
+
+6. Preconditions
+Before this process begins:
+•
+
+At least one slot has been selected.
+
+•
+
+Selected slots are still under the active 5-minute reservation.
+
+•
+
+Pricing has been calculated successfully.
+
+•
+
+Customer account is authenticated.
+
+7. Main Workflow
+Step 1
+System generates the Booking Summary.
+↓
+Step 2
+Customer reviews booking details.
+↓
+Step 3
+
+System evaluates all applicable promotions.
+↓
+Step 4
+Customer may apply a valid coupon code (if available).
+↓
+Step 5
+System recalculates the payable amount.
+↓
+Step 6
+Customer reviews the final amount and applicable discounts.
+↓
+Step 7
+Customer accepts the booking terms and conditions.
+↓
+Step 8
+Customer selects Proceed to Payment.
+↓
+Customer proceeds to
+BP-PAY-001 – Payment Processing
+
+8. Booking Summary
+The Booking Summary shall display:
+Turf Information
+•
+
+Turf Name
+
+•
+
+Address
+
+Booking Information
+•
+
+Booking Date
+
+•
+
+Selected Slot(s)
+
+•
+
+Total Duration
+
+Pricing Information
+•
+
+Slot-wise Charges
+
+•
+
+Applied Pricing Rules
+
+•
+
+Subtotal
+
+Promotions
+•
+
+Coupon Discount
+
+•
+
+Referral Discount (if applicable)
+
+•
+
+Booking Milestone Reward (if applicable)
+
+•
+
+Wallet Usage (if selected)
+
+Final Payment
+•
+
+Total Discount
+
+•
+
+Final Payable Amount
+
+9. Promotion Evaluation
+The Promotion Engine shall automatically evaluate:
+•
+
+Coupon Eligibility
+
+•
+
+Referral Benefits
+
+•
+
+Booking Milestone Rewards
+
+•
+
+Wallet Balance Usage
+
+Only valid promotions shall be applied.
+Business conflicts shall follow the configurable promotion rules defined by Super Admin.
+
+10. Alternative Workflows
+AW-001 – No Promotions Available
+Booking proceeds without any promotional benefits.
+
+AW-002 – Invalid Coupon
+Customer is informed that the coupon is invalid or not applicable.
+The booking summary remains unchanged.
+
+AW-003 – Customer Removes Coupon
+The system recalculates the booking amount without the coupon discount.
+
+11. Exception Workflows
+EX-001 – Reservation Expired
+If the 5-minute reservation expires before confirmation:
+•
+
+Selected slots are released.
+
+•
+
+Customer is redirected to Slot Selection.
+
+EX-002 – Promotion Configuration Error
+If promotion evaluation fails:
+Booking continues without applying the affected promotion.
+The incident is logged for administrative review.
+
+EX-003 – Pricing Revalidation Failure
+If pricing changes before confirmation:
+The Booking Summary is refreshed with the latest pricing.
+Customer must review and confirm the updated amount before proceeding.
+
+12. Business Rules
+Rule ID
+
+Business Rule
+
+BRULE-BOOKBooking Summary shall always display the latest pricing information.
+010
+BRULE-BOOKPromotions shall be evaluated before payment initiation.
+011
+BRULE-BOOKCustomers shall explicitly confirm the booking before payment begins.
+012
+BRULE-BOOK- Final payable amount shall include all applicable pricing rules and approved
+013
+discounts.
+BRULE-BOOK- Booking confirmation shall not guarantee booking completion until payment
+014
+verification succeeds.
+
+13. Postconditions
+Upon successful completion:
+•
+
+Booking Summary is confirmed by the customer.
+
+•
+
+Promotions are finalized.
+
+•
+
+Final payable amount is locked for the payment attempt.
+
+•
+
+Customer proceeds to Payment Processing.
+
+14. Success Criteria
+The process shall be considered successful when:
+•
+
+Customer reviews the complete booking.
+
+•
+
+Final amount is calculated correctly.
+
+•
+
+Customer confirms the booking.
+
+•
+
+Payment process is initiated successfully.
+
+15. Risks & Failure Scenarios
+The system shall safely handle:
+•
+
+Reservation timeout.
+
+•
+
+Invalid coupon codes.
+
+•
+
+Promotion conflicts.
+
+•
+
+Pricing updates before payment.
+
+•
+
+Network interruption.
+
+•
+
+Wallet balance changes during confirmation.
+
+16. Related Business Requirements
+Requirement ID Description
+BR-BOOK-002
+
+Booking Confirmation
+
+BR-PRICE-001
+
+Pricing Engine
+
+BR-PROMO-001 Promotion Engine
+BR-PAY-001
+
+Payment Processing
+
+17. Future Enhancements
+•
+
+Gift Voucher Support
+
+•
+
+Corporate Discount Programs
+
+•
+
+Promotional Bundles
+
+•
+
+Booking Insurance
+
+Chapter 2 – Business Process & User Journeys
+Section C – Payment Business Processes
+BP-PAY-001 – Payment Processing
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-PAY-001
+
+Process Name
+
+Payment Processing
+
+Domain
+
+Payment
+
+Module
+
+Payment Engine
+
+Primary Actor
+
+Customer
+
+Supporting Actors Booking Engine, Payment Gateway, Payment Verification Service
+Priority
+
+Critical
+
+Frequency
+
+Very High
+
+Automation Level Fully Automated
+Process Owner
+
+Payment Service
+
+Status
+
+Final Draft (Review Pending)
+
+2. Purpose
+The Payment Processing process enables customers to securely pay for a confirmed booking
+using the integrated online payment gateway.
+The objective is to ensure secure payment collection, prevent duplicate payment attempts,
+maintain transaction integrity and support reliable booking completion even in the event of
+client-side interruptions.
+
+3. Business Goal
+This process shall:
+•
+
+Collect payment securely.
+
+•
+
+Link every payment attempt to a single booking.
+
+•
+
+Prevent duplicate payments.
+
+•
+
+Support payment recovery.
+
+•
+
+Provide a seamless payment experience.
+
+4. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+Booking Engine
+
+•
+
+Payment Gateway
+
+•
+
+Payment Verification Service
+
+•
+
+Notification Service
+
+5. Trigger
+The process begins when the customer selects Proceed to Payment from the Booking
+Confirmation page.
+
+6. Preconditions
+Before payment begins:
+•
+
+Booking Summary has been confirmed.
+
+•
+
+Selected slots are still reserved.
+
+•
+
+Booking is in Pending Payment status.
+
+•
+
+Payment gateway is available.
+
+7. Main Workflow
+Step 1
+Booking Engine creates a Pending Booking.
+↓
+Step 2
+Payment Order is generated.
+
+↓
+Step 3
+Customer is redirected to the Razorpay Checkout.
+↓
+Step 4
+Customer selects a payment method.
+Examples:
+•
+
+UPI
+
+•
+
+Credit Card
+
+•
+
+Debit Card
+
+•
+
+Net Banking
+
+•
+
+Wallets
+
+↓
+Step 5
+Customer completes payment.
+↓
+Step 6
+Payment Gateway returns payment response.
+↓
+Step 7
+Customer waits for payment verification.
+↓
+Customer proceeds to:
+BP-PAY-002 – Payment Verification & Booking Completion
+
+8. Payment Information Display
+The payment screen shall display:
+Booking Details
+•
+
+Turf Name
+
+•
+
+Booking Date
+
+•
+
+Selected Slot(s)
+
+Charges
+•
+
+Slot Charges
+
+•
+
+Discounts
+
+•
+
+Wallet Deduction
+
+•
+
+Taxes (if applicable)
+
+•
+
+Final Payable Amount
+
+9. Supported Payment Methods
+Version 1 shall support:
+•
+
+UPI
+
+•
+
+Credit Card
+
+•
+
+Debit Card
+
+•
+
+Net Banking
+
+•
+
+Supported Digital Wallets
+
+Future payment methods shall be configurable without changing the booking workflow.
+
+10. Alternative Workflows
+AW-001 – Customer Cancels Payment
+Customer closes the payment page.
+Booking remains in Pending Payment until the slot hold expires.
+
+AW-002 – Payment Retry
+If payment fails:
+Customer may retry payment while the reservation remains active.
+
+11. Exception Workflows
+EX-001 – Payment Failed
+Payment gateway reports failure.
+Booking remains in Pending Payment until expiry or successful retry.
+
+EX-002 – Payment Timeout
+
+Payment is not completed within the configured reservation period.
+Reserved slots are released automatically.
+
+EX-003 – Customer Closes Browser
+If payment status is unknown:
+System waits for payment verification through the gateway before deciding the booking
+outcome.
+
+EX-004 – Network Failure
+Temporary network interruption shall not immediately cancel the booking.
+Payment status shall be verified before taking any action.
+
+12. Business Rules
+Rule ID
+
+Business Rule
+
+BRULE-PAYEvery payment attempt shall be associated with exactly one booking.
+001
+BRULE-PAY- Duplicate payment requests for the same booking shall not create duplicate
+002
+bookings.
+BRULE-PAYBooking shall remain in Pending Payment until verification is completed.
+003
+BRULE-PAYCustomers may retry payment while the reservation remains active.
+004
+BRULE-PAY- Payment Processing shall not directly confirm the booking; confirmation shall
+005
+occur only after successful verification.
+
+13. Postconditions
+After this process:
+•
+
+Payment attempt is completed or pending verification.
+
+•
+
+Booking remains in a valid intermediate state.
+
+•
+
+Payment verification process begins.
+
+14. Success Criteria
+
+The process shall be considered successful when:
+•
+
+Payment request reaches the gateway.
+
+•
+
+Customer completes payment.
+
+•
+
+Payment proceeds to verification.
+
+15. Risks & Failure Scenarios
+The system shall safely handle:
+•
+
+Payment cancellation.
+
+•
+
+Network interruption.
+
+•
+
+Browser closure.
+
+•
+
+Duplicate payment attempts.
+
+•
+
+Payment timeout.
+
+•
+
+Gateway unavailability.
+
+16. Related Business Requirements
+Requirement ID Description
+BR-PAY-001
+
+Payment Processing
+
+BR-PAY-002
+
+Payment Verification
+
+BR-BOOK-002
+
+Booking Confirmation
+
+17. Future Enhancements
+•
+
+EMI Support
+
+•
+
+International Payments
+
+•
+
+Saved Payment Methods
+
+•
+
+One-click Payments
+
+.
+Chapter 2 – Business Process & User Journeys
+Section C – Payment Business Processes
+BP-PAY-002 – Payment Verification & Booking
+Completion
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-PAY-002
+
+Process Name
+
+Payment Verification & Booking Completion
+
+Domain
+
+Payment
+
+Module
+
+Payment Verification
+
+Primary Actor
+
+System
+
+Supporting Actors Payment Gateway, Booking Engine, Notification Service, Audit Service
+Priority
+
+Critical
+
+Frequency
+
+Very High
+
+Automation Level Fully Automated
+Process Owner
+
+Payment Verification Service
+
+Status
+
+Final Draft (Review Pending)
+
+2. Purpose
+The Payment Verification & Booking Completion process validates the payment received from
+the payment gateway and determines the final booking outcome.
+The objective is to ensure that bookings are confirmed only after successful payment
+verification while maintaining payment integrity, preventing duplicate confirmations and
+supporting recovery from temporary failures.
+
+3. Business Goal
+The process shall:
+
+•
+
+Verify payment authenticity.
+
+•
+
+Prevent duplicate booking confirmation.
+
+•
+
+Complete bookings automatically.
+
+•
+
+Handle delayed payment notifications.
+
+•
+
+Maintain transactional consistency.
+
+4. Actors
+Primary Actor
+•
+
+System
+
+Supporting Actors
+•
+
+Payment Verification Service
+
+•
+
+Payment Gateway (Webhook)
+
+•
+
+Booking Engine
+
+•
+
+Notification Service
+
+•
+
+Audit Service
+
+5. Trigger
+The process begins when the payment gateway notifies the platform of a payment result
+through a secure verification mechanism.
+
+6. Preconditions
+Before verification begins:
+•
+
+Booking exists in Pending Payment or Payment Processing state.
+
+•
+
+Payment Order exists.
+
+•
+
+Payment response has been received from the gateway.
+
+7. Main Workflow
+Step 1
+System receives the payment notification.
+↓
+Step 2
+
+System verifies the payment authenticity.
+↓
+Step 3
+Booking status is validated.
+↓
+Step 4
+Payment status is determined.
+↓
+Step 5
+If payment is successful:
+•
+
+Booking is confirmed.
+
+•
+
+Reserved slots become permanently booked.
+
+•
+
+Booking reference is generated.
+
+↓
+Step 6
+Notifications are sent to:
+•
+
+Customer
+
+•
+
+Turf Owner
+
+↓
+Step 7
+Payment transaction is recorded.
+↓
+Step 8
+Audit logs are created.
+↓
+Process Completed
+
+8. Booking State Transition
+The booking lifecycle shall follow:
+Draft
+↓
+
+Pending Payment
+↓
+Payment Processing
+↓
+Payment Successful
+↓
+Booking Confirmed
+If verification fails:
+Payment Failed
+↓
+Booking Cancelled
+↓
+Slots Released
+
+9. Notification Actions
+After successful booking:
+Customer receives:
+•
+
+Booking Confirmation
+
+•
+
+Booking ID
+
+•
+
+Payment Receipt
+
+Owner receives:
+•
+
+New Booking Notification
+
+10. Alternative Workflows
+AW-001 – Delayed Webhook
+If the payment notification arrives after a delay but within the configured verification window:
+The system shall continue verification and complete the booking if the payment is valid.
+
+AW-002 – Duplicate Notification
+If duplicate notifications are received:
+The booking shall not be processed more than once.
+
+11. Exception Workflows
+EX-001 – Payment Verification Failed
+Booking remains unconfirmed.
+Slots are released according to the configured policy.
+
+EX-002 – Payment Gateway Timeout
+Booking remains in Payment Processing until timeout or successful verification.
+
+EX-003 – Invalid Payment Signature
+Payment is rejected.
+Security incident is logged.
+
+EX-004 – Unknown Payment Status
+Booking remains under verification until a final status is determined or the verification timeout
+expires.
+
+12. Business Rules
+Rule ID
+
+Business Rule
+
+BRULEPAY-006
+
+Booking shall be confirmed only after successful payment verification.
+
+BRULEPAY-007
+
+Duplicate payment notifications shall not create duplicate bookings.
+
+BRULEPAY-008
+
+Payment verification shall occur before slot ownership becomes permanent.
+
+BRULEPAY-009
+
+Successful payment notifications received within the configured verification
+window shall be processed even if the initial reservation timer has expired.
+
+Rule ID
+
+Business Rule
+
+BRULEPAY-010
+
+Every payment verification event shall be recorded in the audit log.
+
+13. Postconditions
+After successful completion:
+•
+
+Booking is confirmed.
+
+•
+
+Slots become permanently booked.
+
+•
+
+Payment transaction is finalized.
+
+•
+
+Notifications are delivered.
+
+•
+
+Audit records are stored.
+
+14. Success Criteria
+The process shall be considered successful when:
+•
+
+Payment authenticity is verified.
+
+•
+
+Booking is confirmed exactly once.
+
+•
+
+Notifications are delivered successfully.
+
+•
+
+Audit records are generated.
+
+15. Risks & Failure Scenarios
+The system shall safely handle:
+•
+
+Delayed webhooks.
+
+•
+
+Duplicate webhook events.
+
+•
+
+Invalid signatures.
+
+•
+
+Network interruption.
+
+•
+
+Payment gateway downtime.
+
+•
+
+Unknown payment status.
+
+16. Related Business Requirements
+
+Requirement ID Description
+BR-PAY-002
+
+Payment Verification
+
+BR-BOOK-003
+
+Booking Completion
+
+BR-NOTIFY-001 Booking Notifications
+BR-AUDIT-001
+
+Payment Audit
+
+17. Future Enhancements
+•
+
+Automatic payment reconciliation reports.
+
+•
+
+Multi-gateway support.
+
+•
+
+Partial payment support.
+
+•
+
+Installment payment support.
+
+.
+Chapter 2 – Business Process & User Journeys
+Section D – Wallet Business Processes
+BP-WALLET-001 – Wallet Credit & Usage
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-WALLET-001
+
+Process Name
+
+Wallet Credit & Usage
+
+Domain
+
+Wallet
+
+Module
+
+Wallet Engine
+
+Primary Actor
+
+Customer
+
+Supporting Actors Wallet Service, Booking Engine, Promotion Engine, Super Admin
+Priority
+
+High
+
+Frequency
+
+High
+
+Automation Level Fully Automated (Administrative actions are Semi-Automated)
+Process Owner
+
+Wallet Service
+
+Status
+
+Final Draft (Review Pending)
+
+2. Purpose
+The Wallet Credit & Usage process manages the customer's platform wallet by securely
+maintaining wallet credits, debits and balance.
+The wallet provides a centralized balance that customers may use to partially or fully pay for
+bookings, while maintaining complete transaction traceability.
+The objective is to create a transparent, auditable and configuration-driven wallet system.
+
+3. Business Goal
+The process shall:
+
+•
+
+Maintain a single wallet balance for every customer.
+
+•
+
+Record every wallet operation as an independent transaction.
+
+•
+
+Allow customers to use wallet balance during booking.
+
+•
+
+Support promotional rewards and refunds.
+
+•
+
+Provide complete wallet history.
+
+4. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+Wallet Service
+
+•
+
+Booking Engine
+
+•
+
+Promotion Engine
+
+•
+
+Super Admin
+
+5. Trigger
+The process begins whenever:
+•
+
+A wallet credit is generated.
+
+•
+
+A wallet debit is required.
+
+•
+
+Customer chooses to use wallet balance.
+
+•
+
+Super Admin performs a wallet adjustment.
+
+6. Preconditions
+Before this process begins:
+•
+
+Customer account exists.
+
+•
+
+Customer wallet exists.
+
+•
+
+Wallet status is Active.
+
+•
+
+Wallet Service is operational.
+
+7. Main Workflow
+Wallet Credit Flow
+
+Step 1
+A valid wallet credit event occurs.
+Examples:
+•
+
+Referral Reward
+
+•
+
+Booking Milestone Reward
+
+•
+
+Refund
+
+•
+
+Promotional Credit
+
+•
+
+Manual Credit
+
+↓
+Step 2
+Wallet Service validates the event.
+↓
+Step 3
+A Wallet Transaction is created.
+↓
+Step 4
+Wallet balance is updated.
+↓
+Step 5
+Customer receives a wallet notification.
+
+Wallet Usage Flow
+Step 1
+Customer reaches the Booking Confirmation page.
+↓
+Step 2
+System displays:
+•
+
+Available Wallet Balance
+
+•
+
+Use Wallet Balance option
+
+↓
+Step 3
+
+Customer decides whether to use wallet balance.
+↓
+Step 4
+If enabled:
+Wallet amount is applied to the booking.
+↓
+Step 5
+Remaining payable amount is recalculated.
+↓
+Step 6
+Wallet debit transaction is created only after successful booking completion.
+↓
+Process Completed
+
+8. Wallet Credit Sources
+The wallet shall support credits from:
+•
+
+Referral Rewards
+
+•
+
+Booking Milestone Rewards
+
+•
+
+Booking Refunds
+
+•
+
+Promotional Credits
+
+•
+
+Manual Credits by Super Admin
+
+9. Wallet Debit Sources
+The wallet shall support debits for:
+•
+
+Booking Payments
+
+•
+
+Manual Debit by Super Admin
+
+•
+
+Administrative Wallet Adjustments
+
+10. Wallet Information Display
+Customers shall be able to view:
+•
+
+Current Wallet Balance
+
+•
+
+Total Credits
+
+•
+
+Total Debits
+
+•
+
+Recent Transactions
+
+•
+
+Transaction Details
+
+•
+
+Transaction Reference ID
+
+•
+
+Transaction Date & Time
+
+11. Wallet Transaction History
+Each wallet transaction shall include:
+•
+
+Transaction ID
+
+•
+
+Reference ID
+
+•
+
+Transaction Type (Credit / Debit)
+
+•
+
+Source
+
+•
+
+Amount
+
+•
+
+Date & Time
+
+•
+
+Status
+
+•
+
+Description
+
+Example:
+Type Source
+
+Amount Reference
+
+Credit Referral Reward ₹200
+
+REF-000123
+
+Debit Booking Payment ₹450
+
+BOOK-001245
+
+Credit Refund
+
+₹800
+
+BOOK-001245
+
+Credit Admin Credit
+
+₹500
+
+ADMIN-004
+
+12. Wallet History Filters
+Customers shall be able to filter wallet history by:
+•
+
+All Transactions
+
+•
+
+Credits
+
+•
+
+Debits
+
+•
+
+Referral Rewards
+
+•
+
+Booking Payments
+
+•
+
+Refunds
+
+•
+
+Promotional Rewards
+
+13. Wallet Usage Rules
+The system shall support:
+•
+
+Partial wallet payment.
+
+•
+
+Full wallet payment.
+
+•
+
+Combined wallet + online payment.
+
+Examples:
+Booking Amount: ₹1,200
+Wallet Balance: ₹700
+Wallet Applied: ₹700
+Remaining Online Payment: ₹500
+If wallet balance exceeds the payable amount, only the required amount shall be deducted.
+
+14. Wallet States
+The wallet shall support the following states:
+State
+
+Description
+
+Active
+
+Normal operation
+
+Frozen
+
+Credits allowed, debit and usage restricted
+
+Closed (Future) Wallet permanently closed
+
+15. Alternative Workflows
+AW-001 – Customer Chooses Not to Use Wallet
+Booking continues with the full online payment amount.
+
+AW-002 – Insufficient Wallet Balance
+The available wallet balance is applied (if selected), and the remaining amount is paid online.
+
+AW-003 – Full Wallet Payment
+If the wallet balance completely covers the payable amount:
+No online payment is required.
+The booking proceeds directly to booking completion.
+
+16. Exception Workflows
+EX-001 – Wallet Frozen
+Wallet cannot be used for bookings.
+Customer is informed.
+
+EX-002 – Wallet Service Failure
+Wallet balance cannot be retrieved.
+Booking proceeds without wallet usage.
+Incident is logged.
+
+EX-003 – Transaction Creation Failure
+Wallet balance shall not be updated.
+Administrative review shall be required.
+
+17. Business Rules
+Rule ID
+
+Business Rule
+
+BRULEWALLET-001
+
+Every customer shall have exactly one wallet.
+
+BRULEWALLET-002
+
+Wallet balance shall never be updated directly; every balance change shall be
+recorded as a wallet transaction.
+
+BRULEWALLET-003
+
+Customers shall explicitly choose whether to use wallet balance during
+booking.
+
+BRULEWALLET-004
+
+Wallet balance shall never become negative.
+
+BRULEWALLET-005
+
+Every wallet transaction shall contain a unique transaction reference.
+
+Rule ID
+
+Business Rule
+
+BRULEWALLET-006
+
+Credits from referral rewards, milestone rewards, refunds, promotional
+campaigns and manual credits shall contribute to a unified wallet balance.
+
+BRULEWALLET-007
+
+Frozen wallets shall not be usable for booking payments.
+
+BRULEWALLET-008
+
+Wallet transaction history shall remain permanently available for audit
+purposes.
+
+18. Postconditions
+Upon successful completion:
+•
+
+Wallet balance is updated correctly.
+
+•
+
+Wallet transaction is recorded.
+
+•
+
+Booking payment is adjusted (if wallet used).
+
+•
+
+Customer can view the updated wallet history.
+
+19. Success Criteria
+The process shall be considered successful when:
+•
+
+Wallet transactions are recorded accurately.
+
+•
+
+Wallet balance reflects all valid transactions.
+
+•
+
+Customer successfully uses wallet balance (if selected).
+
+•
+
+Complete transaction history is available.
+
+20. Risks & Failure Scenarios
+The system shall safely handle:
+•
+
+Duplicate wallet transactions.
+
+•
+
+Failed wallet updates.
+
+•
+
+Concurrent wallet usage requests.
+
+•
+
+Wallet service downtime.
+
+•
+
+Invalid administrative adjustments.
+
+•
+
+Frozen wallet usage attempts.
+
+21. Related Business Requirements
+Requirement ID Description
+BR-WALLET-001 Wallet Management
+BR-WALLET-002 Wallet Transactions
+BR-PROMO-001 Promotion Engine
+BR-BOOK-002
+
+Booking Confirmation
+
+BR-PAY-002
+
+Payment Verification
+
+22. Future Enhancements
+•
+
+Wallet Statements (PDF)
+
+•
+
+Wallet Expiry Notifications
+
+•
+
+Cashback Campaigns
+
+•
+
+Loyalty Points Integration
+
+•
+
+Corporate Wallet Programs
+
+.
+Chapter 2 – Business Process & User Journeys
+Section D – Wallet Business Processes
+BP-WALLET-001 – Wallet Credit & Usage
+1. Process Metadata
+Field
+
+Value
+
+Process ID
+
+BP-WALLET-001
+
+Process Name
+
+Wallet Credit & Usage
+
+Domain
+
+Wallet
+
+Module
+
+Wallet Engine
+
+Primary Actor
+
+Customer
+
+Supporting Actors Wallet Service, Booking Engine, Promotion Engine, Super Admin
+Priority
+
+High
+
+Frequency
+
+High
+
+Automation Level Fully Automated (Administrative actions are Semi-Automated)
+Process Owner
+
+Wallet Service
+
+Status
+
+Final Draft (Review Pending)
+
+2. Purpose
+The Wallet Credit & Usage process manages the customer's platform wallet by securely
+maintaining wallet credits, debits and balance.
+The wallet provides a centralized balance that customers may use to partially or fully pay for
+bookings, while maintaining complete transaction traceability.
+The objective is to create a transparent, auditable and configuration-driven wallet system.
+
+3. Business Goal
+The process shall:
+
+•
+
+Maintain a single wallet balance for every customer.
+
+•
+
+Record every wallet operation as an independent transaction.
+
+•
+
+Allow customers to use wallet balance during booking.
+
+•
+
+Support promotional rewards and refunds.
+
+•
+
+Provide complete wallet history.
+
+4. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+Wallet Service
+
+•
+
+Booking Engine
+
+•
+
+Promotion Engine
+
+•
+
+Super Admin
+
+5. Trigger
+The process begins whenever:
+•
+
+A wallet credit is generated.
+
+•
+
+A wallet debit is required.
+
+•
+
+Customer chooses to use wallet balance.
+
+•
+
+Super Admin performs a wallet adjustment.
+
+6. Preconditions
+Before this process begins:
+•
+
+Customer account exists.
+
+•
+
+Customer wallet exists.
+
+•
+
+Wallet status is Active.
+
+•
+
+Wallet Service is operational.
+
+7. Main Workflow
+Wallet Credit Flow
+
+Step 1
+A valid wallet credit event occurs.
+Examples:
+•
+
+Referral Reward
+
+•
+
+Booking Milestone Reward
+
+•
+
+Refund
+
+•
+
+Promotional Credit
+
+•
+
+Manual Credit
+
+↓
+Step 2
+Wallet Service validates the event.
+↓
+Step 3
+A Wallet Transaction is created.
+↓
+Step 4
+Wallet balance is updated.
+↓
+Step 5
+Customer receives a wallet notification.
+
+Wallet Usage Flow
+Step 1
+Customer reaches the Booking Confirmation page.
+↓
+Step 2
+System displays:
+•
+
+Available Wallet Balance
+
+•
+
+Use Wallet Balance option
+
+↓
+Step 3
+
+Customer decides whether to use wallet balance.
+↓
+Step 4
+If enabled:
+Wallet amount is applied to the booking.
+↓
+Step 5
+Remaining payable amount is recalculated.
+↓
+Step 6
+Wallet debit transaction is created only after successful booking completion.
+↓
+Process Completed
+
+8. Wallet Credit Sources
+The wallet shall support credits from:
+•
+
+Referral Rewards
+
+•
+
+Booking Milestone Rewards
+
+•
+
+Booking Refunds
+
+•
+
+Promotional Credits
+
+•
+
+Manual Credits by Super Admin
+
+9. Wallet Debit Sources
+The wallet shall support debits for:
+•
+
+Booking Payments
+
+•
+
+Manual Debit by Super Admin
+
+•
+
+Administrative Wallet Adjustments
+
+10. Wallet Information Display
+Customers shall be able to view:
+•
+
+Current Wallet Balance
+
+•
+
+Total Credits
+
+•
+
+Total Debits
+
+•
+
+Recent Transactions
+
+•
+
+Transaction Details
+
+•
+
+Transaction Reference ID
+
+•
+
+Transaction Date & Time
+
+11. Wallet Transaction History
+Each wallet transaction shall include:
+•
+
+Transaction ID
+
+•
+
+Reference ID
+
+•
+
+Transaction Type (Credit / Debit)
+
+•
+
+Source
+
+•
+
+Amount
+
+•
+
+Date & Time
+
+•
+
+Status
+
+•
+
+Description
+
+Example:
+Type Source
+
+Amount Reference
+
+Credit Referral Reward ₹200
+
+REF-000123
+
+Debit Booking Payment ₹450
+
+BOOK-001245
+
+Credit Refund
+
+₹800
+
+BOOK-001245
+
+Credit Admin Credit
+
+₹500
+
+ADMIN-004
+
+12. Wallet History Filters
+Customers shall be able to filter wallet history by:
+•
+
+All Transactions
+
+•
+
+Credits
+
+•
+
+Debits
+
+•
+
+Referral Rewards
+
+•
+
+Booking Payments
+
+•
+
+Refunds
+
+•
+
+Promotional Rewards
+
+13. Wallet Usage Rules
+The system shall support:
+•
+
+Partial wallet payment.
+
+•
+
+Full wallet payment.
+
+•
+
+Combined wallet + online payment.
+
+Examples:
+Booking Amount: ₹1,200
+Wallet Balance: ₹700
+Wallet Applied: ₹700
+Remaining Online Payment: ₹500
+If wallet balance exceeds the payable amount, only the required amount shall be deducted.
+
+14. Wallet States
+The wallet shall support the following states:
+State
+
+Description
+
+Active
+
+Normal operation
+
+Frozen
+
+Credits allowed, debit and usage restricted
+
+Closed (Future) Wallet permanently closed
+
+15. Alternative Workflows
+AW-001 – Customer Chooses Not to Use Wallet
+Booking continues with the full online payment amount.
+
+AW-002 – Insufficient Wallet Balance
+The available wallet balance is applied (if selected), and the remaining amount is paid online.
+
+AW-003 – Full Wallet Payment
+If the wallet balance completely covers the payable amount:
+No online payment is required.
+The booking proceeds directly to booking completion.
+
+16. Exception Workflows
+EX-001 – Wallet Frozen
+Wallet cannot be used for bookings.
+Customer is informed.
+
+EX-002 – Wallet Service Failure
+Wallet balance cannot be retrieved.
+Booking proceeds without wallet usage.
+Incident is logged.
+
+EX-003 – Transaction Creation Failure
+Wallet balance shall not be updated.
+Administrative review shall be required.
+
+17. Business Rules
+Rule ID
+
+Business Rule
+
+BRULEWALLET-001
+
+Every customer shall have exactly one wallet.
+
+BRULEWALLET-002
+
+Wallet balance shall never be updated directly; every balance change shall be
+recorded as a wallet transaction.
+
+BRULEWALLET-003
+
+Customers shall explicitly choose whether to use wallet balance during
+booking.
+
+BRULEWALLET-004
+
+Wallet balance shall never become negative.
+
+BRULEWALLET-005
+
+Every wallet transaction shall contain a unique transaction reference.
+
+Rule ID
+
+Business Rule
+
+BRULEWALLET-006
+
+Credits from referral rewards, milestone rewards, refunds, promotional
+campaigns and manual credits shall contribute to a unified wallet balance.
+
+BRULEWALLET-007
+
+Frozen wallets shall not be usable for booking payments.
+
+BRULEWALLET-008
+
+Wallet transaction history shall remain permanently available for audit
+purposes.
+
+18. Postconditions
+Upon successful completion:
+•
+
+Wallet balance is updated correctly.
+
+•
+
+Wallet transaction is recorded.
+
+•
+
+Booking payment is adjusted (if wallet used).
+
+•
+
+Customer can view the updated wallet history.
+
+19. Success Criteria
+The process shall be considered successful when:
+•
+
+Wallet transactions are recorded accurately.
+
+•
+
+Wallet balance reflects all valid transactions.
+
+•
+
+Customer successfully uses wallet balance (if selected).
+
+•
+
+Complete transaction history is available.
+
+20. Risks & Failure Scenarios
+The system shall safely handle:
+•
+
+Duplicate wallet transactions.
+
+•
+
+Failed wallet updates.
+
+•
+
+Concurrent wallet usage requests.
+
+•
+
+Wallet service downtime.
+
+•
+
+Invalid administrative adjustments.
+
+•
+
+Frozen wallet usage attempts.
+
+21. Related Business Requirements
+Requirement ID Description
+BR-WALLET-001 Wallet Management
+BR-WALLET-002 Wallet Transactions
+BR-PROMO-001 Promotion Engine
+BR-BOOK-002
+
+Booking Confirmation
+
+BR-PAY-002
+
+Payment Verification
+
+22. Future Enhancements
+•
+
+Wallet Statements (PDF)
+
+•
+
+Wallet Expiry Notifications
+
+•
+
+Cashback Campaigns
+
+•
+
+Loyalty Points Integration
+
+•
+
+Corporate Wallet Programs
+
+.
+Chapter 2 – Business Process & User Journeys
+Section E – Promotion & Marketing Business Processes
+BP-PROMO-001 – Promotion Engine & Coupon
+Validation
+1. Purpose
+This process manages all customer promotions, coupons, referral benefits and booking
+milestone rewards through a centralized Promotion Engine controlled entirely by the Super
+Administrator.
+
+2. Business Goal
+The Promotion Engine shall:
+•
+
+Apply valid promotions automatically.
+
+•
+
+Validate coupon eligibility.
+
+•
+
+Prevent duplicate promotion usage.
+
+•
+
+Allow Super Admin to configure all marketing campaigns without code changes.
+
+3. Actors
+Primary Actor
+•
+
+Customer
+
+Supporting Actors
+•
+
+Promotion Engine
+
+•
+
+Booking Engine
+
+•
+
+Wallet Service
+
+•
+
+Super Administrator
+
+4. Trigger
+Process starts when:
+•
+
+Customer reaches Booking Confirmation.
+
+•
+
+Customer enters a coupon.
+
+•
+
+Booking becomes eligible for a reward.
+
+•
+
+Referral conditions are satisfied.
+
+5. Promotion Types (Version 1)
+The platform shall support:
+•
+
+Coupon Codes
+
+•
+
+Referral Rewards
+
+•
+
+First Booking Discount
+
+•
+
+Booking Milestone Rewards
+
+•
+
+Promotional Campaign Credits
+
+•
+
+Admin Manual Promotions
+
+6. Main Workflow
+Customer reaches Booking Summary.
+↓
+Promotion Engine evaluates:
+•
+
+First Booking Offer
+
+•
+
+Active Coupon
+
+•
+
+Referral Eligibility
+
+•
+
+Booking Milestone
+
+•
+
+Campaign Eligibility
+
+↓
+Eligible promotions are applied.
+↓
+Wallet rewards are generated (if applicable).
+↓
+Final payable amount is calculated.
+↓
+Booking proceeds to payment.
+
+7. Coupon Validation Rules
+Coupon validation shall verify:
+•
+
+Coupon Exists
+
+•
+
+Coupon Active
+
+•
+
+Campaign Active
+
+•
+
+Valid Date
+
+•
+
+Usage Limit
+
+•
+
+Per User Limit
+
+•
+
+Minimum Booking Amount
+
+•
+
+Eligible Customer Type
+
+•
+
+Applicable Sports
+
+•
+
+Applicable Turf
+
+•
+
+Applicable City
+
+Only valid coupons shall be applied.
+
+8. Referral Rules
+Super Admin shall configure:
+•
+
+Referral Enabled/Disabled
+
+•
+
+Reward Amount
+
+•
+
+Reward Type
+
+•
+
+Minimum Booking Requirement
+
+•
+
+Maximum Referral Limit
+
+•
+
+Campaign Duration
+
+Rewards shall be credited to the customer's wallet after successful eligibility verification.
+
+9. Booking Milestone Rules
+Examples:
+Booking Count Reward
+1
+
+First Booking Discount
+
+5
+
+₹200 Wallet Credit
+
+Booking Count Reward
+10
+
+10% Discount
+
+20
+
+₹500 Wallet Credit
+
+All milestone rules shall be configurable by Super Admin.
+
+10. Promotion Priority
+When multiple promotions are available:
+1. Coupon
+2. First Booking Offer
+3. Booking Milestone Reward
+4. Referral Reward
+5. Promotional Campaign
+Priority shall be configurable.
+
+11. Alternative Workflows
+•
+
+Invalid Coupon
+
+•
+
+Expired Coupon
+
+•
+
+Coupon Usage Limit Reached
+
+•
+
+Promotion Disabled
+
+•
+
+Customer Not Eligible
+
+12. Exception Workflows
+•
+
+Promotion Service Failure
+
+•
+
+Wallet Credit Failure
+
+•
+
+Coupon Validation Failure
+
+•
+
+Duplicate Reward Attempt
+
+13. Business Rules
+•
+
+Only active promotions shall be applied.
+
+•
+
+Promotion eligibility shall be verified before payment.
+
+•
+
+Duplicate rewards are prohibited.
+
+•
+
+Wallet rewards shall generate wallet transactions.
+
+•
+
+Super Admin may enable or disable any promotion without software deployment.
+
+•
+
+Promotion rules shall be configuration-driven.
+
+14. Success Criteria
+•
+
+Eligible promotions applied correctly.
+
+•
+
+Invalid promotions rejected.
+
+•
+
+Wallet rewards credited successfully.
+
+•
+
+Final amount calculated accurately.
+
+15. Related Requirements
+•
+
+BR-PROMO-001
+
+•
+
+BR-WALLET-001
+
+•
+
+BR-BOOK-002
+
+Architect Note
+Promotion Engine is now centralized.
+Nothing is hardcoded.
+Everything—including referral, first booking offers, milestone rewards, coupons and campaign
+activation—is controlled from the Super Admin Panel.
+BP-PROMO-001 Final Draft.
+
+.
+Chapter 2 – Business Process & User Journeys
+Section E – Promotion & Marketing Business Processes
+BP-PROMO-002 – Super Admin Promotion Management
+1. Purpose
+This process enables the Super Administrator to create, configure, activate, modify, schedule
+and disable all promotional campaigns from a centralized administration panel without
+requiring software deployment.
+
+2. Business Goal
+The Super Administrator shall be able to:
+•
+
+Create marketing campaigns.
+
+•
+
+Configure referral programs.
+
+•
+
+Configure booking milestone rewards.
+
+•
+
+Manage coupon campaigns.
+
+•
+
+Schedule promotional campaigns.
+
+•
+
+Enable or disable campaigns at any time.
+
+•
+
+Monitor campaign performance.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Actors
+•
+
+Promotion Engine
+
+•
+
+Wallet Service
+
+•
+
+Analytics Service
+
+•
+
+Notification Service
+
+4. Trigger
+
+The process begins when the Super Administrator accesses the Promotion Management
+module.
+
+5. Promotion Types Supported
+The administrator shall manage:
+•
+
+Coupon Campaigns
+
+•
+
+Referral Programs
+
+•
+
+First Booking Offers
+
+•
+
+Booking Milestone Rewards
+
+•
+
+Promotional Wallet Credits
+
+•
+
+Seasonal Campaigns
+
+•
+
+Festival Campaigns
+
+•
+
+Manual Promotional Campaigns
+
+6. Main Workflow
+Administrator opens Promotion Management.
+↓
+Creates or edits a campaign.
+↓
+Configures:
+
+↓
+
+•
+
+Campaign Name
+
+•
+
+Campaign Type
+
+•
+
+Discount Type
+
+•
+
+Reward Type
+
+•
+
+Reward Amount
+
+•
+
+Eligibility Rules
+
+•
+
+Usage Limits
+
+•
+
+Start Date
+
+•
+
+End Date
+
+•
+
+Campaign Status
+
+System validates configuration.
+↓
+Campaign is saved.
+↓
+Promotion Engine immediately begins using the updated configuration (according to activation
+schedule).
+
+7. Coupon Configuration
+Administrator shall configure:
+•
+
+Coupon Code
+
+•
+
+Discount Type (Flat / Percentage)
+
+•
+
+Discount Value
+
+•
+
+Maximum Discount
+
+•
+
+Minimum Booking Amount
+
+•
+
+Usage Limit
+
+•
+
+Per User Limit
+
+•
+
+Valid From
+
+•
+
+Valid Until
+
+•
+
+Applicable City
+
+•
+
+Applicable Turf(s)
+
+•
+
+Applicable Sport(s)
+
+•
+
+Active / Inactive Status
+
+8. Referral Configuration
+Administrator shall configure:
+•
+
+Enable / Disable Referral Program
+
+•
+
+Reward Amount
+
+•
+
+Reward Type (Wallet Credit / Discount)
+
+•
+
+Referrer Reward
+
+•
+
+New User Reward
+
+•
+
+Minimum Booking Requirement
+
+•
+
+Maximum Referral Count
+
+•
+
+Campaign Duration
+
+9. Booking Milestone Configuration
+Administrator shall configure unlimited milestone rules.
+Example:
+Booking Count Reward
+1
+
+₹100 Discount
+
+5
+
+₹200 Wallet Credit
+
+10
+
+15% Discount
+
+20
+
+₹500 Wallet Credit
+
+50
+
+Free Booking Coupon
+
+10. Campaign Scheduling
+Every campaign shall support:
+•
+
+Start Date
+
+•
+
+End Date
+
+•
+
+Active
+
+•
+
+Scheduled
+
+•
+
+Expired
+
+•
+
+Disabled
+
+Campaign activation and expiry shall occur automatically.
+
+11. Campaign Analytics
+Administrator shall be able to view:
+•
+
+Total Campaign Usage
+
+•
+
+Total Discounts Given
+
+•
+
+Wallet Rewards Issued
+
+•
+
+Revenue Generated
+
+•
+
+Conversion Rate
+
+•
+
+Most Used Coupon
+
+•
+
+Most Successful Campaign
+
+12. Alternative Workflows
+•
+
+Campaign Saved as Draft.
+
+•
+
+Campaign Scheduled for Future Activation.
+
+•
+
+Campaign Disabled Immediately.
+
+13. Exception Workflows
+•
+
+Duplicate Coupon Code.
+
+•
+
+Invalid Campaign Dates.
+
+•
+
+Invalid Reward Configuration.
+
+•
+
+Promotion Engine Unavailable.
+
+•
+
+Campaign Save Failure.
+
+14. Business Rules
+•
+
+Coupon codes shall be unique.
+
+•
+
+Only one active campaign with the same coupon code shall exist.
+
+•
+
+Campaign dates shall be validated.
+
+•
+
+Expired campaigns shall stop automatically.
+
+•
+
+Disabled campaigns shall not be evaluated.
+
+•
+
+Every administrative action shall generate an audit log.
+
+•
+
+Promotion changes shall not affect already confirmed bookings.
+
+15. Success Criteria
+•
+
+Campaign created successfully.
+
+•
+
+Promotion activated successfully.
+
+•
+
+Promotion evaluated correctly.
+
+•
+
+Analytics updated.
+
+•
+
+Audit records generated.
+
+16. Related Business Requirements
+•
+
+BR-PROMO-002
+
+•
+
+BR-ADMIN-001
+
+•
+
+BR-WALLET-001
+
+•
+
+BR-AUDIT-001
+
+Chapter 2 – Business Process & User Journeys
+Section F – Notification Business Processes
+BP-NOTIFY-001 – Notification Management
+1. Purpose
+This process manages all customer, turf owner and Super Administrator notifications generated
+by the platform.
+The Notification Engine ensures timely delivery of important events while allowing users to
+manage their notification preferences.
+
+2. Business Goal
+The Notification Engine shall:
+•
+
+Deliver real-time booking updates.
+
+•
+
+Notify customers about payment and wallet events.
+
+•
+
+Notify turf owners about bookings.
+
+•
+
+Broadcast platform announcements.
+
+•
+
+Support multiple notification channels.
+
+•
+
+Respect user notification preferences.
+
+3. Actors
+Primary Actors
+•
+
+Customer
+
+•
+
+Turf Owner
+
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+Notification Service
+
+•
+
+Booking Engine
+
+•
+
+Payment Engine
+
+•
+
+Wallet Engine
+
+•
+
+Promotion Engine
+
+4. Supported Notification Channels
+Version 1 shall support:
+•
+
+In-App Notifications
+
+•
+
+Email Notifications
+
+Future Support:
+•
+
+SMS
+
+•
+
+Push Notifications
+
+•
+
+WhatsApp
+
+Notification channels shall be configurable through platform settings.
+
+5. Trigger Events
+Notifications shall be generated for:
+Booking
+•
+
+Booking Created
+
+•
+
+Booking Confirmed
+
+•
+
+Booking Cancelled
+
+•
+
+Booking Rescheduled
+
+•
+
+Booking Reminder
+
+Payment
+•
+
+Payment Success
+
+•
+
+Payment Failed
+
+•
+
+Refund Initiated
+
+•
+
+Refund Completed
+
+Wallet
+•
+
+Wallet Credit
+
+•
+
+Wallet Debit
+
+•
+
+Manual Wallet Adjustment
+
+Promotions
+•
+
+Coupon Received
+
+•
+
+Referral Reward
+
+•
+
+Milestone Reward
+
+•
+
+Campaign Launch
+
+Admin
+•
+
+Platform Announcement
+
+•
+
+Maintenance Notice
+
+•
+
+Policy Updates
+
+Owner
+•
+
+New Booking
+
+•
+
+Booking Cancellation
+
+•
+
+Review Received
+
+6. Main Workflow
+Event occurs.
+↓
+Notification Engine receives event.
+↓
+Notification template is selected.
+↓
+User notification preferences are checked.
+↓
+Notification is generated.
+↓
+Notification is delivered through supported channels.
+↓
+Delivery status is recorded.
+
+7. Notification Preferences
+Each user may configure:
+•
+
+Booking Notifications
+
+•
+
+Payment Notifications
+
+•
+
+Wallet Notifications
+
+•
+
+Promotional Notifications
+
+•
+
+Announcement Notifications
+
+Critical security notifications cannot be disabled.
+
+8. Notification History
+Each user shall have access to:
+•
+
+Notification Title
+
+•
+
+Notification Type
+
+•
+
+Date & Time
+
+•
+
+Read / Unread Status
+
+•
+
+Related Reference ID
+
+Notification history shall remain available for at least 90 days (configurable).
+
+9. Alternative Workflows
+•
+
+User disables promotional notifications.
+
+•
+
+Email delivery fails.
+
+•
+
+Notification marked as read.
+
+•
+
+Notification archived.
+
+10. Exception Workflows
+•
+
+Notification service unavailable.
+
+•
+
+Invalid recipient.
+
+•
+
+Template unavailable.
+
+•
+
+Delivery failure.
+
+The system shall retry failed notifications according to the configured retry policy.
+
+11. Business Rules
+•
+
+Every notification shall have a unique Notification ID.
+
+•
+
+Notification templates shall be centrally managed.
+
+•
+
+Critical notifications cannot be disabled.
+
+•
+
+Duplicate notifications for the same event shall be prevented.
+
+•
+
+Delivery status shall be logged.
+
+•
+
+Failed notifications shall be retried automatically.
+
+12. Success Criteria
+•
+
+Notification generated successfully.
+
+•
+
+Correct recipient identified.
+
+•
+
+Delivery status recorded.
+
+•
+
+User receives timely notification.
+
+13. Related Business Requirements
+•
+
+BR-NOTIFY-001
+
+•
+
+BR-BOOK-003
+
+•
+
+BR-PAY-002
+
+•
+
+BR-WALLET-001
+
+•
+
+BR-PROMO-001
+
+Chapter 2 – Business Process & User Journeys
+
+Section F – Notification Business Processes
+BP-NOTIFY-002 – Announcement & Broadcast
+Management
+1. Purpose
+This process enables the Super Administrator to create, schedule and deliver platform-wide or
+targeted announcements to customers and turf owners through centralized notification
+management.
+
+2. Business Goal
+The system shall:
+•
+
+Broadcast announcements.
+
+•
+
+Schedule notifications.
+
+•
+
+Target specific user groups.
+
+•
+
+Support maintenance notifications.
+
+•
+
+Deliver marketing campaigns.
+
+•
+
+Maintain announcement history.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+Notification Service
+
+•
+
+User Management Service
+
+•
+
+Promotion Engine
+
+4. Trigger
+The process begins when the Super Administrator creates or schedules an announcement.
+
+5. Supported Announcement Types
+The platform shall support:
+
+•
+
+General Announcement
+
+•
+
+Maintenance Notice
+
+•
+
+Promotional Campaign
+
+•
+
+New Feature Announcement
+
+•
+
+Policy Update
+
+•
+
+Emergency Alert
+
+•
+
+Festival Greetings
+
+•
+
+City-specific Announcement
+
+6. Target Audience
+Announcements may target:
+•
+
+All Customers
+
+•
+
+All Turf Owners
+
+•
+
+Specific Customers
+
+•
+
+Specific Owners
+
+•
+
+Selected City
+
+•
+
+Selected Turf Owners
+
+•
+
+Custom User Groups
+
+7. Main Workflow
+Administrator opens Announcement Management.
+↓
+Creates announcement.
+↓
+Configures:
+•
+
+Title
+
+•
+
+Description
+
+•
+
+Target Audience
+
+•
+
+Delivery Channels
+
+•
+
+Priority
+
+•
+
+Start Date
+
+•
+
+End Date
+
+↓
+System validates configuration.
+↓
+Announcement is scheduled or published.
+↓
+Notification Service delivers the announcement.
+↓
+Delivery status is recorded.
+
+8. Scheduling Rules
+Announcements shall support:
+•
+
+Publish Immediately
+
+•
+
+Schedule for Future
+
+•
+
+Expire Automatically
+
+•
+
+Manual Disable
+
+9. Delivery Channels
+Version 1:
+•
+
+In-App
+
+•
+
+Email
+
+Future:
+•
+
+SMS
+
+•
+
+Push Notification
+
+•
+
+WhatsApp
+
+10. Announcement Status
+Status
+
+Description
+
+Draft
+
+Not published
+
+Scheduled Waiting for start time
+
+Status
+
+Description
+
+Active
+
+Currently visible
+
+Expired
+
+Campaign ended
+
+Disabled
+
+Manually stopped
+
+11. Alternative Workflows
+•
+
+Save as Draft.
+
+•
+
+Publish Immediately.
+
+•
+
+Schedule Future Announcement.
+
+•
+
+Disable Active Announcement.
+
+12. Exception Workflows
+•
+
+Invalid target audience.
+
+•
+
+Notification service unavailable.
+
+•
+
+Scheduling conflict.
+
+•
+
+Delivery failure.
+
+Failed deliveries shall follow the configured retry policy.
+
+13. Business Rules
+•
+
+Only Super Administrators may publish announcements.
+
+•
+
+Announcements shall support scheduling.
+
+•
+
+Expired announcements shall automatically become inactive.
+
+•
+
+Disabled announcements shall stop future deliveries immediately.
+
+•
+
+Every announcement action shall generate an audit record.
+
+•
+
+Delivery statistics shall be maintained for reporting.
+
+14. Success Criteria
+•
+
+Announcement published successfully.
+
+•
+
+Correct audience targeted.
+
+•
+
+Delivery statistics generated.
+
+•
+
+Audit records maintained.
+
+15. Related Business Requirements
+•
+
+BR-NOTIFY-002
+
+•
+
+BR-ADMIN-001
+
+•
+
+BR-AUDIT-001
+
+Chapter 2 – Business Process & User Journeys
+Section G – Turf Owner Business Processes
+BP-OWNER-001 – Turf Owner Registration & KYC
+Verification
+1. Purpose
+This process enables sports turf owners to register on the platform, complete identity
+verification (KYC), and become eligible to onboard their sports facilities.
+The objective is to ensure that only verified and approved business owners can operate on the
+platform.
+
+2. Business Goal
+The process shall:
+•
+
+Register new turf owners.
+
+•
+
+Verify owner identity.
+
+•
+
+Collect mandatory business information.
+
+•
+
+Prevent duplicate registrations.
+
+•
+
+Allow Super Administrator to approve or reject owner applications.
+
+3. Actors
+Primary Actor
+•
+
+Turf Owner
+
+Supporting Actors
+•
+
+Authentication Service
+
+•
+
+KYC Verification Service
+
+•
+
+Super Administrator
+
+•
+
+Notification Service
+
+4. Trigger
+The process begins when a new turf owner selects Register as Turf Owner.
+
+5. Registration Information
+The owner shall provide:
+Personal Information
+•
+
+Full Name
+
+•
+
+Mobile Number
+
+•
+
+Email Address
+
+•
+
+Password
+
+Business Information
+•
+
+Business Name
+
+•
+
+Business Address
+
+•
+
+City
+
+•
+
+GST Number (Optional)
+
+•
+
+PAN Number (Optional)
+
+•
+
+Aadhaar Number (Optional / As per business policy)
+
+Bank Information
+•
+
+Account Holder Name
+
+•
+
+Bank Name
+
+•
+
+Account Number
+
+•
+
+IFSC Code
+
+6. KYC Documents
+The platform shall support uploading:
+•
+
+Government Identity Proof
+
+•
+
+Business Proof (Optional)
+
+•
+
+Bank Proof (Cancelled Cheque / Passbook)
+
+Document types shall be configurable by Super Admin.
+
+7. Main Workflow
+Owner selects Register as Turf Owner.
+↓
+
+Enters registration details.
+↓
+Uploads KYC documents.
+↓
+System validates submitted information.
+↓
+Owner account is created with Pending Verification status.
+↓
+Super Administrator reviews the application.
+↓
+Application is:
+•
+
+Approved
+
+•
+
+Rejected
+
+•
+
+Sent Back for Correction
+
+↓
+Owner receives notification.
+↓
+If approved, the owner gains access to the Owner Dashboard.
+
+8. Owner Account Status
+The account shall support the following states:
+Status
+
+Description
+
+Pending Verification Awaiting admin review
+Under Review
+
+Verification in progress
+
+Approved
+
+Owner may access all owner features
+
+Rejected
+
+Registration rejected
+
+Suspended
+
+Temporarily blocked by Super Admin
+
+9. Alternative Workflows
+•
+
+Owner saves registration as draft (optional future enhancement).
+
+•
+
+Owner resubmits corrected documents after rejection.
+
+•
+
+Owner updates incorrect KYC information before review.
+
+10. Exception Workflows
+•
+
+Duplicate mobile number.
+
+•
+
+Duplicate email address.
+
+•
+
+Invalid document upload.
+
+•
+
+Unsupported file type.
+
+•
+
+Verification service unavailable.
+
+11. Business Rules
+•
+
+Every owner shall have exactly one owner account.
+
+•
+
+Mobile number and email shall be unique.
+
+•
+
+Owner cannot register a turf until KYC is approved.
+
+•
+
+Only approved owners may access owner management modules.
+
+•
+
+Every approval or rejection shall generate an audit log.
+
+•
+
+Every status change shall trigger a notification to the owner.
+
+12. Success Criteria
+•
+
+Registration completed successfully.
+
+•
+
+KYC submitted successfully.
+
+•
+
+Application reaches Super Administrator.
+
+•
+
+Owner receives status updates.
+
+13. Related Business Requirements
+•
+
+BR-OWNER-001
+
+•
+
+BR-KYC-001
+
+•
+
+BR-AUTH-001
+
+•
+
+BR-NOTIFY-001
+
+Chapter 2 – Business Process & User Journeys
+Section G – Turf Owner Business Processes
+BP-OWNER-002 – Turf Registration & Approval
+1. Purpose
+This process enables approved Turf Owners to register their sports facilities on the platform and
+submit them for administrative review before becoming publicly available for booking.
+The objective is to ensure that only verified, accurate and policy-compliant turfs are listed on
+the platform.
+
+2. Business Goal
+The process shall:
+•
+
+Allow owners to register one or more turfs.
+
+•
+
+Capture complete turf information.
+
+•
+
+Configure business operations.
+
+•
+
+Submit the turf for approval.
+
+•
+
+Allow Super Administrator to approve, reject or request corrections.
+
+3. Actors
+Primary Actor
+•
+
+Turf Owner
+
+Supporting Actors
+•
+
+Turf Management Service
+
+•
+
+Media Service
+
+•
+
+Super Administrator
+
+•
+
+Notification Service
+
+4. Trigger
+The process begins when an approved Turf Owner selects Add New Turf.
+
+5. Turf Information
+The owner shall provide:
+Basic Information
+•
+
+Turf Name
+
+•
+
+Description
+
+•
+
+Sport Type(s)
+
+•
+
+Address
+
+•
+
+City
+
+•
+
+Google Maps Location (Latitude & Longitude)
+
+Business Information
+•
+
+Contact Number
+
+•
+
+Email (Optional)
+
+•
+
+Operating Days
+
+•
+
+Opening Time
+
+•
+
+Closing Time
+
+Facilities
+•
+
+Parking
+
+•
+
+Washroom
+
+•
+
+Floodlights
+
+•
+
+Drinking Water
+
+•
+
+Seating Area
+
+•
+
+Changing Room
+
+•
+
+Equipment Rental
+
+•
+
+Cafeteria (Optional)
+
+•
+
+Other Amenities
+
+Media
+•
+
+Cover Image
+
+•
+
+Turf Gallery Images
+
+6. Main Workflow
+Owner selects Add New Turf.
+
+↓
+Owner enters all required information.
+↓
+Owner uploads images.
+↓
+Owner configures operating schedule.
+↓
+System validates the information.
+↓
+Turf is saved with Pending Approval status.
+↓
+Super Administrator reviews the submission.
+↓
+Decision:
+•
+
+Approved
+
+•
+
+Rejected
+
+•
+
+Changes Requested
+
+↓
+Owner receives notification.
+↓
+If approved, the turf becomes visible to customers.
+
+7. Turf Status Lifecycle
+Status
+
+Description
+
+Draft
+
+Not submitted
+
+Pending Approval
+
+Waiting for admin review
+
+Changes Requested Owner must update information
+Approved
+
+Visible for booking
+
+Rejected
+
+Not approved
+
+Suspended
+
+Hidden from customers
+
+Status
+
+Description
+
+Archived
+
+Permanently inactive
+
+8. Alternative Workflows
+•
+
+Save as Draft.
+
+•
+
+Submit later.
+
+•
+
+Edit before approval.
+
+•
+
+Resubmit after requested changes.
+
+9. Exception Workflows
+•
+
+Missing mandatory information.
+
+•
+
+Invalid location.
+
+•
+
+Unsupported image format.
+
+•
+
+Image upload failure.
+
+•
+
+Duplicate turf at the same address (requires admin review).
+
+10. Business Rules
+•
+
+Only approved owners may register turfs.
+
+•
+
+One owner may register multiple turfs.
+
+•
+
+Only approved turfs shall appear in customer searches.
+
+•
+
+Suspended turfs shall not accept bookings.
+
+•
+
+Every approval, rejection or suspension shall generate an audit log.
+
+•
+
+Every status change shall notify the owner.
+
+11. Success Criteria
+•
+
+Turf information saved successfully.
+
+•
+
+Turf submitted for approval.
+
+•
+
+Administrator reviews the request.
+
+•
+
+Owner receives approval status.
+
+12. Related Business Requirements
+
+•
+
+BR-OWNER-002
+
+•
+
+BR-TURF-001
+
+•
+
+BR-ADMIN-002
+
+•
+
+BR-NOTIFY-001
+
+Chapter 2 – Business Process & User Journeys
+Section G – Turf Owner Business Processes
+BP-OWNER-003 – Turf Management
+1. Purpose
+This process enables approved Turf Owners to manage their registered sports facilities through
+a centralized Owner Dashboard.
+The objective is to allow owners to maintain accurate turf information, operational status and
+customer-facing details without requiring administrative intervention.
+
+2. Business Goal
+The process shall:
+•
+
+Manage turf information.
+
+•
+
+Manage facilities and amenities.
+
+•
+
+Manage media.
+
+•
+
+Control turf availability.
+
+•
+
+Temporarily stop or resume bookings.
+
+•
+
+Maintain accurate customer information.
+
+3. Actors
+Primary Actor
+•
+
+Turf Owner
+
+Supporting Actors
+•
+
+Turf Management Service
+
+•
+
+Media Service
+
+•
+
+Booking Service
+
+•
+
+Notification Service
+
+4. Trigger
+The process begins when the owner opens the Manage Turf module.
+
+5. Editable Information
+The owner shall be able to update:
+Basic Information
+•
+
+Turf Name
+
+•
+
+Description
+
+•
+
+Contact Number
+
+•
+
+Business Email
+
+Location
+•
+
+Address
+
+•
+
+Google Maps Location
+
+Facilities
+•
+
+Parking
+
+•
+
+Washroom
+
+•
+
+Floodlights
+
+•
+
+Drinking Water
+
+•
+
+Seating Area
+
+•
+
+Changing Room
+
+•
+
+Equipment Rental
+
+•
+
+Cafeteria
+
+•
+
+Additional Amenities
+
+Media
+•
+
+Cover Image
+
+•
+
+Gallery Images
+
+6. Operational Controls
+The owner shall be able to:
+•
+
+Open Turf
+
+•
+
+Close Turf
+
+•
+
+Temporarily Disable Bookings
+
+•
+
+Enable Bookings
+
+•
+
+Mark Turf Under Maintenance
+
+7. Main Workflow
+Owner opens Turf Dashboard.
+↓
+Selects a turf.
+↓
+Updates required information.
+↓
+System validates changes.
+↓
+Changes are saved.
+↓
+If customer-visible information changes:
+Updated information becomes available immediately (or after admin approval if configured by
+platform policy).
+
+8. Turf Operational Status
+The platform shall support:
+Status
+
+Customer Visibility Booking
+
+Open
+
+Yes
+
+Allowed
+
+Closed
+
+Yes
+
+Not Allowed
+
+Maintenance Yes
+
+Not Allowed
+
+Suspended
+
+No
+
+Not Allowed
+
+Archived
+
+No
+
+Not Allowed
+
+9. Image Management
+Owner shall be able to:
+•
+
+Upload Images
+
+•
+
+Delete Images
+
+•
+
+Replace Images
+
+•
+
+Change Cover Image
+
+•
+
+Reorder Gallery Images
+
+10. Alternative Workflows
+•
+
+Save Draft Changes.
+
+•
+
+Discard Changes.
+
+•
+
+Restore Previous Information (future enhancement).
+
+11. Exception Workflows
+•
+
+Invalid image upload.
+
+•
+
+Location validation failure.
+
+•
+
+Media upload failure.
+
+•
+
+Turf locked by Super Admin.
+
+•
+
+Concurrent edit conflict.
+
+12. Business Rules
+•
+
+Only approved owners may edit their own turfs.
+
+•
+
+Owners cannot edit suspended turfs unless reactivated.
+
+•
+
+Changes shall not affect completed bookings.
+
+•
+
+Booking-disabled turfs shall not accept new bookings.
+
+•
+
+Every update shall generate an audit record.
+
+•
+
+Significant customer-facing updates may require admin approval based on platform
+settings.
+
+13. Success Criteria
+•
+
+Turf updated successfully.
+
+•
+
+Operational status changed successfully.
+
+•
+
+Customer-facing information updated.
+
+•
+
+Audit records generated.
+
+14. Related Business Requirements
+•
+
+BR-OWNER-003
+
+•
+
+BR-TURF-002
+
+•
+
+BR-AUDIT-001
+
+•
+
+BR-NOTIFY-001
+
+Chapter 2 – Business Process & User Journeys
+Section G – Turf Owner Business Processes
+BP-OWNER-004 – Pricing & Slot Configuration
+1. Purpose
+This process enables Turf Owners to configure booking slots, operating schedules and dynamic
+pricing rules for each registered turf.
+The objective is to provide a flexible and configurable pricing system while ensuring customers
+always receive accurate slot availability and pricing.
+
+2. Business Goal
+The process shall:
+•
+
+Configure operating hours.
+
+•
+
+Configure booking slots.
+
+•
+
+Configure dynamic pricing.
+
+•
+
+Configure blocked dates.
+
+•
+
+Configure maintenance schedules.
+
+•
+
+Support configurable pricing without software changes.
+
+3. Actors
+Primary Actor
+•
+
+Turf Owner
+
+Supporting Actors
+•
+
+Pricing Engine
+
+•
+
+Slot Management Service
+
+•
+
+Booking Engine
+
+•
+
+Super Administrator
+
+4. Trigger
+The process begins when the owner selects Pricing & Slot Management.
+
+5. Working Schedule Configuration
+The owner shall configure:
+•
+
+Opening Time
+
+•
+
+Closing Time
+
+•
+
+Weekly Off Days
+
+•
+
+Holiday Closures
+
+•
+
+Maintenance Dates
+
+•
+
+Special Operating Hours
+
+6. Slot Configuration
+The owner shall configure:
+•
+
+Slot Duration (30 min / 60 min / 90 min / Custom if allowed by platform policy)
+
+•
+
+Daily Operating Slots
+
+•
+
+Booking Buffer Time (optional if enabled by Super Admin)
+
+•
+
+Maximum Advance Booking Days (Default: 30 Days)
+
+•
+
+Minimum Advance Booking Time (Example: 30 minutes before slot start)
+
+7. Pricing Configuration
+The Pricing Engine shall support:
+Base Pricing
+Default slot price.
+
+Peak Hour Pricing
+Owner defines:
+•
+
+Start Time
+
+•
+
+End Time
+
+•
+
+Price
+
+Weekend Pricing
+Separate pricing for:
+
+•
+
+Saturday
+
+•
+
+Sunday
+
+Festival / Holiday Pricing
+The owner may configure special pricing only if permitted by Super Administrator.
+Otherwise, festival pricing shall follow the platform-wide configuration.
+
+Owner-defined Slot Pricing
+Owner may override pricing for individual slots.
+Example:
+7:00 PM – 8:00 PM
+₹2,500
+This pricing shall take the highest priority.
+
+8. Slot Availability Controls
+The owner shall be able to:
+•
+
+Block Individual Slots
+
+•
+
+Block Complete Day
+
+•
+
+Block Date Range
+
+•
+
+Reopen Blocked Slots
+
+•
+
+Mark Maintenance Days
+
+9. Main Workflow
+Owner opens Pricing & Slot Management.
+↓
+Selects Turf.
+↓
+Configures:
+•
+
+Working Hours
+
+•
+
+Slot Duration
+
+•
+
+Pricing Rules
+
+•
+
+Blocked Dates
+
+•
+
+Maintenance Schedule
+
+↓
+System validates configuration.
+↓
+Pricing Engine recalculates pricing rules.
+↓
+Slot Engine regenerates future slots (up to configured booking window).
+↓
+Configuration becomes active.
+
+10. Pricing Priority
+When multiple pricing rules apply to the same slot:
+1. Owner-defined Slot Pricing
+2. Festival / Holiday Pricing
+3. Weekend Pricing
+4. Peak Hour Pricing
+5. Base Pricing
+Only the highest-priority applicable rule shall determine the final slot price.
+
+11. Alternative Workflows
+•
+
+Save as Draft.
+
+•
+
+Schedule future pricing changes.
+
+•
+
+Duplicate existing pricing configuration.
+
+•
+
+Restore previous configuration (future enhancement).
+
+12. Exception Workflows
+•
+
+Invalid operating hours.
+
+•
+
+Overlapping pricing rules.
+
+•
+
+Invalid slot duration.
+
+•
+
+Conflicting blocked dates.
+
+•
+
+Configuration validation failure.
+
+13. Business Rules
+•
+
+Pricing changes shall affect only future bookings.
+
+•
+
+Confirmed bookings shall retain their original price.
+
+•
+
+Maximum advance booking window shall be configurable (Default: 30 days).
+
+•
+
+Pricing rules shall not overlap within the same priority level.
+
+•
+
+Every pricing modification shall generate an audit log.
+
+•
+
+Slot regeneration shall not affect completed or confirmed bookings.
+
+•
+
+Super Administrator may restrict specific pricing features.
+
+14. Success Criteria
+•
+
+Slot configuration saved successfully.
+
+•
+
+Pricing configuration activated.
+
+•
+
+Future slots regenerated successfully.
+
+•
+
+Pricing Engine updated.
+
+•
+
+Audit records generated.
+
+15. Related Business Requirements
+•
+
+BR-PRICE-001
+
+•
+
+BR-SLOT-001
+
+•
+
+BR-OWNER-004
+
+•
+
+BR-AUDIT-001
+
+Chapter 2 – Business Process & User Journeys
+Section G – Turf Owner Business Processes
+BP-OWNER-005 – Booking Management
+1. Purpose
+This process enables Turf Owners to efficiently monitor, manage and track all bookings
+associated with their registered sports facilities.
+The objective is to provide owners with complete operational visibility while ensuring that
+confirmed customer bookings remain protected and accurately managed.
+
+2. Business Goal
+The process shall:
+•
+
+View all bookings.
+
+•
+
+Monitor booking lifecycle.
+
+•
+
+Search and filter bookings.
+
+•
+
+Mark bookings as completed.
+
+•
+
+Handle cancellation requests according to platform policy.
+
+•
+
+Track customer attendance.
+
+•
+
+Maintain booking history.
+
+3. Actors
+Primary Actor
+•
+
+Turf Owner
+
+Supporting Actors
+•
+
+Booking Engine
+
+•
+
+Customer
+
+•
+
+Notification Service
+
+•
+
+Payment Service
+
+4. Trigger
+
+The process begins when the Turf Owner opens the Booking Management module.
+
+5. Booking Information
+The owner shall be able to view:
+Customer Details
+•
+
+Customer Name
+
+•
+
+Contact Number
+
+Booking Details
+•
+
+Booking ID
+
+•
+
+Turf Name
+
+•
+
+Booking Date
+
+•
+
+Slot(s)
+
+•
+
+Booking Duration
+
+•
+
+Booking Status
+
+•
+
+Payment Status
+
+•
+
+Booking Amount
+
+6. Booking Status Lifecycle
+Status
+
+Description
+
+Pending Payment Awaiting successful payment
+Confirmed
+
+Booking successfully confirmed
+
+Completed
+
+Booking finished
+
+Cancelled
+
+Booking cancelled
+
+No Show
+
+Customer did not arrive
+
+Refunded
+
+Refund completed
+
+7. Main Workflow
+Owner opens Booking Dashboard.
+↓
+System displays bookings.
+
+↓
+Owner searches or filters bookings.
+↓
+Owner selects a booking.
+↓
+Owner reviews booking details.
+↓
+Owner performs allowed action:
+•
+
+View Details
+
+•
+
+Mark as Completed
+
+•
+
+Mark as No Show (if business policy permits)
+
+•
+
+View Payment Details
+
+•
+
+View Customer Details
+
+↓
+Booking history is updated.
+
+8. Search & Filters
+Owner shall filter bookings by:
+•
+
+Booking Date
+
+•
+
+Booking Status
+
+•
+
+Payment Status
+
+•
+
+Customer Name
+
+•
+
+Booking ID
+
+•
+
+Turf
+
+•
+
+Sport Type
+
+9. Booking Timeline
+Every booking shall display an activity timeline.
+Example:
+Booking Created
+↓
+
+Payment Successful
+↓
+Booking Confirmed
+↓
+Booking Completed
+The timeline shall include timestamps for each event.
+
+10. Cancellation Management
+Owner shall be able to:
+•
+
+View cancellation requests.
+
+•
+
+View cancellation reason.
+
+•
+
+View refund status.
+
+Cancellation approval shall follow platform cancellation policies configured by Super
+Administrator.
+
+11. Alternative Workflows
+•
+
+View only today's bookings.
+
+•
+
+Export bookings (future enhancement).
+
+•
+
+View upcoming bookings.
+
+•
+
+View completed bookings.
+
+12. Exception Workflows
+•
+
+Booking not found.
+
+•
+
+Booking already completed.
+
+•
+
+Duplicate completion attempt.
+
+•
+
+Service unavailable.
+
+13. Business Rules
+•
+
+Owners shall not modify confirmed booking details.
+
+•
+
+Owners shall not cancel bookings directly unless platform policy explicitly allows it.
+
+•
+
+Booking completion shall be recorded only once.
+
+•
+
+Completed bookings cannot return to Confirmed status.
+
+•
+
+Every booking status change shall generate an audit log.
+
+•
+
+Customer shall receive notifications for status changes.
+
+14. Success Criteria
+•
+
+Booking information displayed correctly.
+
+•
+
+Owner performs permitted actions successfully.
+
+•
+
+Timeline updated accurately.
+
+•
+
+Customer notified where applicable.
+
+15. Related Business Requirements
+•
+
+BR-BOOK-004
+
+•
+
+BR-OWNER-005
+
+•
+
+BR-NOTIFY-001
+
+•
+
+BR-AUDIT-001
+
+Chapter 2 – Business Process & User Journeys
+Section G – Turf Owner Business Processes
+BP-OWNER-006 – Reviews & Customer Feedback
+Management
+1. Purpose
+This process enables Turf Owners to monitor, respond to and analyze customer reviews and
+feedback submitted for their registered turfs.
+The objective is to improve customer satisfaction, maintain service quality and support
+transparent communication between customers and turf owners.
+
+2. Business Goal
+The process shall:
+•
+
+View customer reviews.
+
+•
+
+Reply to reviews.
+
+•
+
+Report inappropriate reviews.
+
+•
+
+Monitor rating trends.
+
+•
+
+Analyze customer feedback.
+
+•
+
+Improve service quality through actionable insights.
+
+3. Actors
+Primary Actor
+•
+
+Turf Owner
+
+Supporting Actors
+•
+
+Review Service
+
+•
+
+Customer
+
+•
+
+Super Administrator
+
+•
+
+Notification Service
+
+4. Trigger
+
+The process begins when the owner opens the Reviews & Feedback module.
+
+5. Review Information
+Each review shall display:
+Customer Information
+•
+
+Customer Name (or platform privacy policy)
+
+•
+
+Booking Reference
+
+Review Information
+•
+
+Rating (1–5)
+
+•
+
+Review Title (Optional)
+
+•
+
+Review Comment
+
+•
+
+Review Date
+
+•
+
+Verified Booking Indicator
+
+6. Main Workflow
+Owner opens Review Dashboard.
+↓
+System loads verified reviews.
+↓
+Owner selects a review.
+↓
+Owner may:
+•
+
+Read Review
+
+•
+
+Reply to Review
+
+•
+
+Report Review
+
+•
+
+View Booking Reference
+
+↓
+Reply becomes visible to customers.
+
+7. Review Reply
+Owner may submit one official reply per review.
+
+The reply shall:
+•
+
+Be editable within a configurable time window (e.g., 24 hours).
+
+•
+
+Remain visible alongside the original review.
+
+•
+
+Be moderated if platform policy requires.
+
+8. Review Reporting
+Owner may report reviews for reasons such as:
+•
+
+Offensive Language
+
+•
+
+Spam
+
+•
+
+Fake Review
+
+•
+
+Irrelevant Content
+
+•
+
+Abuse
+
+•
+
+Other
+
+Reported reviews shall be reviewed by the Super Administrator.
+
+9. Rating Analytics
+Owner shall view:
+•
+
+Overall Rating
+
+•
+
+Total Reviews
+
+•
+
+Rating Distribution (1–5 Stars)
+
+•
+
+Average Rating Trend
+
+•
+
+Recent Reviews
+
+10. Customer Feedback Insights
+The platform may categorize feedback into:
+•
+
+Service Quality
+
+•
+
+Turf Condition
+
+•
+
+Staff Behaviour
+
+•
+
+Cleanliness
+
+•
+
+Facilities
+
+•
+
+Pricing
+
+•
+
+Other
+
+(Automatic categorization may be manual in Version 1 and AI-assisted in future versions.)
+
+11. Alternative Workflows
+•
+
+Owner replies later.
+
+•
+
+Owner ignores the review.
+
+•
+
+Owner withdraws a report before admin action (if allowed by policy).
+
+12. Exception Workflows
+•
+
+Review not found.
+
+•
+
+Duplicate reply attempt.
+
+•
+
+Reply exceeds character limit.
+
+•
+
+Review service unavailable.
+
+13. Business Rules
+•
+
+Only customers with completed bookings may submit reviews.
+
+•
+
+Each completed booking shall allow only one review.
+
+•
+
+Owners may submit one official reply per review.
+
+•
+
+Owners cannot edit or delete customer reviews.
+
+•
+
+Only Super Administrator may remove reviews after investigation.
+
+•
+
+Every report and reply shall generate an audit record.
+
+14. Success Criteria
+•
+
+Reviews displayed correctly.
+
+•
+
+Owner replies successfully.
+
+•
+
+Reports submitted successfully.
+
+•
+
+Rating analytics updated.
+
+15. Related Business Requirements
+•
+
+BR-REVIEW-001
+
+•
+
+BR-OWNER-006
+
+•
+
+BR-AUDIT-001
+
+•
+
+BR-NOTIFY-001
+
+Chapter 2 – Business Process & User Journeys
+Section G – Turf Owner Business Processes
+BP-OWNER-007 – Owner Dashboard & Business
+Analytics
+1. Purpose
+This process provides Turf Owners with a centralized business dashboard to monitor
+operational performance, booking activity, revenue, customer engagement and business
+growth.
+The objective is to enable data-driven business decisions through real-time analytics and
+reporting.
+
+2. Business Goal
+The dashboard shall:
+•
+
+Provide business insights.
+
+•
+
+Monitor bookings.
+
+•
+
+Track revenue.
+
+•
+
+Measure occupancy.
+
+•
+
+Analyze customer behaviour.
+
+•
+
+Display business performance KPIs.
+
+3. Actors
+Primary Actor
+•
+
+Turf Owner
+
+Supporting Actors
+•
+
+Analytics Service
+
+•
+
+Booking Engine
+
+•
+
+Payment Service
+
+•
+
+Review Service
+
+4. Trigger
+
+The process begins when the owner opens the Dashboard.
+
+5. Dashboard Overview
+The dashboard shall display:
+Business Summary
+•
+
+Total Turfs
+
+•
+
+Active Turfs
+
+•
+
+Today's Bookings
+
+•
+
+Upcoming Bookings
+
+•
+
+Completed Bookings
+
+•
+
+Cancelled Bookings
+
+Revenue Summary
+•
+
+Today's Revenue
+
+•
+
+Weekly Revenue
+
+•
+
+Monthly Revenue
+
+•
+
+Custom Date Range Revenue
+
+Booking Analytics
+•
+
+Total Bookings
+
+•
+
+Booking Trend
+
+•
+
+Occupancy Rate
+
+•
+
+Peak Booking Hours
+
+•
+
+Most Booked Turf
+
+•
+
+Average Booking Duration
+
+Customer Analytics
+•
+
+Total Customers
+
+•
+
+Returning Customers
+
+•
+
+New Customers
+
+•
+
+Customer Retention Rate (Future Enhancement)
+
+Rating Analytics
+•
+
+Overall Rating
+
+•
+
+Total Reviews
+
+•
+
+Rating Trend
+
+•
+
+Recent Reviews
+
+6. Reports
+The owner shall generate reports for:
+•
+
+Bookings
+
+•
+
+Revenue
+
+•
+
+Payments
+
+•
+
+Cancellations
+
+•
+
+Reviews
+
+Reports shall support:
+•
+
+Date Range Filter
+
+•
+
+Turf Filter
+
+•
+
+Sport Filter
+
+7. Main Workflow
+Owner opens Dashboard.
+↓
+System loads latest analytics.
+↓
+Owner selects report or KPI.
+↓
+Dashboard refreshes based on applied filters.
+↓
+Owner views insights.
+
+8. Search & Filters
+
+Supported filters:
+•
+
+Today
+
+•
+
+Yesterday
+
+•
+
+Last 7 Days
+
+•
+
+Last 30 Days
+
+•
+
+This Month
+
+•
+
+Custom Date Range
+
+•
+
+Turf
+
+•
+
+Sport
+
+9. Performance Indicators (KPIs)
+The platform shall display:
+•
+
+Booking Conversion Rate
+
+•
+
+Cancellation Rate
+
+•
+
+Average Revenue Per Booking
+
+•
+
+Occupancy Percentage
+
+•
+
+Customer Rating
+
+•
+
+Repeat Customer Percentage
+
+10. Alternative Workflows
+•
+
+View dashboard without filters.
+
+•
+
+Export reports (future enhancement).
+
+•
+
+Compare custom date ranges (future enhancement).
+
+11. Exception Workflows
+•
+
+Analytics service unavailable.
+
+•
+
+No data available.
+
+•
+
+Invalid filter combination.
+
+•
+
+Report generation failure.
+
+12. Business Rules
+
+•
+
+Owners shall access analytics only for their own turfs.
+
+•
+
+Dashboard data shall refresh automatically at configurable intervals.
+
+•
+
+Reports shall not expose customer-sensitive information beyond authorized access.
+
+•
+
+Revenue figures shall reflect successful payments only.
+
+•
+
+Every exported report (future) shall be logged.
+
+13. Success Criteria
+•
+
+Dashboard loads successfully.
+
+•
+
+KPIs display accurate information.
+
+•
+
+Reports generate correctly.
+
+•
+
+Filters function as expected.
+
+14. Related Business Requirements
+•
+
+BR-OWNER-007
+
+•
+
+BR-ANALYTICS-001
+
+•
+
+BR-REPORT-001
+
+Chapter 2 – Business Process & User Journeys
+Section H – Super Administrator Business Processes
+BP-ADMIN-001 – Super Admin Dashboard
+1. Purpose
+This process provides the Super Administrator with a centralized operational dashboard for
+monitoring, managing and controlling all platform activities from a single interface.
+The dashboard serves as the primary control center for business operations, platform health
+and administrative decision-making.
+
+2. Business Goal
+The dashboard shall enable the Super Administrator to:
+•
+
+Monitor platform performance.
+
+•
+
+Review operational KPIs.
+
+•
+
+Access management modules.
+
+•
+
+Identify operational issues.
+
+•
+
+Monitor business growth.
+
+•
+
+Take administrative actions.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+Analytics Service
+
+•
+
+Booking Service
+
+•
+
+Payment Service
+
+•
+
+Wallet Service
+
+•
+
+Promotion Engine
+
+•
+
+Notification Service
+
+4. Trigger
+The process begins when the Super Administrator logs into the Admin Panel.
+
+5. Dashboard Overview
+The dashboard shall display:
+Platform Summary
+•
+
+Total Customers
+
+•
+
+Total Turf Owners
+
+•
+
+Total Approved Turfs
+
+•
+
+Pending Turf Approvals
+
+•
+
+Pending KYC Requests
+
+•
+
+Active Promotions
+
+•
+
+Active Cities
+
+•
+
+Total Bookings
+
+Booking Analytics
+•
+
+Today's Bookings
+
+•
+
+Weekly Bookings
+
+•
+
+Monthly Bookings
+
+•
+
+Booking Growth
+
+•
+
+Cancelled Bookings
+
+•
+
+No Show Statistics
+
+Revenue Analytics
+•
+
+Today's Revenue
+
+•
+
+Weekly Revenue
+
+•
+
+Monthly Revenue
+
+•
+
+Platform Commission
+
+•
+
+Refund Amount
+
+•
+
+Wallet Credits Issued
+
+User Analytics
+•
+
+New Customers
+
+•
+
+New Owners
+
+•
+
+Active Users
+
+•
+
+Blocked Users
+
+•
+
+Suspended Owners
+
+Platform Health
+•
+
+Pending Notifications
+
+•
+
+Failed Payments
+
+•
+
+Failed Notifications
+
+•
+
+Failed Refunds
+
+•
+
+System Alerts
+
+6. Quick Actions
+The dashboard shall provide shortcuts for:
+•
+
+Approve Owners
+
+•
+
+Approve Turfs
+
+•
+
+Create Promotion
+
+•
+
+Broadcast Announcement
+
+•
+
+Manage Wallet
+
+•
+
+View Audit Logs
+
+•
+
+Open Support Tickets
+
+•
+
+Platform Settings
+
+7. Main Workflow
+Administrator logs in.
+↓
+Dashboard loads.
+↓
+Latest platform analytics are displayed.
+
+↓
+Administrator selects a management module.
+↓
+Requested module opens.
+
+8. Dashboard Filters
+Supported filters:
+•
+
+Today
+
+•
+
+Yesterday
+
+•
+
+Last 7 Days
+
+•
+
+Last 30 Days
+
+•
+
+This Month
+
+•
+
+Custom Date Range
+
+•
+
+City
+
+•
+
+Sport
+
+9. Key Performance Indicators (KPIs)
+The dashboard shall display:
+•
+
+Booking Success Rate
+
+•
+
+Payment Success Rate
+
+•
+
+Refund Rate
+
+•
+
+Occupancy Rate
+
+•
+
+Average Revenue Per Booking
+
+•
+
+Customer Growth
+
+•
+
+Owner Growth
+
+•
+
+Active Campaign Count
+
+10. Alternative Workflows
+•
+
+View dashboard without filters.
+
+•
+
+Refresh dashboard.
+
+•
+
+Save dashboard preferences (future enhancement).
+
+11. Exception Workflows
+•
+
+Analytics service unavailable.
+
+•
+
+Dashboard loading failure.
+
+•
+
+Partial service outage.
+
+•
+
+Data synchronization delay.
+
+12. Business Rules
+•
+
+Only Super Administrators may access the Admin Dashboard.
+
+•
+
+Dashboard data shall refresh automatically at configurable intervals.
+
+•
+
+KPI calculations shall use verified business data only.
+
+•
+
+Critical system alerts shall always appear at the top of the dashboard.
+
+•
+
+Dashboard access shall be recorded in audit logs.
+
+13. Success Criteria
+•
+
+Dashboard loads successfully.
+
+•
+
+KPIs are accurate.
+
+•
+
+Quick actions function correctly.
+
+•
+
+System health is displayed correctly.
+
+14. Related Business Requirements
+•
+
+BR-ADMIN-001
+
+•
+
+BR-ANALYTICS-001
+
+•
+
+BR-AUDIT-001
+
+Chapter 2 – Business Process & User Journeys
+Section H – Super Administrator Business Processes
+BP-ADMIN-002 – User & Owner Management
+1. Purpose
+This process enables the Super Administrator to centrally manage all platform users, turf
+owners and their operational status throughout the entire account lifecycle.
+The objective is to maintain platform security, ensure policy compliance and provide complete
+administrative control over customer and owner accounts.
+
+2. Business Goal
+The system shall enable the Super Administrator to:
+•
+
+Manage customer accounts.
+
+•
+
+Manage turf owner accounts.
+
+•
+
+Approve or reject KYC applications.
+
+•
+
+Suspend or reactivate accounts.
+
+•
+
+Review account activity.
+
+•
+
+Maintain platform integrity.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+User Management Service
+
+•
+
+Authentication Service
+
+•
+
+KYC Service
+
+•
+
+Notification Service
+
+•
+
+Audit Service
+
+4. Trigger
+
+The process begins when the Super Administrator opens the User & Owner Management
+module.
+
+5. Customer Management
+The administrator shall be able to:
+•
+
+View Customer Profile
+
+•
+
+Search Customers
+
+•
+
+Filter Customers
+
+•
+
+View Booking History
+
+•
+
+View Wallet Summary
+
+•
+
+View Payment History
+
+•
+
+View Referral History
+
+•
+
+Suspend Customer
+
+•
+
+Reactivate Customer
+
+6. Turf Owner Management
+The administrator shall be able to:
+•
+
+View Owner Profile
+
+•
+
+Review KYC Documents
+
+•
+
+Approve KYC
+
+•
+
+Reject KYC
+
+•
+
+Request Document Correction
+
+•
+
+Suspend Owner
+
+•
+
+Reactivate Owner
+
+•
+
+View Registered Turfs
+
+•
+
+View Business Performance
+
+7. Search & Filters
+Search by:
+•
+
+Name
+
+•
+
+Mobile Number
+
+•
+
+Email
+
+•
+
+User ID
+
+•
+
+Owner ID
+
+•
+
+Turf Name
+
+•
+
+City
+
+Filters:
+•
+
+Active
+
+•
+
+Pending Verification
+
+•
+
+Approved
+
+•
+
+Rejected
+
+•
+
+Suspended
+
+•
+
+Blocked
+
+•
+
+KYC Pending
+
+8. Main Workflow
+Administrator opens User Management.
+↓
+Searches for a user or owner.
+↓
+Opens profile.
+↓
+Reviews account details.
+↓
+Performs an administrative action:
+•
+
+Approve
+
+•
+
+Reject
+
+•
+
+Suspend
+
+•
+
+Reactivate
+
+•
+
+Request Corrections
+
+↓
+System validates permissions.
+
+↓
+Changes are saved.
+↓
+Audit log created.
+↓
+User receives notification.
+
+9. User Profile Information
+Each profile shall display:
+Personal Information
+•
+
+Name
+
+•
+
+Mobile Number
+
+•
+
+Email
+
+•
+
+Registration Date
+
+•
+
+Account Status
+
+Activity Summary
+•
+
+Total Bookings
+
+•
+
+Wallet Balance
+
+•
+
+Reviews Submitted
+
+•
+
+Cancellation History
+
+•
+
+Last Login
+
+Owner Information
+For owners, additionally display:
+•
+
+KYC Status
+
+•
+
+Total Turfs
+
+•
+
+Active Turfs
+
+•
+
+Revenue Summary
+
+•
+
+Rating
+
+•
+
+Pending Approvals
+
+10. Account Status Lifecycle
+Status
+
+Description
+
+Active
+
+Full platform access
+
+Pending Verification Awaiting KYC review
+Approved
+
+Fully verified
+
+Suspended
+
+Temporarily blocked
+
+Rejected
+
+Registration rejected
+
+Deactivated
+
+Permanently disabled
+
+11. Alternative Workflows
+•
+
+Bulk KYC approval (future enhancement).
+
+•
+
+Bulk suspension (future enhancement).
+
+•
+
+Export user list (future enhancement).
+
+12. Exception Workflows
+•
+
+User not found.
+
+•
+
+Duplicate administrative action.
+
+•
+
+Invalid status transition.
+
+•
+
+Unauthorized access.
+
+•
+
+KYC document unavailable.
+
+13. Business Rules
+•
+
+Only Super Administrators may manage user accounts.
+
+•
+
+Every administrative action shall require a reason.
+
+•
+
+Every action shall generate an audit record.
+
+•
+
+Suspended users shall not access protected platform features.
+
+•
+
+Suspending an owner shall automatically prevent new bookings for all associated turfs
+while preserving existing confirmed bookings.
+
+•
+
+Previously confirmed bookings shall remain valid unless separately cancelled according
+to platform policy.
+
+14. Success Criteria
+•
+
+User profile displayed correctly.
+
+•
+
+Administrative actions completed successfully.
+
+•
+
+Notifications delivered.
+
+•
+
+Audit logs recorded.
+
+15. Related Business Requirements
+•
+
+BR-ADMIN-002
+
+•
+
+BR-AUTH-001
+
+•
+
+BR-KYC-001
+
+•
+
+BR-AUDIT-001
+
+•
+
+BR-NOTIFY-001
+
+Chapter 2 – Business Process & User Journeys
+Section H – Super Administrator Business Processes
+BP-ADMIN-003 – Turf Moderation & Approval
+1. Purpose
+This process enables the Super Administrator to review, approve, reject, suspend and moderate
+all turf listings to ensure platform quality, business compliance and customer trust.
+The objective is to maintain a high-quality marketplace by allowing only verified and policycompliant turfs to be available for booking.
+
+2. Business Goal
+The system shall enable the Super Administrator to:
+•
+
+Review newly submitted turfs.
+
+•
+
+Approve or reject turf registrations.
+
+•
+
+Request corrections from owners.
+
+•
+
+Suspend or reactivate turfs.
+
+•
+
+Archive inactive turfs.
+
+•
+
+Moderate customer-visible turf information.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+Turf Management Service
+
+•
+
+Media Service
+
+•
+
+Notification Service
+
+•
+
+Audit Service
+
+4. Trigger
+The process begins when:
+
+•
+
+A new turf is submitted.
+
+•
+
+An owner submits updated information requiring approval.
+
+•
+
+A turf is reported.
+
+•
+
+An administrative review is initiated.
+
+5. Turf Review Information
+The administrator shall review:
+Basic Details
+•
+
+Turf Name
+
+•
+
+Owner Name
+
+•
+
+Sport Type(s)
+
+•
+
+Address
+
+•
+
+Google Maps Location
+
+Operational Details
+•
+
+Working Hours
+
+•
+
+Pricing Configuration
+
+•
+
+Amenities
+
+•
+
+Contact Details
+
+Media
+•
+
+Cover Image
+
+•
+
+Gallery Images
+
+6. Main Workflow
+Administrator opens Turf Moderation.
+↓
+Selects a turf.
+↓
+Reviews all submitted information.
+↓
+System validates required information.
+↓
+
+Administrator performs one action:
+•
+
+Approve
+
+•
+
+Reject
+
+•
+
+Request Changes
+
+•
+
+Suspend
+
+•
+
+Reactivate
+
+•
+
+Archive
+
+↓
+Owner receives notification.
+↓
+Audit log is created.
+
+7. Turf Lifecycle
+Status
+
+Description
+
+Draft
+
+Owner editing
+
+Pending Approval
+
+Awaiting review
+
+Approved
+
+Live on platform
+
+Changes Requested Owner action required
+Suspended
+
+Hidden from bookings
+
+Archived
+
+Permanently inactive
+
+8. Edit Approval Workflow
+For administrator-controlled fields:
+Owner submits changes.
+↓
+System creates a Pending Update request.
+↓
+Administrator reviews differences.
+↓
+Approve or Reject.
+
+↓
+Approved changes become visible.
+↓
+Owner notified.
+
+9. Suspension Policy
+When a turf is suspended:
+•
+
+Turf shall not appear in customer search results.
+
+•
+
+New bookings shall not be accepted.
+
+•
+
+Existing confirmed bookings shall remain valid unless separately cancelled according to
+platform policy.
+
+•
+
+Owner may continue viewing historical booking records.
+
+10. Alternative Workflows
+•
+
+Immediate approval.
+
+•
+
+Approval after corrections.
+
+•
+
+Temporary suspension.
+
+•
+
+Permanent archival.
+
+11. Exception Workflows
+•
+
+Turf not found.
+
+•
+
+Duplicate approval request.
+
+•
+
+Missing mandatory information.
+
+•
+
+Media validation failure.
+
+•
+
+Concurrent administrative action.
+
+12. Business Rules
+•
+
+Only Super Administrators may approve or reject turfs.
+
+•
+
+Every moderation action shall require a mandatory reason.
+
+•
+
+Every moderation action shall generate an audit record.
+
+•
+
+Suspended turfs shall not receive new bookings.
+
+•
+
+Archived turfs shall become read-only.
+
+•
+
+Approved bookings shall remain protected from unrelated moderation actions.
+
+13. Success Criteria
+•
+
+Turf reviewed successfully.
+
+•
+
+Administrative decision recorded.
+
+•
+
+Owner notified.
+
+•
+
+Marketplace updated correctly.
+
+•
+
+Audit records generated.
+
+14. Related Business Requirements
+•
+
+BR-ADMIN-003
+
+•
+
+BR-TURF-001
+
+•
+
+BR-AUDIT-001
+
+•
+
+BR-NOTIFY-001
+
+Chapter 2 – Business Process & User Journeys
+Section H – Super Administrator Business Processes
+BP-ADMIN-004 – Platform Settings Management
+1. Purpose
+This process enables the Super Administrator to centrally configure and manage platform-wide
+business rules, operational settings and feature controls without requiring software
+deployment.
+The objective is to ensure that business operations remain configuration-driven, scalable and
+easy to maintain.
+
+2. Business Goal
+The platform shall allow the Super Administrator to:
+•
+
+Configure global platform settings.
+
+•
+
+Enable or disable platform features.
+
+•
+
+Modify operational rules.
+
+•
+
+Control booking behavior.
+
+•
+
+Configure payment and wallet settings.
+
+•
+
+Manage notification preferences.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+Configuration Service
+
+•
+
+Booking Engine
+
+•
+
+Payment Service
+
+•
+
+Wallet Service
+
+•
+
+Notification Service
+
+•
+
+Promotion Engine
+
+•
+
+Audit Service
+
+4. Trigger
+The process begins when the Super Administrator opens Platform Settings.
+
+5. Booking Settings
+Administrator shall configure:
+•
+
+Slot Hold Time (Default: 5 Minutes)
+
+•
+
+Maximum Advance Booking Window (Default: 30 Days)
+
+•
+
+Minimum Advance Booking Time
+
+•
+
+Maximum Slots Per Booking
+
+•
+
+Booking Cancellation Window
+
+•
+
+Booking Modification Policy
+
+6. Pricing Settings
+Administrator shall configure:
+•
+
+Enable Peak Hour Pricing
+
+•
+
+Enable Weekend Pricing
+
+•
+
+Enable Festival Pricing
+
+•
+
+Allow Owner-defined Slot Pricing
+
+•
+
+Pricing Priority Order
+
+7. Wallet Settings
+Administrator shall configure:
+•
+
+Enable Wallet
+
+•
+
+Maximum Wallet Usage per Booking
+
+•
+
+Promotional Credit Expiry
+
+•
+
+Allow Manual Wallet Adjustments
+
+•
+
+Wallet Freeze Policy
+
+8. Promotion Settings
+
+Administrator shall configure:
+•
+
+Referral Program
+
+•
+
+First Booking Offer
+
+•
+
+Booking Milestone Rewards
+
+•
+
+Coupon Engine
+
+•
+
+Campaign Priority
+
+•
+
+Promotion Stacking Rules
+
+•
+
+Promotion Enable/Disable
+
+9. Payment Settings
+Administrator shall configure:
+•
+
+Payment Gateway Status
+
+•
+
+Supported Payment Methods
+
+•
+
+Payment Retry Policy
+
+•
+
+Payment Verification Timeout
+
+•
+
+Refund Policy
+
+•
+
+Refund Processing Rules
+
+10. Notification Settings
+Administrator shall configure:
+•
+
+Email Notifications
+
+•
+
+In-App Notifications
+
+•
+
+SMS (Future)
+
+•
+
+Push Notifications (Future)
+
+•
+
+Reminder Timing
+
+•
+
+Retry Attempts
+
+11. Platform Controls
+Administrator shall control:
+•
+
+Maintenance Mode
+
+•
+
+User Registration
+
+•
+
+Owner Registration
+
+•
+
+Turf Registration
+
+•
+
+Booking Availability
+
+•
+
+New Promotion Creation
+
+12. Feature Flags
+The platform shall support feature toggles for:
+•
+
+Referral System
+
+•
+
+Wallet
+
+•
+
+Reviews
+
+•
+
+Notifications
+
+•
+
+Promotions
+
+•
+
+Owner Analytics
+
+•
+
+AI Features (Future)
+
+13. Main Workflow
+Administrator opens Platform Settings.
+↓
+Selects a configuration category.
+↓
+Updates configuration.
+↓
+System validates configuration.
+↓
+Changes are saved.
+↓
+Affected services receive updated configuration.
+↓
+Audit log created.
+
+14. Alternative Workflows
+
+•
+
+Save Draft Configuration.
+
+•
+
+Restore Previous Version.
+
+•
+
+Enable Maintenance Mode.
+
+•
+
+Disable Individual Features.
+
+15. Exception Workflows
+•
+
+Invalid configuration.
+
+•
+
+Configuration conflict.
+
+•
+
+Service synchronization failure.
+
+•
+
+Unauthorized access.
+
+16. Business Rules
+•
+
+Only Super Administrators may modify platform settings.
+
+•
+
+Every configuration change shall require confirmation.
+
+•
+
+Every change shall generate an audit log.
+
+•
+
+Configuration updates shall not affect completed bookings.
+
+•
+
+Runtime configuration changes shall be applied without application restart wherever
+technically feasible.
+
+•
+
+Critical configuration changes may require confirmation before becoming active.
+
+17. Success Criteria
+•
+
+Configuration saved successfully.
+
+•
+
+Services updated successfully.
+
+•
+
+Audit logs generated.
+
+•
+
+Platform behavior updated correctly.
+
+18. Related Business Requirements
+•
+
+BR-ADMIN-004
+
+•
+
+BR-CONFIG-001
+
+•
+
+BR-AUDIT-001
+
+Chapter 2 – Business Process & User Journeys
+Section H – Super Administrator Business Processes
+BP-ADMIN-005 – Audit Logs & Activity Monitoring
+1. Purpose
+This process enables the Super Administrator to monitor, review and investigate all critical
+activities performed across the platform through a centralized Audit Logging system.
+The objective is to ensure accountability, security, traceability and operational transparency.
+
+2. Business Goal
+The platform shall:
+•
+
+Record critical business events.
+
+•
+
+Track administrative actions.
+
+•
+
+Support investigations.
+
+•
+
+Detect suspicious activities.
+
+•
+
+Maintain immutable audit records.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+Audit Service
+
+•
+
+Authentication Service
+
+•
+
+Booking Engine
+
+•
+
+Payment Service
+
+•
+
+Wallet Service
+
+•
+
+Promotion Engine
+
+4. Trigger
+
+The process begins whenever a trackable system event occurs.
+
+5. Audited Events
+The system shall record events including:
+Authentication
+•
+
+Login
+
+•
+
+Logout
+
+•
+
+Failed Login
+
+•
+
+Password Reset
+
+•
+
+Account Lock
+
+Booking
+•
+
+Booking Created
+
+•
+
+Booking Confirmed
+
+•
+
+Booking Cancelled
+
+•
+
+Booking Completed
+
+•
+
+Booking Refunded
+
+Payment
+•
+
+Payment Initiated
+
+•
+
+Payment Successful
+
+•
+
+Payment Failed
+
+•
+
+Refund Initiated
+
+•
+
+Refund Completed
+
+Wallet
+•
+
+Credit
+
+•
+
+Debit
+
+•
+
+Freeze
+
+•
+
+Unfreeze
+
+•
+
+Manual Adjustment
+
+Promotion
+•
+
+Coupon Created
+
+•
+
+Coupon Modified
+
+•
+
+Referral Updated
+
+•
+
+Campaign Started
+
+•
+
+Campaign Ended
+
+Administration
+•
+
+User Suspension
+
+•
+
+Owner Approval
+
+•
+
+Turf Approval
+
+•
+
+Platform Setting Changed
+
+•
+
+Announcement Published
+
+6. Audit Record Structure
+Each audit record shall contain:
+•
+
+Audit ID
+
+•
+
+Event Type
+
+•
+
+Module
+
+•
+
+User ID / Admin ID
+
+•
+
+Target Entity ID
+
+•
+
+Action Performed
+
+•
+
+Previous Value (where applicable)
+
+•
+
+New Value (where applicable)
+
+•
+
+IP Address (if available)
+
+•
+
+Device Information (if available)
+
+•
+
+Date & Time
+
+•
+
+Status
+
+7. Main Workflow
+Business event occurs.
+↓
+Audit Service receives event.
+↓
+Audit record is generated.
+
+↓
+Record stored securely.
+↓
+Administrator may search and review logs.
+
+8. Search & Filters
+Administrator shall filter logs by:
+•
+
+Date Range
+
+•
+
+Event Type
+
+•
+
+Module
+
+•
+
+User
+
+•
+
+Owner
+
+•
+
+Admin
+
+•
+
+Booking ID
+
+•
+
+Payment ID
+
+•
+
+Wallet Transaction ID
+
+•
+
+Status
+
+9. Audit Viewer
+Administrator shall:
+•
+
+View complete audit details.
+
+•
+
+Search logs.
+
+•
+
+Filter logs.
+
+•
+
+View entity history.
+
+•
+
+Trace complete activity timeline.
+
+10. Alternative Workflows
+•
+
+View today's activities.
+
+•
+
+View failed operations.
+
+•
+
+View only admin activities.
+
+•
+
+View only security events.
+
+11. Exception Workflows
+•
+
+Audit service unavailable.
+
+•
+
+Corrupted audit record.
+
+•
+
+Unauthorized access.
+
+•
+
+Search timeout.
+
+12. Business Rules
+•
+
+Every critical action shall generate an audit record.
+
+•
+
+Audit records shall not be editable or deletable by any user through the application.
+
+•
+
+Every audit record shall contain a timestamp.
+
+•
+
+Sensitive data (passwords, payment credentials, OTPs) shall never be stored in audit
+logs.
+
+•
+
+Audit access shall be restricted to authorized administrators.
+
+•
+
+Audit logging failures shall be monitored as high-priority system events.
+
+13. Success Criteria
+•
+
+Critical events logged successfully.
+
+•
+
+Logs searchable.
+
+•
+
+Timeline traceable.
+
+•
+
+Security maintained.
+
+14. Related Business Requirements
+•
+
+BR-AUDIT-001
+
+•
+
+BR-SECURITY-001
+
+•
+
+BR-ADMIN-005
+
+Chapter 2 – Business Process & User Journeys
+Section H – Super Administrator Business Processes
+BP-ADMIN-006 – Reports & Business Analytics
+1. Purpose
+This process enables the Super Administrator to access comprehensive business reports and
+platform analytics for monitoring performance, supporting strategic decisions and measuring
+business growth.
+The objective is to provide accurate, real-time and historical insights into all major platform
+operations.
+
+2. Business Goal
+The platform shall enable the Super Administrator to:
+•
+
+Monitor business growth.
+
+•
+
+Analyze booking trends.
+
+•
+
+Track platform revenue.
+
+•
+
+Measure owner performance.
+
+•
+
+Evaluate customer engagement.
+
+•
+
+Generate operational reports.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+Analytics Service
+
+•
+
+Booking Service
+
+•
+
+Payment Service
+
+•
+
+Wallet Service
+
+•
+
+Promotion Engine
+
+•
+
+Report Service
+
+4. Trigger
+The process begins when the Super Administrator opens the Reports & Analytics module.
+
+5. Dashboard Analytics
+The platform shall display:
+Platform Overview
+•
+
+Total Customers
+
+•
+
+Total Turf Owners
+
+•
+
+Total Active Turfs
+
+•
+
+Total Cities
+
+•
+
+Total Bookings
+
+•
+
+Active Promotions
+
+Revenue Analytics
+•
+
+Gross Revenue
+
+•
+
+Platform Commission
+
+•
+
+Net Owner Payout
+
+•
+
+Refund Amount
+
+•
+
+Wallet Credits Issued
+
+•
+
+Daily Revenue
+
+•
+
+Weekly Revenue
+
+•
+
+Monthly Revenue
+
+•
+
+Yearly Revenue
+
+Booking Analytics
+•
+
+Total Bookings
+
+•
+
+Completed Bookings
+
+•
+
+Cancelled Bookings
+
+•
+
+No Show Count
+
+•
+
+Peak Booking Hours
+
+•
+
+Peak Booking Days
+
+•
+
+Occupancy Rate
+
+Customer Analytics
+•
+
+New Customers
+
+•
+
+Returning Customers
+
+•
+
+Active Customers
+
+•
+
+Customer Growth Trend
+
+•
+
+Referral Conversions
+
+Owner Analytics
+•
+
+New Owners
+
+•
+
+Active Owners
+
+•
+
+Top Performing Owners
+
+•
+
+Lowest Rated Owners
+
+•
+
+Pending KYC
+
+•
+
+Pending Turf Approvals
+
+Promotion Analytics
+•
+
+Coupon Usage
+
+•
+
+Referral Usage
+
+•
+
+Milestone Rewards Issued
+
+•
+
+Campaign Performance
+
+•
+
+Promotion Conversion Rate
+
+6. Reports
+The system shall generate:
+•
+
+Booking Report
+
+•
+
+Revenue Report
+
+•
+
+Commission Report
+
+•
+
+Refund Report
+
+•
+
+Wallet Report
+
+•
+
+Promotion Report
+
+•
+
+Customer Report
+
+•
+
+Owner Report
+
+•
+
+Turf Performance Report
+
+•
+
+Audit Summary Report
+
+7. Filters
+Reports shall support:
+•
+
+Date Range
+
+•
+
+City
+
+•
+
+Turf
+
+•
+
+Owner
+
+•
+
+Sport Type
+
+•
+
+Booking Status
+
+•
+
+Payment Status
+
+•
+
+Promotion Type
+
+8. Main Workflow
+Administrator opens Reports.
+↓
+Selects report type.
+↓
+Applies filters.
+↓
+System generates report.
+↓
+Administrator reviews report.
+↓
+Report may be exported.
+
+9. Export Formats
+Version 1 shall support:
+•
+
+PDF
+
+•
+
+Excel (XLSX)
+
+•
+
+CSV
+
+10. Scheduled Reports
+Administrator shall configure:
+•
+
+Daily Reports
+
+•
+
+Weekly Reports
+
+•
+
+Monthly Reports
+
+Reports may be delivered by Email.
+
+11. Alternative Workflows
+•
+
+Save report filters.
+
+•
+
+Compare two date ranges.
+
+•
+
+Generate custom reports.
+
+12. Exception Workflows
+•
+
+Analytics service unavailable.
+
+•
+
+No matching records.
+
+•
+
+Export failure.
+
+•
+
+Invalid filter combination.
+
+13. Business Rules
+•
+
+Reports shall include only authorized data.
+
+•
+
+Revenue reports shall include only verified payments.
+
+•
+
+Cancelled bookings shall not contribute to completed booking statistics.
+
+•
+
+Exported reports shall be recorded in audit logs.
+
+•
+
+Scheduled reports shall run automatically.
+
+14. Success Criteria
+•
+
+Reports generated successfully.
+
+•
+
+Analytics displayed accurately.
+
+•
+
+Exports completed successfully.
+
+•
+
+Scheduled reports delivered.
+
+15. Related Business Requirements
+•
+
+BR-ADMIN-006
+
+•
+
+BR-ANALYTICS-001
+
+•
+
+BR-REPORT-001
+
+•
+
+BR-AUDIT-001
+
+Chapter 2 – Business Process & User Journeys
+Section H – Super Administrator Business Processes
+BP-ADMIN-007 – Commission & Owner Payout
+Management
+1. Purpose
+This process enables the Super Administrator to configure, calculate, monitor and manage
+platform commissions and owner payouts.
+The objective is to ensure transparent financial settlements, accurate commission calculation
+and reliable owner payments.
+
+2. Business Goal
+The platform shall:
+•
+
+Calculate platform commission.
+
+•
+
+Calculate owner earnings.
+
+•
+
+Generate payout statements.
+
+•
+
+Track payout status.
+
+•
+
+Support manual intervention for failed payouts.
+
+•
+
+Maintain complete financial auditability.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+Payment Service
+
+•
+
+Settlement Service
+
+•
+
+Wallet Service
+
+•
+
+Analytics Service
+
+•
+
+Audit Service
+
+4. Trigger
+The process begins when:
+•
+
+A booking is successfully completed.
+
+•
+
+A payout cycle is executed.
+
+•
+
+A manual payout action is initiated.
+
+5. Commission Configuration
+The Super Administrator shall configure:
+•
+
+Platform Commission Type (Flat / Percentage)
+
+•
+
+Commission Value
+
+•
+
+Tax Configuration (if applicable)
+
+•
+
+Effective Date
+
+•
+
+Commission Status (Active / Inactive)
+
+6. Payout Configuration
+The Super Administrator shall configure:
+•
+
+Daily Payout
+
+•
+
+Weekly Payout
+
+•
+
+Monthly Payout
+
+•
+
+Manual Payout
+
+•
+
+Minimum Payout Threshold
+
+•
+
+Payout Hold Period (if required)
+
+7. Main Workflow
+Booking is completed.
+↓
+Payment verified successfully.
+↓
+Platform commission calculated.
+↓
+
+Owner earnings calculated.
+↓
+Settlement record created.
+↓
+Payout added to owner's payable balance.
+↓
+Payout processed according to configured schedule.
+↓
+Owner notified.
+↓
+Audit log generated.
+
+8. Settlement Information
+Each settlement shall include:
+•
+
+Settlement ID
+
+•
+
+Owner ID
+
+•
+
+Booking ID(s)
+
+•
+
+Gross Amount
+
+•
+
+Platform Commission
+
+•
+
+Taxes (if applicable)
+
+•
+
+Net Payout
+
+•
+
+Settlement Date
+
+•
+
+Settlement Status
+
+9. Payout Status Lifecycle
+Status
+
+Description
+
+Pending
+
+Waiting for payout
+
+Processing Settlement initiated
+Paid
+
+Successfully transferred
+
+Failed
+
+Transfer unsuccessful
+
+Status
+
+Description
+
+On Hold
+
+Held by administrator
+
+Cancelled Cancelled before payment
+
+10. Payout Management
+The Super Administrator shall be able to:
+•
+
+View Pending Payouts
+
+•
+
+Approve Manual Payouts
+
+•
+
+Retry Failed Payouts
+
+•
+
+Hold Payouts
+
+•
+
+Release Held Payouts
+
+•
+
+View Payout History
+
+11. Alternative Workflows
+•
+
+Automatic scheduled payout.
+
+•
+
+Manual payout.
+
+•
+
+Retry failed payout.
+
+•
+
+Hold settlement for investigation.
+
+12. Exception Workflows
+•
+
+Invalid bank details.
+
+•
+
+Bank transfer failure.
+
+•
+
+Settlement calculation error.
+
+•
+
+Duplicate payout request.
+
+•
+
+Payment gateway unavailable.
+
+13. Business Rules
+•
+
+Commission shall be calculated using the active commission configuration.
+
+•
+
+One completed booking shall generate only one settlement record.
+
+•
+
+A settlement shall never be paid more than once.
+
+•
+
+Failed payouts may be retried without creating duplicate settlements.
+
+•
+
+Every payout action shall generate an audit record.
+
+•
+
+Payouts on hold shall require an administrative reason.
+
+14. Success Criteria
+•
+
+Commission calculated correctly.
+
+•
+
+Owner earnings calculated correctly.
+
+•
+
+Settlement created successfully.
+
+•
+
+Payout processed successfully.
+
+•
+
+Financial records updated.
+
+15. Related Business Requirements
+•
+
+BR-ADMIN-007
+
+•
+
+BR-PAY-002
+
+•
+
+BR-REPORT-001
+
+•
+
+BR-AUDIT-001
+
+Chapter 2 – Business Process & User Journeys
+Section H – Super Administrator Business Processes
+BP-ADMIN-008 – Support & Dispute Management
+1. Purpose
+This process enables the Super Administrator to manage customer support requests, booking
+disputes, payment issues and platform complaints through a centralized support system.
+The objective is to ensure timely issue resolution, maintain customer satisfaction and provide a
+transparent dispute management workflow.
+
+2. Business Goal
+The platform shall enable the Super Administrator to:
+•
+
+Manage support tickets.
+
+•
+
+Resolve customer complaints.
+
+•
+
+Investigate booking disputes.
+
+•
+
+Handle payment-related issues.
+
+•
+
+Track issue resolution.
+
+•
+
+Maintain complete support history.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Actors
+•
+
+Customer
+
+•
+
+Turf Owner
+
+•
+
+Support Service
+
+•
+
+Booking Engine
+
+•
+
+Payment Service
+
+•
+
+Wallet Service
+
+•
+
+Audit Service
+
+•
+
+Notification Service
+
+4. Trigger
+The process begins when:
+•
+
+A customer submits a support request.
+
+•
+
+A turf owner raises a complaint.
+
+•
+
+A payment issue is detected.
+
+•
+
+A booking dispute is reported.
+
+•
+
+Super Administrator manually creates a support case.
+
+5. Supported Case Types
+The platform shall support:
+Booking Issues
+•
+
+Incorrect Booking
+
+•
+
+Double Booking
+
+•
+
+Booking Cancellation
+
+•
+
+No Show Dispute
+
+Payment Issues
+•
+
+Payment Deducted
+
+•
+
+Payment Failed
+
+•
+
+Refund Delay
+
+•
+
+Duplicate Payment
+
+Wallet Issues
+•
+
+Missing Wallet Credit
+
+•
+
+Incorrect Wallet Balance
+
+•
+
+Wallet Adjustment Request
+
+Promotion Issues
+•
+
+Coupon Not Applied
+
+•
+
+Referral Reward Missing
+
+•
+
+Milestone Reward Missing
+
+Account Issues
+
+•
+
+Login Problem
+
+•
+
+KYC Issue
+
+•
+
+Account Suspension Appeal
+
+Other
+•
+
+General Complaint
+
+•
+
+Technical Issue
+
+•
+
+Feedback
+
+6. Main Workflow
+Customer or Owner creates a support request.
+↓
+System generates a unique Ticket ID.
+↓
+Ticket assigned Open status.
+↓
+Administrator reviews the case.
+↓
+Administrator investigates related records.
+↓
+Administrator performs required action.
+↓
+Issue resolved.
+↓
+Ticket closed.
+↓
+Customer/Owner notified.
+↓
+Audit log generated.
+
+7. Ticket Information
+Each ticket shall contain:
+
+•
+
+Ticket ID
+
+•
+
+Ticket Category
+
+•
+
+Priority
+
+•
+
+Customer / Owner Details
+
+•
+
+Related Booking ID
+
+•
+
+Related Payment ID
+
+•
+
+Related Wallet Transaction
+
+•
+
+Description
+
+•
+
+Attachments (if any)
+
+•
+
+Assigned Administrator
+
+•
+
+Current Status
+
+•
+
+Resolution Notes
+
+•
+
+Creation Date
+
+•
+
+Last Updated Date
+
+8. Ticket Status Lifecycle
+Status
+
+Description
+
+Open
+
+Newly created
+
+In Review
+
+Investigation started
+
+Waiting for Customer Awaiting customer response
+Waiting for Owner
+
+Awaiting owner response
+
+Escalated
+
+Escalated for higher review
+
+Resolved
+
+Issue resolved
+
+Closed
+
+Ticket completed
+
+9. Priority Levels
+Support requests shall support:
+•
+
+Low
+
+•
+
+Medium
+
+•
+
+High
+
+•
+
+Critical
+
+Critical cases shall be displayed with higher operational priority.
+
+10. Alternative Workflows
+•
+
+Ticket reopened after customer response.
+
+•
+
+Ticket reassigned to another administrator.
+
+•
+
+Ticket merged with an existing duplicate ticket.
+
+11. Exception Workflows
+•
+
+Related booking not found.
+
+•
+
+Related payment not found.
+
+•
+
+Duplicate support request.
+
+•
+
+Attachment upload failure.
+
+•
+
+Notification delivery failure.
+
+12. Business Rules
+•
+
+Every support request shall receive a unique Ticket ID.
+
+•
+
+Every administrative action shall be recorded in the audit log.
+
+•
+
+Tickets shall never be permanently deleted through the application.
+
+•
+
+Closed tickets may be reopened only by authorized administrators.
+
+•
+
+Resolution notes shall be mandatory before marking a ticket as Resolved.
+
+•
+
+Every status change shall notify the customer or owner.
+
+13. Success Criteria
+•
+
+Ticket created successfully.
+
+•
+
+Investigation completed.
+
+•
+
+Resolution recorded.
+
+•
+
+Notifications delivered.
+
+•
+
+Audit logs generated.
+
+14. Related Business Requirements
+
+•
+
+BR-SUPPORT-001
+
+•
+
+BR-ADMIN-008
+
+•
+
+BR-AUDIT-001
+
+•
+
+BR-NOTIFY-001
+
+Chapter 2 – Business Process & User Journeys
+Section H – Super Administrator Business Processes
+BP-ADMIN-009 – City & Service Area Management
+1. Purpose
+This process enables the Super Administrator to manage the geographical availability of the
+platform by controlling operational cities, service areas and location-based availability.
+The objective is to support controlled business expansion while ensuring customers can only
+access services available in their location.
+
+2. Business Goal
+The platform shall enable the Super Administrator to:
+•
+
+Add new operational cities.
+
+•
+
+Enable or disable cities.
+
+•
+
+Configure service areas.
+
+•
+
+Control platform availability by location.
+
+•
+
+Prepare future multi-city expansion without architectural changes.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+Location Service
+
+•
+
+Turf Management Service
+
+•
+
+Customer Service
+
+•
+
+Notification Service
+
+•
+
+Audit Service
+
+4. Trigger
+
+The process begins when the Super Administrator opens the City & Service Area Management
+module.
+
+5. City Management
+The administrator shall be able to:
+•
+
+Add City
+
+•
+
+Edit City Information
+
+•
+
+Enable City
+
+•
+
+Disable City
+
+•
+
+Archive City
+
+•
+
+View City Statistics
+
+Each city shall include:
+•
+
+City Name
+
+•
+
+State
+
+•
+
+Country
+
+•
+
+Time Zone
+
+•
+
+Status
+
+6. Service Area Management
+Within each city, the administrator shall configure:
+•
+
+Service Areas / Localities
+
+•
+
+PIN Codes (Optional)
+
+•
+
+Operational Coverage
+
+•
+
+Delivery/Service Status (Future Ready)
+
+7. Main Workflow
+Administrator opens City Management.
+↓
+Creates or selects a city.
+↓
+Configures service areas.
+
+↓
+Saves configuration.
+↓
+Platform updates location availability.
+↓
+Audit log generated.
+
+8. City Status Lifecycle
+Status
+
+Description
+
+Draft
+
+Configuration in progress
+
+Active
+
+Customers can book turfs
+
+Inactive City unavailable for new bookings
+Archived Permanently inactive
+
+9. Customer Experience
+The platform shall automatically determine whether a customer's selected city is operational.
+If Active
+•
+
+Customers may browse and book turfs.
+
+If Inactive
+The platform shall display a message such as:
+"TurfBook Pro is not yet available in your selected city."
+Customers may optionally join a Notify Me list for future launch announcements.
+
+10. Turf Availability Rules
+•
+
+Owners may register turfs only in active cities.
+
+•
+
+Existing bookings remain unaffected if a city is later disabled.
+
+•
+
+New bookings shall not be accepted for inactive cities.
+
+•
+
+Existing operational data shall remain available for reporting and audits.
+
+11. Alternative Workflows
+
+•
+
+Schedule future city activation.
+
+•
+
+Temporarily disable a city.
+
+•
+
+Archive discontinued cities.
+
+12. Exception Workflows
+•
+
+Duplicate city.
+
+•
+
+Invalid service area.
+
+•
+
+City already active.
+
+•
+
+Attempt to archive a city with pending operational tasks (requires administrative
+confirmation).
+
+13. Business Rules
+•
+
+City names shall be unique within a country.
+
+•
+
+Only Super Administrators may manage cities.
+
+•
+
+Disabling a city shall not cancel existing confirmed bookings.
+
+•
+
+Every city configuration change shall generate an audit log.
+
+•
+
+Customers shall only see turfs from active cities.
+
+14. Success Criteria
+•
+
+City created successfully.
+
+•
+
+Service areas configured.
+
+•
+
+Availability updated correctly.
+
+•
+
+Audit records generated.
+
+15. Related Business Requirements
+•
+
+BR-CITY-001
+
+•
+
+BR-ADMIN-009
+
+•
+
+BR-AUDIT-001
+
+•
+
+BR-TURF-001
+
+Chapter 2 – Business Process & User Journeys
+Section H – Super Administrator Business Processes
+BP-ADMIN-010 – System Maintenance & Disaster
+Recovery
+1. Purpose
+This process enables the Super Administrator to maintain platform stability, perform controlled
+maintenance operations, recover from unexpected failures and ensure business continuity.
+The objective is to minimize service disruption while protecting business data and customer
+operations.
+
+2. Business Goal
+The platform shall enable the Super Administrator to:
+•
+
+Enable Maintenance Mode.
+
+•
+
+Monitor system health.
+
+•
+
+Recover from failures.
+
+•
+
+Restore platform operations.
+
+•
+
+Manage backups.
+
+•
+
+Ensure business continuity.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+System Monitoring Service
+
+•
+
+Backup Service
+
+•
+
+Configuration Service
+
+•
+
+Notification Service
+
+•
+
+Audit Service
+
+4. Trigger
+The process begins when:
+•
+
+Scheduled maintenance is required.
+
+•
+
+Emergency maintenance is initiated.
+
+•
+
+A critical system failure occurs.
+
+•
+
+Disaster recovery procedures are activated.
+
+5. Maintenance Mode
+The Super Administrator shall be able to:
+•
+
+Enable Maintenance Mode
+
+•
+
+Disable Maintenance Mode
+
+•
+
+Schedule Maintenance
+
+•
+
+Display Maintenance Message
+
+•
+
+Define Expected Completion Time
+
+6. Maintenance Behaviour
+When Maintenance Mode is enabled:
+Customers
+•
+
+Cannot create new bookings.
+
+•
+
+Cannot complete payments.
+
+•
+
+Can view existing bookings.
+
+•
+
+Can access booking history.
+
+Turf Owners
+•
+
+Cannot modify operational data.
+
+•
+
+Can view dashboards.
+
+•
+
+Can access historical records.
+
+Super Administrator
+•
+
+Retains full platform access.
+
+7. Backup Management
+The platform shall support:
+
+•
+
+Automatic Scheduled Backups
+
+•
+
+Manual Backups
+
+•
+
+Backup Verification
+
+•
+
+Backup History
+
+•
+
+Restore Operations
+
+8. Disaster Recovery
+The platform shall support recovery from:
+•
+
+Server Failure
+
+•
+
+Database Failure
+
+•
+
+Payment Service Failure
+
+•
+
+Notification Service Failure
+
+•
+
+Configuration Corruption
+
+Recovery procedures shall preserve data consistency wherever technically possible.
+
+9. Main Workflow
+Administrator initiates maintenance.
+↓
+System validates active operations.
+↓
+New booking creation is paused.
+↓
+Maintenance Mode activated.
+↓
+System maintenance performed.
+↓
+Health checks executed.
+↓
+Maintenance Mode disabled.
+↓
+Platform resumes normal operation.
+
+↓
+Audit log generated.
+
+10. System Health Monitoring
+The platform shall monitor:
+•
+
+API Availability
+
+•
+
+Database Status
+
+•
+
+Payment Gateway Status
+
+•
+
+Notification Service Status
+
+•
+
+Storage Status
+
+•
+
+Background Job Status
+
+Critical failures shall generate administrator alerts.
+
+11. Alternative Workflows
+•
+
+Scheduled Maintenance.
+
+•
+
+Emergency Maintenance.
+
+•
+
+Partial Service Maintenance.
+
+•
+
+Rollback after unsuccessful deployment.
+
+12. Exception Workflows
+•
+
+Maintenance activation failure.
+
+•
+
+Backup failure.
+
+•
+
+Restore failure.
+
+•
+
+Health check failure.
+
+•
+
+Configuration rollback failure.
+
+13. Business Rules
+•
+
+Only Super Administrators may enable Maintenance Mode.
+
+•
+
+Existing confirmed bookings shall remain preserved during maintenance.
+
+•
+
+No new bookings shall be accepted while Maintenance Mode is active.
+
+•
+
+All maintenance operations shall generate audit records.
+
+•
+
+Backup integrity shall be verified before restoration.
+
+•
+
+System shall complete or safely stop in-progress critical operations before entering
+Maintenance Mode wherever technically feasible.
+
+14. Success Criteria
+•
+
+Maintenance completed successfully.
+
+•
+
+System restored successfully.
+
+•
+
+Platform health verified.
+
+•
+
+Users notified appropriately.
+
+•
+
+Audit records generated.
+
+15. Related Business Requirements
+•
+
+BR-ADMIN-010
+
+•
+
+BR-BACKUP-001
+
+•
+
+BR-AUDIT-001
+
+•
+
+BR-NOTIFY-001
+
+Chapter 2 – Business Process & User Journeys
+Section H – Super Administrator Business Processes
+BP-ADMIN-010 – System Maintenance & Disaster
+Recovery
+1. Purpose
+This process enables the Super Administrator to maintain platform stability, perform controlled
+maintenance operations, recover from unexpected failures and ensure business continuity.
+The objective is to minimize service disruption while protecting business data and customer
+operations.
+
+2. Business Goal
+The platform shall enable the Super Administrator to:
+•
+
+Enable Maintenance Mode.
+
+•
+
+Monitor system health.
+
+•
+
+Recover from failures.
+
+•
+
+Restore platform operations.
+
+•
+
+Manage backups.
+
+•
+
+Ensure business continuity.
+
+3. Actors
+Primary Actor
+•
+
+Super Administrator
+
+Supporting Services
+•
+
+System Monitoring Service
+
+•
+
+Backup Service
+
+•
+
+Configuration Service
+
+•
+
+Notification Service
+
+•
+
+Audit Service
+
+4. Trigger
+The process begins when:
+•
+
+Scheduled maintenance is required.
+
+•
+
+Emergency maintenance is initiated.
+
+•
+
+A critical system failure occurs.
+
+•
+
+Disaster recovery procedures are activated.
+
+5. Maintenance Mode
+The Super Administrator shall be able to:
+•
+
+Enable Maintenance Mode
+
+•
+
+Disable Maintenance Mode
+
+•
+
+Schedule Maintenance
+
+•
+
+Display Maintenance Message
+
+•
+
+Define Expected Completion Time
+
+6. Maintenance Behaviour
+When Maintenance Mode is enabled:
+Customers
+•
+
+Cannot create new bookings.
+
+•
+
+Cannot complete payments.
+
+•
+
+Can view existing bookings.
+
+•
+
+Can access booking history.
+
+Turf Owners
+•
+
+Cannot modify operational data.
+
+•
+
+Can view dashboards.
+
+•
+
+Can access historical records.
+
+Super Administrator
+•
+
+Retains full platform access.
+
+7. Backup Management
+
+The platform shall support:
+•
+
+Automatic Scheduled Backups
+
+•
+
+Manual Backups
+
+•
+
+Backup Verification
+
+•
+
+Backup History
+
+•
+
+Restore Operations
+
+8. Disaster Recovery
+The platform shall support recovery from:
+•
+
+Server Failure
+
+•
+
+Database Failure
+
+•
+
+Payment Service Failure
+
+•
+
+Notification Service Failure
+
+•
+
+Configuration Corruption
+
+Recovery procedures shall preserve data consistency wherever technically possible.
+
+9. Main Workflow
+Administrator initiates maintenance.
+↓
+System validates active operations.
+↓
+New booking creation is paused.
+↓
+Maintenance Mode activated.
+↓
+System maintenance performed.
+↓
+Health checks executed.
+↓
+Maintenance Mode disabled.
+↓
+
+Platform resumes normal operation.
+↓
+Audit log generated.
+
+10. System Health Monitoring
+The platform shall monitor:
+•
+
+API Availability
+
+•
+
+Database Status
+
+•
+
+Payment Gateway Status
+
+•
+
+Notification Service Status
+
+•
+
+Storage Status
+
+•
+
+Background Job Status
+
+Critical failures shall generate administrator alerts.
+
+11. Alternative Workflows
+•
+
+Scheduled Maintenance.
+
+•
+
+Emergency Maintenance.
+
+•
+
+Partial Service Maintenance.
+
+•
+
+Rollback after unsuccessful deployment.
+
+12. Exception Workflows
+•
+
+Maintenance activation failure.
+
+•
+
+Backup failure.
+
+•
+
+Restore failure.
+
+•
+
+Health check failure.
+
+•
+
+Configuration rollback failure.
+
+13. Business Rules
+•
+
+Only Super Administrators may enable Maintenance Mode.
+
+•
+
+Existing confirmed bookings shall remain preserved during maintenance.
+
+•
+
+No new bookings shall be accepted while Maintenance Mode is active.
+
+•
+
+All maintenance operations shall generate audit records.
+
+•
+
+Backup integrity shall be verified before restoration.
+
+•
+
+System shall complete or safely stop in-progress critical operations before entering
+Maintenance Mode wherever technically feasible.
+
+14. Success Criteria
+•
+
+Maintenance completed successfully.
+
+•
+
+System restored successfully.
+
+•
+
+Platform health verified.
+
+•
+
+Users notified appropriately.
+
+•
+
+Audit records generated.
+
+15. Related Business Requirements
+•
+
+BR-ADMIN-010
+
+•
+
+BR-BACKUP-001
+
+•
+
+BR-AUDIT-001
+
+•
+
+BR-NOTIFY-001
+
+

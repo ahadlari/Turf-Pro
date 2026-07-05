@@ -1,0 +1,1041 @@
+TurfBook Pro
+
+Master Entity Relationship Diagram
+Consolidated database architecture across all approved and frozen module ERDs: Core
+Booking, Promotion, Communication, and System modules.
+Architecture Domain: Firestore (NoSQL Document Architecture)
+Source of Truth: Master Architecture Document (MAD) & SRS
+Status: Approved & Frozen
+
+Notation Legend
+PK
+
+Primary Key — unique business identifier
+
+FK
+
+Foreign Key — fixed logical reference to another collection
+
+(none)
+
+Plain attribute, including polymorphic references (not modeled as FK)
+
+Contents
+1. Core Booking Module — Identity, Turf, Slot, Booking, Payment & Wallet
+2. Promotion Module — Campaigns, Coupons, Rewards & Referrals
+3. Communication Module — Notifications, Reviews, Support & Files
+4. System Module — Settings, Audit Logs, Analytics & Infrastructure
+
+TurfBook Pro — Master ER Diagram Documentation
+
+Page 1
+
+1. Core Booking Module
+Identity, Turf Inventory, Slot Engine, Payments & Wallet
+
+Entities
+Users
+businessId : string
+
+Owners
+PK
+
+businessId : string
+
+authUid : string
+
+authUid : string
+
+fullName : string
+
+fullName : string
+
+email : string
+
+businessName : string
+
+phone : string
+
+kycStatus : string
+
+status : string
+
+approvalStatus : string
+
+PK
+
+status : string
+
+Turfs
+
+Slots
+
+businessId : string
+
+PK
+
+businessId : string
+
+PK
+
+ownerId : string
+
+FK
+
+turfId : string
+
+FK
+
+name : string
+
+slotDate : string
+
+city : string
+
+startTime : string
+
+approvalStatus : string
+
+endTime : string
+
+status : string
+
+status : string
+
+averageRating : number
+
+Bookings
+
+Payments
+
+businessId : string
+
+PK
+
+businessId : string
+
+PK
+
+userId : string
+
+FK
+
+bookingId : string
+
+FK
+
+turfId : string
+
+FK
+
+userId : string
+
+FK
+
+bookingStatus : string
+
+gateway : string
+
+paymentStatus : string
+
+amount : number
+
+totalAmount : number
+
+status : string
+
+finalAmount : number
+
+idempotencyKey : string
+
+TurfBook Pro — Master ER Diagram Documentation
+
+Page 2
+
+Wallets
+
+WalletTransactions
+
+businessId : string
+
+PK
+
+businessId : string
+
+PK
+
+userId : string
+
+FK
+
+walletId : string
+
+FK
+
+availableBalance : number
+
+userId : string
+
+FK
+
+lockedBalance : number
+
+bookingId : string
+
+FK
+
+status : string
+
+refundId : string
+transactionType : string
+amount : number
+status : string
+
+Refunds
+businessId : string
+
+PK
+
+paymentId : string
+
+FK
+
+bookingId : string
+
+FK
+
+userId : string
+
+FK
+
+refundType : string
+amount : number
+status : string
+
+Relationships
+From Entity
+Users
+
+Cardinality
+||--o{
+
+To Entity
+
+Relationship
+
+Bookings
+
+"places"
+
+Wallets
+
+"owns"
+
+Payments
+
+"makes"
+
+Refunds
+
+"receives"
+
+WalletTransactions
+
+"performs"
+
+Turfs
+
+"manages"
+
+Slots
+
+"generates"
+
+One-to-Many
+
+Users
+
+||--||
+One-to-One
+
+Users
+
+||--o{
+One-to-Many
+
+Users
+
+||--o{
+One-to-Many
+
+Users
+
+||--o{
+One-to-Many
+
+Owners
+
+||--o{
+One-to-Many
+
+Turfs
+
+||--o{
+One-to-Many
+
+TurfBook Pro — Master ER Diagram Documentation
+
+Page 3
+
+From Entity
+Turfs
+
+Cardinality
+||--o{
+
+To Entity
+
+Relationship
+
+Bookings
+
+"receives"
+
+Slots
+
+"reserves"
+
+Payments
+
+"settled by"
+
+Refunds
+
+"refunded via"
+
+WalletTransactions
+
+"records"
+
+WalletTransactions
+
+"triggers"
+
+One-to-Many
+
+Bookings
+
+||--o{
+One-to-Many
+
+Bookings
+
+||--||
+One-to-One
+
+Payments
+
+||--o{
+One-to-Many
+
+Wallets
+
+||--o{
+One-to-Many
+
+Bookings
+
+||--o{
+One-to-Many
+
+TurfBook Pro — Master ER Diagram Documentation
+
+Page 4
+
+2. Promotion Module
+Campaigns, Coupons, Rewards & Referral Engine
+
+Entities
+PromotionCampaigns
+
+Coupons
+businessId : string
+
+PK
+
+name : string
+
+campaignId : string
+
+FK
+
+campaignType : string
+
+code : string
+
+applicableCities : string
+
+discountType : string
+
+status : string
+
+discountValue : number
+
+startDate : timestamp
+
+usageLimit : number
+
+endDate : timestamp
+
+usagePerUser : number
+
+businessId : string
+
+PK
+
+status : string
+
+BookingRewards
+
+ReferralCampaigns
+
+businessId : string
+
+PK
+
+businessId : string
+
+PK
+
+campaignId : string
+
+FK
+
+campaignId : string
+
+FK
+
+name : string
+
+name : string
+
+rewardType : string
+
+referralRewardType : string
+
+rewardValue : number
+
+rewardValue : number
+
+eligibilityType : string
+
+qualificationType : string
+
+eligibilityValue : number
+
+status : string
+
+UserPromotions
+
+Users
+
+businessId : string
+
+PK
+
+businessId : string
+
+userId : string
+
+FK
+
+fullName : string
+
+promotionSourceId : string
+
+email : string
+
+promotionType : string
+
+phone : string
+
+rewardType : string
+
+status : string
+
+PK
+
+rewardValue : number
+status : string
+
+Relationships
+
+TurfBook Pro — Master ER Diagram Documentation
+
+Page 5
+
+From Entity
+PromotionCampaigns
+
+Cardinality
+||--o{
+
+To Entity
+
+Relationship
+
+Coupons
+
+"contains"
+
+BookingRewards
+
+"contains"
+
+ReferralCampaigns
+
+"contains"
+
+UserPromotions
+
+"earns"
+
+UserPromotions
+
+"applied via"
+
+UserPromotions
+
+"granted via"
+
+UserPromotions
+
+"rewarded via"
+
+One-to-Many
+
+PromotionCampaigns
+
+||--o{
+One-to-Many
+
+PromotionCampaigns
+
+||--o{
+One-to-Many
+
+Users
+
+||--o{
+One-to-Many
+
+Coupons
+
+||--o{
+One-to-Many
+
+BookingRewards
+
+||--o{
+One-to-Many
+
+ReferralCampaigns
+
+||--o{
+One-to-Many
+
+TurfBook Pro — Master ER Diagram Documentation
+
+Page 6
+
+3. Communication Module
+Notifications, Announcements, Reviews, Favorites & Support
+
+Entities
+Users
+businessId : string
+
+Owners
+PK
+
+businessId : string
+
+fullName : string
+
+fullName : string
+
+email : string
+
+businessName : string
+
+phone : string
+
+kycStatus : string
+
+status : string
+
+approvalStatus : string
+
+PK
+
+status : string
+
+Turfs
+
+Bookings
+
+businessId : string
+
+PK
+
+businessId : string
+
+PK
+
+ownerId : string
+
+FK
+
+userId : string
+
+FK
+
+name : string
+
+turfId : string
+
+FK
+
+city : string
+
+bookingStatus : string
+
+approvalStatus : string
+
+finalAmount : number
+
+status : string
+
+NotificationTemplates
+businessId : string
+
+Notifications
+PK
+
+businessId : string
+
+templateKey : string
+
+recipientId : string
+
+notificationType : string
+
+recipientType : string
+
+titleTemplate : string
+
+templateId : string
+
+messageTemplate : string
+
+notificationType : string
+
+status : string
+
+channel : string
+
+PK
+
+FK
+
+priority : string
+status : string
+
+TurfBook Pro — Master ER Diagram Documentation
+
+Page 7
+
+Announcements
+
+Reviews
+PK
+
+businessId : string
+
+PK
+
+title : string
+
+bookingId : string
+
+FK
+
+announcementType : string
+
+userId : string
+
+FK
+
+targetAudience : string
+
+turfId : string
+
+FK
+
+priority : string
+
+rating : number
+
+publishAt : timestamp
+
+moderationStatus : string
+
+status : string
+
+visibility : string
+
+Favorites
+
+SupportTickets
+
+businessId : string
+
+businessId : string
+
+PK
+
+businessId : string
+
+userId : string
+
+FK
+
+raisedById : string
+
+turfId : string
+
+FK
+
+raisedByType : string
+
+createdAt : timestamp
+
+PK
+
+category : string
+priority : string
+status : string
+assignedTo : string
+
+FileMetadata
+PK
+
+businessId : string
+ownerEntityId : string
+ownerEntityType : string
+fileCategory : string
+mimeType : string
+uploadStatus : string
+
+Relationships
+From Entity
+Users
+
+Cardinality
+||--o{
+
+To Entity
+
+Relationship
+
+Notifications
+
+"receives"
+
+Notifications
+
+"receives"
+
+Notifications
+
+"generates"
+
+Reviews
+
+"writes"
+
+One-to-Many
+
+Owners
+
+||--o{
+One-to-Many
+
+NotificationTemplates
+
+||--o{
+One-to-Many
+
+Users
+
+||--o{
+One-to-Many
+
+TurfBook Pro — Master ER Diagram Documentation
+
+Page 8
+
+From Entity
+Turfs
+
+Cardinality
+||--o{
+
+To Entity
+
+Relationship
+
+Reviews
+
+"receives"
+
+Reviews
+
+"produces"
+
+Favorites
+
+"saves"
+
+Favorites
+
+"saved in"
+
+SupportTickets
+
+"raises"
+
+SupportTickets
+
+"raises"
+
+FileMetadata
+
+"contains"
+
+FileMetadata
+
+"contains"
+
+One-to-Many
+
+Bookings
+
+||--o|
+One-to-Zero-or-One
+
+Users
+
+||--o{
+One-to-Many
+
+Turfs
+
+||--o{
+One-to-Many
+
+Users
+
+||--o{
+One-to-Many
+
+Owners
+
+||--o{
+One-to-Many
+
+Reviews
+
+||--o{
+One-to-Many
+
+SupportTickets
+
+||--o{
+One-to-Many
+
+TurfBook Pro — Master ER Diagram Documentation
+
+Page 9
+
+4. System Module
+Settings, Audit Logs, Analytics & Infrastructure Collections
+
+Entities
+Settings
+businessId : string
+
+AuditLogs
+PK
+
+businessId : string
+
+settingKey : string
+
+actorId : string
+
+settingValue : string
+
+actorType : string
+
+category : string
+
+action : string
+
+updatedById : string
+
+entityType : string
+
+updatedAt : timestamp
+
+entityId : string
+
+PK
+
+createdAt : timestamp
+
+AnalyticsSnapshots
+businessId : string
+
+SystemHealth
+PK
+
+businessId : string
+
+snapshotType : string
+
+serviceName : string
+
+periodType : string
+
+status : string
+
+periodStart : timestamp
+
+checkedAt : timestamp
+
+periodEnd : timestamp
+
+details : string
+
+PK
+
+totalBookings : number
+totalRevenue : number
+
+IdCounters
+businessId : string
+
+Users
+PK
+
+businessId : string
+
+counterType : string
+
+fullName : string
+
+currentValue : number
+
+email : string
+
+updatedAt : timestamp
+
+phone : string
+
+PK
+
+status : string
+
+Owners
+
+Bookings
+businessId : string
+
+PK
+
+fullName : string
+
+userId : string
+
+FK
+
+businessName : string
+
+turfId : string
+
+FK
+
+approvalStatus : string
+
+bookingStatus : string
+
+status : string
+
+finalAmount : number
+
+businessId : string
+
+PK
+
+TurfBook Pro — Master ER Diagram Documentation
+
+Page 10
+
+Payments
+businessId : string
+
+PK
+
+bookingId : string
+
+FK
+
+userId : string
+
+FK
+
+amount : number
+status : string
+
+Relationships
+From Entity
+Users
+
+Cardinality
+||--o{
+
+To Entity
+
+Relationship
+
+AuditLogs
+
+"performs"
+
+AuditLogs
+
+"performs"
+
+One-to-Many
+
+Owners
+
+||--o{
+One-to-Many
+
+TurfBook Pro — Master ER Diagram Documentation
+
+Page 11
+
+

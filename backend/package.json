@@ -1,0 +1,36 @@
+{
+  "name": "turfbook-pro-backend",
+  "version": "1.0.0",
+  "description": "TurfBook Pro — Sports Turf Booking Platform Backend",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "check": "node --check src/index.js",
+    "make-admin": "node src/scripts/make-admin.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "firebase-admin": "^12.7.0",
+    "jsonwebtoken": "^9.0.2",
+    "zod": "^3.23.8",
+    "winston": "^3.14.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.4.1",
+    "dotenv": "^16.4.5",
+    "razorpay": "^2.9.4",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^10.0.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "morgan": "^1.10.0",
+    "compression": "^1.7.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

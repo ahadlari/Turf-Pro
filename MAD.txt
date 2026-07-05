@@ -1,0 +1,15806 @@
+MASTER ARCHITECTURE DOCUMENT (MAD)
+TurfBook Pro
+Version: 1.0
+Status: Architecture Freeze (In Progress)
+Document Owner: Solution Architecture Team
+Target Audience:
+•
+
+Product Owner
+
+•
+
+Solution Architect
+
+•
+
+Backend Developers
+
+•
+
+Frontend Developers
+
+•
+
+UI/UX Designers
+
+•
+
+QA Engineers
+
+•
+
+DevOps Engineers
+
+Chapter 1
+System Architecture
+
+1. Document Purpose
+This document defines the complete technical architecture of TurfBook Pro.
+Unlike the Software Requirements Specification (SRS), which defines business requirements
+and user workflows, this document serves as the implementation blueprint for software
+development.
+Its purpose is to provide a single source of truth for backend architecture, frontend architecture,
+database design, APIs, security, deployment and system integration.
+Every software component shall be implemented according to the architectural decisions
+documented in this specification.
+No architectural modification shall be introduced without formal architecture review and
+approval.
+
+2. Project Overview
+TurfBook Pro is a cloud-native sports turf booking platform designed to connect customers with
+sports facility owners through a centralized digital ecosystem.
+The platform enables:
+•
+
+Customer Registration
+
+•
+
+Turf Discovery
+
+•
+
+Real-Time Slot Availability
+
+•
+
+Online Booking
+
+•
+
+Secure Payments
+
+•
+
+Wallet Management
+
+•
+
+Promotional Campaigns
+
+•
+
+Owner Business Management
+
+•
+
+Administrative Platform Control
+
+The system is designed as a scalable Software-as-a-Service (SaaS) application capable of
+supporting future expansion across multiple cities without architectural redesign.
+
+3. Architecture Goals
+The primary objectives of the architecture are:
+
+Scalability
+Support increasing users, bookings and cities without major architectural changes.
+
+Maintainability
+Modules shall remain independent while following consistent architectural standards.
+
+Security
+Authentication, authorization and data protection shall be integrated throughout the system
+architecture.
+
+Performance
+Frequently accessed operations shall be optimized to provide low response times and efficient
+resource utilization.
+
+Reliability
+Critical business operations shall remain consistent, fault tolerant and recoverable.
+
+Extensibility
+New business features shall be added through modular expansion instead of architectural
+modification.
+
+4. Architectural Principles
+The following principles govern the complete system architecture.
+
+AP-001
+Modular Architecture
+Every business capability shall be implemented as an independent feature module.
+Examples:
+•
+
+Authentication
+
+•
+
+Booking
+
+•
+
+Payment
+
+•
+
+Wallet
+
+•
+
+Promotion
+
+•
+
+Notification
+
+•
+
+Analytics
+
+Modules shall communicate through clearly defined service boundaries.
+
+AP-002
+Configuration Over Hardcoding
+Business rules shall be configurable whenever practical.
+Examples include:
+•
+
+Booking Windows
+
+•
+
+Referral Rewards
+
+•
+
+Coupons
+
+•
+
+Platform Commission
+
+•
+
+Wallet Rules
+
+•
+
+Notification Settings
+
+•
+
+Pricing Rules
+
+AP-003
+Separation of Responsibilities
+Frontend, Backend and Infrastructure shall remain logically separated.
+Each layer shall expose only well-defined interfaces.
+
+AP-004
+Single Source of Truth
+Every business entity shall have exactly one authoritative data source.
+Examples:
+•
+
+Booking → Booking Collection
+
+•
+
+Wallet Balance → Wallet Service
+
+•
+
+Pricing → Pricing Engine
+
+•
+
+Promotions → Promotion Engine
+
+Duplicate business ownership shall not exist.
+
+AP-005
+Event-Driven Processing
+Background operations shall execute asynchronously whenever immediate user interaction is
+unnecessary.
+Examples:
+•
+
+Notifications
+
+•
+
+Booking Expiry
+
+•
+
+Slot Regeneration
+
+•
+
+Scheduled Reports
+
+•
+
+Promotion Activation
+
+•
+
+Wallet Expiry
+
+AP-006
+Security by Default
+Every request shall pass through authentication, authorization and validation before business
+logic execution.
+
+AP-007
+Auditability
+Every critical business operation shall generate immutable audit records.
+
+AP-008
+Future Compatibility
+Architecture shall support:
+•
+
+Multi-city deployment
+
+•
+
+Multi-sport expansion
+
+•
+
+Mobile applications
+
+•
+
+AI recommendations
+
+•
+
+Redis caching
+
+•
+
+Microservice migration
+
+without redesigning the core system.
+
+5. High-Level System Overview
+The TurfBook Pro platform consists of six primary architectural layers.
+┌────────────────────────────────────────────┐
+│
+Client Layer
+│
+│ React Web • Future Mobile Applications │
+└────────────────────────────────────────────┘
+│
+▼
+┌────────────────────────────────────────────┐
+│
+API Layer
+│
+│ Express.js REST APIs • JWT Authentication │
+└────────────────────────────────────────────┘
+│
+▼
+┌────────────────────────────────────────────┐
+│
+Business Logic Layer
+│
+│ Booking • Wallet • Payment • Promotion │
+│ Pricing • Notification • Analytics
+│
+└────────────────────────────────────────────┘
+│
+▼
+┌────────────────────────────────────────────┐
+│
+Data Access Layer
+│
+│ Repositories • Validation • Transactions │
+└────────────────────────────────────────────┘
+│
+▼
+┌────────────────────────────────────────────┐
+│
+Firebase Services
+│
+│ Firestore • Auth • Storage • Functions │
+└────────────────────────────────────────────┘
+│
+▼
+┌────────────────────────────────────────────┐
+│
+External Integrations Layer
+│
+│ Razorpay • Email Service • Maps API
+│
+└────────────────────────────────────────────┘
+
+6. Primary Architecture Style
+The platform shall follow a Layered Modular Monolith Architecture.
+Characteristics:
+•
+
+Single deployable backend application.
+
+•
+
+Feature-based module organization.
+
+•
+
+Shared infrastructure components.
+
+•
+
+Independent business modules.
+
+•
+
+API-first design.
+
+•
+
+Cloud-native deployment.
+
+This architecture has been selected because it offers:
+•
+
+Faster development.
+
+•
+
+Simpler deployment.
+
+•
+
+Lower operational complexity.
+
+•
+
+Easier debugging.
+
+•
+
+Clear migration path to microservices in the future.
+
+7. Supported Platforms
+Version 1
+•
+
+React Web Application
+
+•
+
+Admin Web Panel
+
+•
+
+Owner Web Panel
+
+Future Versions
+•
+
+Android Application
+
+•
+
+iOS Application
+
+•
+
+Public API
+
+8. Architecture Success Criteria
+The architecture shall be considered successful when:
+•
+
+Business modules remain independent.
+
+•
+
+New features require minimal modification to existing modules.
+
+•
+
+Platform scales without redesign.
+
+•
+
+Business rules remain configuration-driven.
+
+•
+
+Security is enforced consistently.
+
+•
+
+APIs remain stable.
+
+•
+
+Data integrity is preserved.
+
+Chapter 1 – System Architecture
+Section 1.2 – Technology Stack & Architectural Decisions
+
+1. Purpose
+This chapter defines the complete technology stack selected for TurfBook Pro and explains the
+architectural reasons behind each technology decision.
+The objective is to ensure consistency across development, simplify maintenance and support
+future scalability without unnecessary technology changes.
+
+2. Technology Stack Overview
+Layer
+
+Technology
+
+Frontend
+
+React.js + Vite
+
+UI Framework
+
+Tailwind CSS
+
+State Management
+
+Redux Toolkit
+
+Backend
+
+Node.js + Express.js
+
+Authentication
+
+Firebase Authentication + JWT
+
+Database
+
+Cloud Firestore
+
+File Storage
+
+Firebase Cloud Storage
+
+Background Processing
+
+Firebase Cloud Functions
+
+Payment Gateway
+
+Razorpay
+
+Maps & Location
+
+Google Maps Platform
+
+Email Service
+
+Nodemailer (SMTP Provider Configurable)
+
+Validation
+
+Zod
+
+Logging
+
+Winston
+
+Environment Management dotenv
+API Testing
+
+Postman
+
+Version Control
+
+Git + GitHub
+
+Containerization
+
+Docker
+
+Deployment
+
+Firebase + Cloud Run (Future Ready)
+
+3. Frontend Technology Decisions
+React.js
+Purpose
+Build a modular Single Page Application (SPA).
+Selection Reasons
+•
+
+Component-based architecture.
+
+•
+
+Large ecosystem.
+
+•
+
+Excellent developer experience.
+
+•
+
+Easy integration with REST APIs.
+
+•
+
+Strong community support.
+
+Vite
+Purpose
+Frontend build tool.
+Selection Reasons
+•
+
+Fast development server.
+
+•
+
+Faster production builds.
+
+•
+
+Lightweight configuration.
+
+•
+
+Better development performance than traditional bundlers.
+
+Tailwind CSS
+Purpose
+UI styling framework.
+Selection Reasons
+•
+
+Utility-first architecture.
+
+•
+
+Consistent design system.
+
+•
+
+Faster UI development.
+
+•
+
+Easy responsive layouts.
+
+•
+
+Reduced CSS maintenance.
+
+Redux Toolkit
+Purpose
+Global application state management.
+Responsibilities
+•
+
+Authentication State
+
+•
+
+User Profile
+
+•
+
+Booking Flow
+
+•
+
+Wallet
+
+•
+
+Notifications
+
+•
+
+Theme Preferences
+
+Business data shall remain server-driven and synchronized through APIs.
+
+4. Backend Technology Decisions
+Node.js
+Purpose
+Backend runtime.
+Selection Reasons
+•
+
+Non-blocking architecture.
+
+•
+
+Excellent API performance.
+
+•
+
+Large package ecosystem.
+
+•
+
+Ideal for real-time and I/O intensive applications.
+
+Express.js
+Purpose
+REST API framework.
+Selection Reasons
+•
+
+Minimal architecture.
+
+•
+
+High flexibility.
+
+•
+
+Excellent middleware support.
+
+•
+
+Mature ecosystem.
+
+•
+
+Easy modularization.
+
+Feature-Based Architecture
+Backend shall follow Feature-Based Modules.
+Example:
+modules/
+auth/
+users/
+owners/
+turfs/
+bookings/
+payments/
+wallet/
+promotions/
+notifications/
+admin/
+Each module shall own:
+•
+
+Routes
+
+•
+
+Controllers
+
+•
+
+Services
+
+•
+
+Repository
+
+•
+
+Validation
+
+•
+
+DTOs
+
+•
+
+Middleware (if required)
+
+5. Database Technology
+Cloud Firestore
+Purpose
+Primary operational database.
+
+Selection Reasons
+•
+
+Fully managed.
+
+•
+
+Real-time capabilities.
+
+•
+
+Automatic scaling.
+
+•
+
+Native Firebase integration.
+
+•
+
+Strong support for document-based business data.
+
+Firestore shall remain the single operational database in Version 1.
+
+6. Authentication Strategy
+Authentication shall use:
+•
+
+Firebase Authentication
+
+•
+
+JWT Access Tokens
+
+•
+
+Role-Based Authorization
+
+•
+
+Refresh Token Strategy (Server Controlled)
+
+Supported Roles:
+•
+
+Customer
+
+•
+
+Turf Owner
+
+•
+
+Super Administrator
+
+7. File Storage
+All uploaded files shall be stored in Firebase Cloud Storage.
+Supported file categories:
+•
+
+Profile Images
+
+•
+
+Turf Images
+
+•
+
+KYC Documents
+
+•
+
+Promotional Assets
+
+•
+
+Report Exports
+
+8. Payment Gateway
+Version 1 shall use Razorpay.
+Supported payment methods:
+
+•
+
+UPI
+
+•
+
+Cards
+
+•
+
+Net Banking
+
+•
+
+Wallets
+
+The Payment Service shall remain gateway-independent to support future gateway additions.
+
+9. Background Processing
+Background jobs shall execute through Firebase Cloud Functions.
+Examples:
+•
+
+Booking Hold Expiry
+
+•
+
+Slot Regeneration
+
+•
+
+Notification Delivery
+
+•
+
+Promotion Scheduler
+
+•
+
+Report Generation
+
+•
+
+Payout Processing
+
+•
+
+Audit Cleanup
+
+No background process shall execute within API request threads unless immediate execution is
+required.
+
+10. API Design Standards
+The platform shall follow REST architecture.
+Standards:
+•
+
+JSON Request/Response
+
+•
+
+Stateless APIs
+
+•
+
+Versioned endpoints (/api/v1)
+
+•
+
+Standard HTTP Status Codes
+
+•
+
+Consistent error response structure
+
+11. Security Libraries
+The platform shall use:
+•
+
+Helmet
+
+•
+
+CORS
+
+•
+
+bcrypt
+
+•
+
+JWT
+
+•
+
+Express Rate Limiter
+
+•
+
+Zod Validation
+
+Security middleware shall execute before business logic.
+
+12. Logging Strategy
+Application logs shall use Winston.
+Log Categories:
+•
+
+Application Logs
+
+•
+
+Security Logs
+
+•
+
+Audit Logs
+
+•
+
+Error Logs
+
+•
+
+Performance Logs
+
+Sensitive information shall never be written to logs.
+
+13. Development Tools
+Development shall standardize on:
+•
+
+VS Code
+
+•
+
+Postman
+
+•
+
+GitHub
+
+•
+
+Docker
+
+•
+
+Firebase Emulator Suite
+
+•
+
+ESLint
+
+•
+
+Prettier
+
+14. Future Technology Compatibility
+The selected architecture shall support future integration with:
+•
+
+Redis
+
+•
+
+Elasticsearch
+
+•
+
+AI Recommendation Engine
+
+•
+
+AI Chat Support
+
+•
+
+Mobile Applications
+
+•
+
+GraphQL
+
+•
+
+Microservices
+
+without requiring major architectural redesign.
+
+15. Technology Selection Principles
+Every technology selected must satisfy:
+•
+
+Production Stability
+
+•
+
+Community Support
+
+•
+
+Scalability
+
+•
+
+Maintainability
+
+•
+
+Low Operational Complexity
+
+•
+
+Cloud Compatibility
+
+No technology shall be introduced without architectural justification.
+
+Chapter 1 – System Architecture
+Section 1.3 – System Modules & Ownership
+
+1. Purpose
+This chapter defines the complete modular architecture of TurfBook Pro by identifying every
+major system module, its ownership, responsibilities, dependencies and communication
+boundaries.
+The objective is to ensure that every business capability belongs to exactly one module,
+preventing duplication of logic and maintaining clear separation of responsibilities.
+
+2. Module Architecture Philosophy
+The platform shall follow a Feature-Based Modular Monolith Architecture.
+Each module shall:
+•
+
+Own its business logic.
+
+•
+
+Own its validation rules.
+
+•
+
+Own its APIs.
+
+•
+
+Own its database access.
+
+•
+
+Expose services to other modules through defined interfaces.
+
+Modules shall never directly manipulate another module's internal data.
+
+3. High-Level Module Map
+TurfBook Pro
+├── Authentication Module
+├── User Module
+├── Owner Module
+├── Turf Module
+├── Booking Module
+├── Pricing Module
+├── Slot Module
+├── Payment Module
+├── Wallet Module
+├── Promotion Module
+├── Notification Module
+├── Review Module
+├── Analytics Module
+├── Support Module
+
+├── Admin Module
+├── Settings Module
+├── Audit Module
+├── Shared Module
+└── Infrastructure Module
+
+4. Module Responsibilities
+Authentication Module
+Owns
+•
+
+Login
+
+•
+
+Registration
+
+•
+
+JWT
+
+•
+
+Firebase Authentication
+
+•
+
+Password Management
+
+•
+
+Session Management
+
+Does NOT Own
+•
+
+User Profile
+
+•
+
+Owner Profile
+
+User Module
+Owns
+•
+
+Customer Profile
+
+•
+
+User Preferences
+
+•
+
+User Activity
+
+•
+
+Profile Updates
+
+Does NOT Own
+•
+
+Authentication
+
+•
+
+Wallet
+
+•
+
+Booking
+
+Owner Module
+Owns
+
+•
+
+Owner Profile
+
+•
+
+KYC
+
+•
+
+Business Information
+
+•
+
+Owner Dashboard
+
+Does NOT Own
+•
+
+Turf Data
+
+•
+
+Bookings
+
+•
+
+Payments
+
+Turf Module
+Owns
+•
+
+Turf Details
+
+•
+
+Amenities
+
+•
+
+Images
+
+•
+
+Working Hours
+
+•
+
+Turf Approval Status
+
+Does NOT Own
+•
+
+Slot Pricing
+
+•
+
+Bookings
+
+Slot Module
+Owns
+•
+
+Slot Generation
+
+•
+
+Slot Availability
+
+•
+
+Slot Blocking
+
+•
+
+Maintenance Slots
+
+•
+
+Slot Locking
+
+Does NOT Own
+•
+
+Booking
+
+•
+
+Payments
+
+Pricing Module
+Owns
+•
+
+Base Pricing
+
+•
+
+Peak Pricing
+
+•
+
+Weekend Pricing
+
+•
+
+Festival Pricing
+
+•
+
+Slot Overrides
+
+Does NOT Own
+•
+
+Booking Calculation
+
+•
+
+Promotions
+
+Booking Module
+Owns
+•
+
+Booking Lifecycle
+
+•
+
+Booking Status
+
+•
+
+Booking History
+
+•
+
+Booking Validation
+
+Depends On
+•
+
+Slot Module
+
+•
+
+Pricing Module
+
+•
+
+Promotion Module
+
+•
+
+Wallet Module
+
+•
+
+Payment Module
+
+Payment Module
+Owns
+•
+
+Payment Processing
+
+•
+
+Verification
+
+•
+
+Refund Processing
+
+Does NOT Own
+•
+
+Booking Status
+
+•
+
+Wallet Balance
+
+Wallet Module
+Owns
+•
+
+Wallet Balance
+
+•
+
+Wallet Ledger
+
+•
+
+Wallet Transactions
+
+Does NOT Own
+•
+
+Promotions
+
+•
+
+Booking Pricing
+
+Promotion Module
+Owns
+•
+
+Coupons
+
+•
+
+Referral Programs
+
+•
+
+Milestone Rewards
+
+•
+
+Campaigns
+
+Does NOT Own
+•
+
+Wallet
+
+•
+
+Booking
+
+Notification Module
+Owns
+•
+
+Email Notifications
+
+•
+
+In-App Notifications
+
+•
+
+Templates
+
+•
+
+Delivery Queue
+
+Review Module
+Owns
+•
+
+Ratings
+
+•
+
+Reviews
+
+•
+
+Owner Replies
+
+Analytics Module
+Owns
+•
+
+Reports
+
+•
+
+KPIs
+
+•
+
+Dashboards
+
+•
+
+Business Metrics
+
+Support Module
+Owns
+•
+
+Tickets
+
+•
+
+Disputes
+
+•
+
+Case Management
+
+Admin Module
+Owns
+•
+
+Administrative Operations
+
+•
+
+User Management
+
+•
+
+Turf Moderation
+
+•
+
+Platform Control
+
+Settings Module
+Owns
+•
+
+Global Configuration
+
+•
+
+Feature Flags
+
+•
+
+Runtime Settings
+
+Audit Module
+Owns
+
+•
+
+Audit Logs
+
+•
+
+Activity Timeline
+
+•
+
+Security Events
+
+Shared Module
+Provides
+•
+
+Constants
+
+•
+
+Common Utilities
+
+•
+
+Validators
+
+•
+
+Error Classes
+
+•
+
+Response Formatters
+
+Shared Module shall not contain business logic.
+
+Infrastructure Module
+Owns
+•
+
+Firebase
+
+•
+
+Firestore
+
+•
+
+Storage
+
+•
+
+Cloud Functions
+
+•
+
+External Services
+
+Infrastructure Module shall not contain business rules.
+
+5. Module Dependency Rules
+The following dependency rules shall apply:
+Booking → Slot
+Booking → Pricing
+Booking → Payment
+Booking → Promotion
+Booking → Wallet
+
+Slot → Booking
+
+Wallet → Booking
+Payment → Booking
+These modules shall communicate through services rather than owning each other's business
+logic.
+
+6. Ownership Matrix
+Module
+
+Owns Business Logic Owns Data Exposes APIs
+
+Authentication
+User
+Owner
+Turf
+Slot
+Pricing
+Booking
+Payment
+Wallet
+Promotion
+Notification
+Review
+Analytics
+Support
+Admin
+Settings
+Audit
+
+7. Communication Principles
+Modules shall communicate only through:
+•
+
+Service Interfaces
+
+•
+
+Repository Layer
+
+•
+
+Background Events (where applicable)
+
+Direct database access between modules is prohibited.
+
+8. Module Isolation Rules
+Each module shall have:
+•
+
+Independent Controllers
+
+•
+
+Independent Services
+
+•
+
+Independent Repositories
+
+•
+
+Independent Validators
+
+•
+
+Independent DTOs
+
+•
+
+Independent Routes
+
+Business logic duplication across modules is prohibited.
+
+9. Architecture Success Criteria
+The modular architecture shall be considered successful when:
+•
+
+Each business capability has a single owner.
+
+•
+
+Cross-module coupling remains minimal.
+
+•
+
+New modules can be added without modifying unrelated modules.
+
+•
+
+Modules remain independently testable.
+
+•
+
+Business logic is never duplicated.
+
+Chapter 1 – System Architecture
+Section 1.4 – Request Lifecycle & System Communication
+
+1. Purpose
+This chapter defines how requests flow through the TurfBook Pro system, how modules
+communicate, and how synchronous and asynchronous operations are handled.
+The objective is to establish a consistent execution model that ensures maintainability,
+scalability, security and predictable behavior across all business operations.
+
+2. Request Lifecycle Overview
+Every client request shall follow the same standardized execution pipeline.
+No request shall bypass any architectural layer.
+Client
+│
+▼
+API Route
+│
+▼
+Authentication Middleware
+│
+▼
+Authorization Middleware
+│
+▼
+Validation Middleware
+│
+▼
+Controller
+│
+▼
+Service
+│
+▼
+Repository
+│
+▼
+Firestore
+│
+▼
+Repository
+│
+▼
+Service
+
+│
+▼
+Controller
+│
+▼
+Response Formatter
+│
+▼
+Client
+
+3. Responsibilities of Each Layer
+Client Layer
+Responsible for:
+•
+
+Sending requests
+
+•
+
+Displaying responses
+
+•
+
+Managing UI state
+
+•
+
+Handling user interactions
+
+The client shall never implement business rules.
+
+API Route Layer
+Responsible for:
+•
+
+Route registration
+
+•
+
+API versioning
+
+•
+
+Middleware execution
+
+Routes shall never contain business logic.
+
+Authentication Middleware
+Responsible for:
+•
+
+JWT verification
+
+•
+
+Firebase token verification
+
+•
+
+Session validation
+
+Unauthenticated requests shall be rejected before reaching controllers.
+
+Authorization Middleware
+
+Responsible for:
+•
+
+Role validation
+
+•
+
+Permission checks
+
+•
+
+Resource access control
+
+Only authorized users may continue.
+
+Validation Middleware
+Responsible for:
+•
+
+Request body validation
+
+•
+
+Query validation
+
+•
+
+URL parameter validation
+
+•
+
+File validation
+
+Invalid requests shall never reach business services.
+
+Controller Layer
+Responsible for:
+•
+
+Receiving validated requests
+
+•
+
+Calling appropriate services
+
+•
+
+Returning standardized responses
+
+Controllers shall remain thin and contain no business rules.
+
+Service Layer
+Responsible for:
+•
+
+Business logic
+
+•
+
+Cross-module coordination
+
+•
+
+Workflow orchestration
+
+•
+
+Rule execution
+
+All business decisions belong here.
+
+Repository Layer
+Responsible for:
+
+•
+
+Firestore queries
+
+•
+
+Transactions
+
+•
+
+CRUD operations
+
+•
+
+Query optimization
+
+Repositories shall never implement business rules.
+
+Firestore
+Responsible only for:
+•
+
+Persistent data storage
+
+•
+
+Index execution
+
+•
+
+Transactions
+
+4. Request Types
+The system shall support two request categories.
+
+Synchronous Requests
+The client waits for an immediate response.
+Examples:
+•
+
+Login
+
+•
+
+Search Turf
+
+•
+
+Create Booking
+
+•
+
+Payment Verification
+
+•
+
+Wallet Balance
+
+Asynchronous Requests
+The client receives a response immediately while background processing continues.
+Examples:
+•
+
+Email Notifications
+
+•
+
+Booking Reminders
+
+•
+
+Promotion Scheduling
+
+•
+
+Daily Reports
+
+•
+
+Audit Cleanup
+
+•
+
+Analytics Aggregation
+
+Asynchronous operations shall be executed through Cloud Functions or background workers.
+
+5. Cross-Module Communication
+Modules shall communicate through Service Interfaces only.
+Example:
+Booking Service
+↓
+Pricing Service
+↓
+Promotion Service
+↓
+Wallet Service
+↓
+Payment Service
+Modules shall not directly access another module's repository or database collections.
+
+6. Standard Response Structure
+Every API response shall follow a consistent structure.
+Success Response
+{
+"success": true,
+"message": "Booking created successfully.",
+"data": {},
+"timestamp": "2026-06-27T10:00:00Z"
+}
+Error Response
+{
+"success": false,
+"message": "Slot is no longer available.",
+
+"errorCode": "BOOKING_SLOT_UNAVAILABLE",
+"timestamp": "2026-06-27T10:00:00Z"
+}
+
+7. Transaction Management
+Business operations involving multiple modules shall execute atomically wherever technically
+supported.
+Examples:
+•
+
+Booking Creation
+
+•
+
+Payment Confirmation
+
+•
+
+Wallet Credit
+
+•
+
+Refund Processing
+
+If any critical step fails, the system shall maintain data consistency through rollback or
+compensating actions.
+
+8. Event-Driven Communication
+Certain business events shall publish internal events.
+Examples:
+Event
+
+Consumers
+
+Booking Confirmed Notification, Analytics, Audit
+Payment Successful Wallet, Booking, Analytics
+Refund Completed Wallet, Notification, Audit
+Owner Approved
+
+Notification, Analytics
+
+Events shall remain internal to the platform.
+
+9. Error Handling Strategy
+Every layer shall return standardized errors.
+Categories:
+•
+
+Validation Errors
+
+•
+
+Authentication Errors
+
+•
+
+Authorization Errors
+
+•
+
+Business Rule Errors
+
+•
+
+Database Errors
+
+•
+
+External Service Errors
+
+•
+
+Internal Server Errors
+
+Sensitive implementation details shall never be exposed to clients.
+
+10. Timeout Strategy
+Recommended API execution limits:
+Operation
+
+Maximum Duration
+
+Authentication
+
+5 Seconds
+
+Booking
+
+10 Seconds
+
+Payment Verification 30 Seconds
+Search
+
+5 Seconds
+
+Reports
+
+Background Job
+
+Long-running operations shall be executed asynchronously.
+
+11. Communication Principles
+The architecture shall enforce:
+•
+
+Stateless APIs.
+
+•
+
+Idempotent operations where applicable.
+
+•
+
+Consistent response formats.
+
+•
+
+Centralized exception handling.
+
+•
+
+Layer isolation.
+
+•
+
+No circular module dependencies.
+
+12. Architecture Success Criteria
+The request lifecycle shall be considered successful when:
+•
+
+Every request follows the same execution pipeline.
+
+•
+
+Business logic remains isolated.
+
+•
+
+Modules communicate through defined interfaces.
+
+•
+
+Errors remain standardized.
+
+•
+
+Long-running tasks execute asynchronously.
+
+Chapter 1 – System Architecture
+Section 1.5 – Cross-Cutting Architecture
+
+1. Purpose
+This chapter defines the shared architectural concerns that apply consistently across all
+modules of the TurfBook Pro platform.
+Unlike business modules, these capabilities are shared by the entire system and ensure
+consistency, security, observability, maintainability and operational excellence.
+
+2. Cross-Cutting Components
+The following architectural components shall be shared across all modules:
+•
+
+Authentication
+
+•
+
+Authorization
+
+•
+
+Validation
+
+•
+
+Configuration
+
+•
+
+Logging
+
+•
+
+Audit
+
+•
+
+Error Handling
+
+•
+
+Monitoring
+
+•
+
+Rate Limiting
+
+•
+
+File Upload
+
+•
+
+Caching (Future Ready)
+
+No business module shall implement these independently.
+
+3. Authentication Strategy
+Every protected request shall pass through a centralized authentication layer.
+Responsibilities:
+•
+
+Verify JWT
+
+•
+
+Validate Firebase Session
+
+•
+
+Load User Identity
+
+•
+
+Attach User Context
+
+Unauthenticated requests shall be rejected immediately.
+
+4. Authorization Strategy
+Role-based access control (RBAC) shall govern all protected resources.
+Supported Roles:
+•
+
+Customer
+
+•
+
+Turf Owner
+
+•
+
+Super Administrator
+
+Authorization shall validate:
+•
+
+User Role
+
+•
+
+Resource Ownership
+
+•
+
+Required Permission
+
+Authorization rules shall remain centralized.
+
+5. Validation Strategy
+All incoming data shall be validated before reaching business logic.
+Validation includes:
+•
+
+Request Body
+
+•
+
+URL Parameters
+
+•
+
+Query Parameters
+
+•
+
+Uploaded Files
+
+•
+
+Data Types
+
+•
+
+Business Constraints
+
+Validation failures shall return standardized error responses.
+
+6. Configuration Management
+Business configuration shall be centralized.
+Examples:
+•
+
+Booking Rules
+
+•
+
+Pricing Rules
+
+•
+
+Wallet Rules
+
+•
+
+Promotion Rules
+
+•
+
+Feature Flags
+
+•
+
+Platform Settings
+
+Modules shall retrieve configuration from the Configuration Service rather than using hardcoded
+values.
+
+7. Logging Strategy
+The system shall generate structured logs for:
+•
+
+API Requests
+
+•
+
+Application Events
+
+•
+
+Errors
+
+•
+
+Security Events
+
+•
+
+Performance Metrics
+
+Logs shall support filtering by:
+•
+
+Module
+
+•
+
+Severity
+
+•
+
+Request ID
+
+•
+
+User ID
+
+•
+
+Timestamp
+
+Sensitive information shall never be logged.
+
+8. Audit Strategy
+Critical business actions shall generate immutable audit records.
+Examples:
+•
+
+User Suspension
+
+•
+
+Owner Approval
+
+•
+
+Booking Completion
+
+•
+
+Wallet Adjustment
+
+•
+
+Platform Configuration Change
+
+Audit logs shall be stored separately from application logs.
+
+9. Error Handling Strategy
+
+Errors shall follow a standardized classification.
+Category
+
+Example
+
+Validation
+
+Invalid Request
+
+Authentication Invalid Token
+Authorization
+
+Access Denied
+
+Business Rule
+
+Slot Already Booked
+
+Database
+
+Transaction Failed
+
+External Service Payment Gateway Timeout
+Internal
+
+Unexpected Server Error
+
+Every error shall include:
+•
+
+Error Code
+
+•
+
+User-Friendly Message
+
+•
+
+Timestamp
+
+•
+
+Request ID
+
+10. Monitoring Strategy
+The platform shall continuously monitor:
+•
+
+API Availability
+
+•
+
+Database Connectivity
+
+•
+
+Payment Gateway Status
+
+•
+
+Cloud Function Health
+
+•
+
+Storage Availability
+
+•
+
+Background Job Execution
+
+Critical failures shall trigger administrator alerts.
+
+11. Rate Limiting Strategy
+To prevent abuse, rate limiting shall be applied to sensitive endpoints.
+Examples:
+•
+
+Login
+
+•
+
+OTP Verification
+
+•
+
+Registration
+
+•
+
+Password Reset
+
+•
+
+Payment Verification
+
+Rate limits shall be configurable through Platform Settings.
+
+12. File Upload Strategy
+Supported uploads:
+•
+
+Profile Images
+
+•
+
+Turf Images
+
+•
+
+KYC Documents
+
+•
+
+Promotional Assets
+
+Validation shall include:
+•
+
+File Type
+
+•
+
+File Size
+
+•
+
+Virus Scan (Future)
+
+•
+
+Storage Path Validation
+
+Files shall be stored in Firebase Cloud Storage.
+
+13. Caching Strategy (Future Ready)
+The architecture shall support future caching using Redis.
+Potential cache targets:
+•
+
+City List
+
+•
+
+Platform Settings
+
+•
+
+Active Promotions
+
+•
+
+Turf Search Results
+
+•
+
+Frequently Accessed Configuration
+
+Caching shall remain transparent to business modules.
+
+14. Security Principles
+The platform shall enforce:
+•
+
+HTTPS Only
+
+•
+
+JWT Authentication
+
+•
+
+Password Hashing
+
+•
+
+Input Validation
+
+•
+
+Rate Limiting
+
+•
+
+Secure Headers
+
+•
+
+Principle of Least Privilege
+
+15. Cross-Cutting Success Criteria
+The architecture shall be considered successful when:
+•
+
+Shared concerns remain centralized.
+
+•
+
+Modules do not duplicate infrastructure logic.
+
+•
+
+Security policies are enforced consistently.
+
+•
+
+Logging and monitoring support operational visibility.
+
+•
+
+Future enhancements require minimal architectural change.
+
+Chapter 2 – Database Architecture
+Section 2.1 – Database Architecture Overview
+
+1. Purpose
+This chapter defines the complete database architecture of TurfBook Pro.
+The objective is to establish a scalable, maintainable and high-performance data model that
+supports all business operations while maintaining data consistency and minimizing
+redundancy.
+This chapter serves as the foundation for all collections, APIs, business logic and Cloud
+Functions.
+No collection shall be created outside the architectural principles defined in this chapter.
+
+2. Database Philosophy
+TurfBook Pro shall use a Document-Oriented Database Architecture based on Google Cloud
+Firestore.
+The data model is designed around business entities rather than traditional relational tables.
+Each business entity shall own its data and expose it only through its corresponding business
+module.
+
+The database architecture prioritizes:
+•
+
+Scalability
+
+•
+
+Read Performance
+
+•
+
+Data Consistency
+
+•
+
+Module Isolation
+
+•
+
+Operational Simplicity
+
+3. Database Design Principles
+The database shall follow the following principles.
+
+DB-001 — Single Source of Truth
+Every business entity shall have only one authoritative collection.
+Examples:
+•
+
+User → users
+
+•
+
+Booking → bookings
+
+•
+
+Wallet → wallets
+
+•
+
+Turf → turfs
+
+Duplicate ownership is prohibited.
+
+DB-002 — Business Ownership
+Every collection shall belong to exactly one module.
+Example:
+Collection Owner Module
+users
+
+User Module
+
+bookings
+
+Booking Module
+
+wallets
+
+Wallet Module
+
+promotions Promotion Module
+audit_logs Audit Module
+No collection shall have multiple business owners.
+
+DB-003 — Read Optimization
+The database shall be optimized primarily for application read patterns.
+Controlled denormalization may be used where it significantly improves performance without
+compromising data integrity.
+
+DB-004 — Write Consistency
+Critical business operations shall use Firestore Transactions or Batch Writes where required to
+maintain consistency.
+Examples:
+•
+
+Booking Creation
+
+•
+
+Payment Confirmation
+
+•
+
+Wallet Updates
+
+•
+
+Refund Processing
+
+DB-005 — Immutable Financial Records
+Financial records shall never be updated after completion.
+Examples:
+•
+
+Payments
+
+•
+
+Wallet Ledger Entries
+
+•
+
+Settlements
+
+•
+
+Refund Records
+
+Corrections shall always be recorded through new adjustment entries rather than modifying
+historical records.
+
+DB-006 — Soft Delete Strategy
+Business entities shall generally use logical deletion instead of permanent deletion.
+Typical lifecycle:
+Active
+↓
+Inactive
+↓
+Archived
+Physical deletion shall be restricted to maintenance processes where retention policies allow it.
+
+DB-007 — Configuration Driven
+Platform behavior shall be controlled through configuration collections instead of hardcoded
+values.
+Examples:
+•
+
+Booking Rules
+
+•
+
+Wallet Rules
+
+•
+
+Promotion Rules
+
+•
+
+Pricing Rules
+
+•
+
+Feature Flags
+
+DB-008 — Audit First
+Every critical business change shall create an audit record.
+Operational data and audit data shall remain separate.
+
+4. Database Architecture Layers
+The data model shall be organized into logical layers.
+Platform Configuration Layer
+│
+▼
+Master Business Data
+│
+▼
+Operational Data
+│
+▼
+Financial Data
+│
+▼
+Communication Data
+│
+▼
+Analytics & Audit Data
+
+5. Data Categories
+The database shall be divided into six logical categories.
+
+Category
+
+Purpose
+
+Master Data
+
+Core business entities
+
+Transaction Data
+
+Business operations
+
+Financial Data
+
+Payments, Wallet, Settlements
+
+Configuration Data
+
+Platform settings
+
+Communication Data Notifications & Support
+Analytics Data
+
+Reports, Audit & Metrics
+
+6. Collection Naming Standards
+All collections shall follow consistent naming conventions.
+Rules:
+•
+
+Lowercase only.
+
+•
+
+Plural nouns.
+
+•
+
+Snake_case format.
+
+•
+
+Business-oriented names.
+
+•
+
+Stable identifiers.
+
+Examples:
+users
+owners
+turfs
+bookings
+payments
+wallet_transactions
+promotion_campaigns
+audit_logs
+support_tickets
+
+7. Document Identification Strategy
+
+Every document shall have:
+•
+
+Firestore Document ID (internal)
+
+•
+
+Business ID (human-readable, where applicable)
+
+Example:
+Firestore ID
+aX8jkL92mP...
+Business ID
+BK-2026-000145
+This allows:
+•
+
+Efficient database operations.
+
+•
+
+User-friendly references.
+
+•
+
+Easier support and reporting.
+
+8. Data Ownership Rules
+Only the owning module may directly modify its collection.
+Example:
+Booking Module
+│
+▼
+bookings
+Allowed:
+Booking Service
+↓
+Booking Repository
+↓
+bookings
+Not Allowed:
+Wallet Module
+↓
+
+Update bookings directly
+Cross-module changes must always occur through Service Layer interactions.
+
+9. Success Criteria
+The database architecture shall be considered successful when:
+•
+
+Every collection has a single owner.
+
+•
+
+Data duplication is minimized.
+
+•
+
+Read performance supports expected workloads.
+
+•
+
+Financial records remain immutable.
+
+•
+
+Configuration is centralized.
+
+•
+
+Modules remain loosely coupled.
+
+Chapter 2 – Database Architecture
+Section 2.2 – Collection Classification & Master Collection List
+
+1. Purpose
+This section defines the complete inventory of Firestore collections required by TurfBook Pro.
+Each collection represents a unique business entity or system responsibility. The purpose is to
+ensure complete coverage of business requirements while avoiding redundant or overlapping
+collections.
+The collection inventory defined in this chapter shall be treated as the master reference for all
+future database design activities.
+
+2. Database Classification
+The database shall be organized into the following logical categories:
+Category
+
+Purpose
+
+Master Data
+
+Core business entities
+
+Category
+
+Purpose
+
+Operational Data
+
+Day-to-day business operations
+
+Financial Data
+
+Payments, Wallets, Settlements
+
+Marketing Data
+
+Promotions and Campaigns
+
+Communication Data Notifications and Support
+Configuration Data
+
+Platform Configuration
+
+Analytics & Audit Data Reporting and Monitoring
+
+3. Master Data Collections
+These collections represent the primary business entities.
+Collection Owner Module Purpose
+users
+
+User
+
+Customer profiles
+
+owners
+
+Owner
+
+Turf owner profiles
+
+turfs
+
+Turf
+
+Turf information
+
+sports
+
+Turf
+
+Supported sports master
+
+cities
+
+Settings
+
+Operational cities
+
+amenities Turf
+
+Master amenity catalog
+
+4. Operational Data Collections
+These collections manage daily platform operations.
+Collection
+
+Owner Module Purpose
+
+slots
+
+Slot
+
+Generated booking slots
+
+bookings
+
+Booking
+
+Booking records
+
+booking_slots Booking
+
+Slot-booking mapping
+
+reviews
+
+Review
+
+Customer reviews
+
+favorites
+
+User
+
+Saved turfs
+
+support_tickets Support
+
+Customer support cases
+
+5. Financial Collections
+These collections manage financial transactions.
+Collection
+
+Owner Module Purpose
+
+payments
+
+Payment
+
+Payment records
+
+refunds
+
+Payment
+
+Refund records
+
+wallets
+
+Wallet
+
+Customer wallet
+
+wallet_transactions Wallet
+
+Wallet ledger
+
+settlements
+
+Owner payout settlements
+
+Finance
+
+6. Marketing Collections
+These collections manage promotions and campaigns.
+Collection
+
+Owner Module Purpose
+
+coupons
+
+Promotion
+
+Coupon definitions
+
+referral_campaigns
+
+Promotion
+
+Referral configuration
+
+booking_rewards
+
+Promotion
+
+Milestone rewards
+
+promotion_campaigns Promotion
+
+Marketing campaigns
+
+user_promotions
+
+User promotion usage
+
+Promotion
+
+7. Communication Collections
+These collections support communication.
+Collection
+
+Owner Module Purpose
+
+notifications
+
+Notification
+
+User notifications
+
+notification_templates Notification
+
+Notification templates
+
+announcements
+
+Platform announcements
+
+Admin
+
+8. Configuration Collections
+These collections control runtime behavior.
+
+Collection
+
+Owner Module Purpose
+
+settings
+
+Settings
+
+Global platform configuration
+
+pricing_rules Pricing
+
+Dynamic pricing configuration
+
+feature_flags Settings
+
+Enable/Disable features
+
+9. Analytics & Audit Collections
+These collections support reporting and monitoring.
+Collection
+
+Owner Module Purpose
+
+audit_logs
+
+Audit
+
+Immutable audit records
+
+activity_logs
+
+Analytics
+
+User activity tracking
+
+analytics_snapshots Analytics
+
+Pre-computed analytics
+
+system_health
+
+System monitoring
+
+Infrastructure
+
+10. Infrastructure Collections
+These collections support platform operations.
+Collection
+
+Owner Module Purpose
+
+id_counters
+
+Infrastructure Business ID generation
+
+job_queue
+
+Infrastructure Scheduled/background jobs
+
+file_metadata Infrastructure Uploaded file metadata
+
+11. Collection Summary
+Category
+
+Collections
+
+Master Data
+
+6
+
+Operational Data
+
+6
+
+Financial Data
+
+5
+
+Marketing Data
+
+5
+
+Communication Data 3
+Configuration Data
+
+3
+
+Category
+
+Collections
+
+Analytics & Audit Data 4
+Infrastructure Data
+
+3
+
+Total Collections: 35
+
+12. Collection Ownership Rules
+The following rules shall apply:
+•
+
+Every collection shall have exactly one owner module.
+
+•
+
+Only the owner module may perform direct write operations.
+
+•
+
+Cross-module access shall occur through Service Layer interfaces.
+
+•
+
+Shared collections are prohibited unless explicitly approved during architecture review.
+
+13. Reserved Collections
+The following collection names are reserved for future platform expansion:
+teams
+tournaments
+subscriptions
+gift_cards
+memberships
+ai_recommendations
+search_index
+system_events
+These collections shall not be created in Version 1.
+
+14. Success Criteria
+The collection architecture shall be considered complete when:
+•
+
+Every business capability maps to a defined collection.
+
+•
+
+No duplicate business ownership exists.
+
+•
+
+Collection naming standards are followed.
+
+•
+
+Future expansion can occur without restructuring existing collections.
+
+Chapter 2 – Database Architecture
+Section 2.3 – Entity Relationship & Ownership Matrix
+
+1. Purpose
+This section defines the relationship architecture between all business entities within TurfBook
+Pro.
+Unlike relational databases, Cloud Firestore does not support joins. Therefore, relationships
+must be carefully designed using references, controlled denormalization and embedded
+documents to optimize both performance and maintainability.
+This chapter establishes the rules that govern how data is related, accessed and updated
+throughout the platform.
+
+2. Relationship Principles
+The database shall follow the following relationship principles.
+
+REL-001 — Single Ownership
+Every business entity shall have exactly one owner.
+Example
+Entity
+
+Owner Module
+
+User
+
+User Module
+
+Booking Booking Module
+Wallet
+
+Wallet Module
+
+Turf
+
+Turf Module
+
+Payment Payment Module
+Ownership shall never be shared.
+
+REL-002 — Reference Before Duplication
+Whenever possible, entities shall reference one another using IDs.
+Example
+booking
+↓
+userId
+↓
+turfId
+↓
+ownerId
+Entire documents shall never be duplicated unless justified for performance.
+
+REL-003 — Controlled Denormalization
+Frequently displayed information may be duplicated when it significantly reduces Firestore
+reads.
+Example
+Booking stores:
+
+{
+"turfId": "TRF-001",
+"turfName": "Royal Cricket Arena",
+"city": "Lucknow"
+}
+Even though the master data exists inside the Turf collection.
+Reason:
+•
+
+Faster booking history.
+
+•
+
+Faster invoices.
+
+•
+
+Lower Firestore read cost.
+
+REL-004 — Immutable Snapshots
+Historical business records shall preserve important business information even if the original
+entity changes later.
+Example
+Customer books a turf.
+Later,
+Owner changes Turf Name.
+Booking History shall still display the original Turf Name stored during booking.
+Historical transactions shall never change.
+
+3. Relationship Types
+The platform shall use four relationship types.
+
+Type A — One-to-One
+Example
+User
+↓
+Wallet
+One Customer
+↓
+One Wallet
+
+Type B — One-to-Many
+Example
+Owner
+↓
+Turfs
+One Owner
+↓
+Many Turfs
+
+Example
+User
+↓
+Bookings
+One User
+↓
+Many Bookings
+
+Type C — Many-to-One
+Example
+Many Bookings
+↓
+One Turf
+
+Type D — Embedded Documents
+Small immutable datasets shall be embedded.
+Example
+Booking
+↓
+
+{
+"selectedSlots": [
+{
+"slotId": "SLT-001",
+"startTime": "18:00",
+"endTime": "19:00"
+}
+]
+}
+Separate collection unnecessary.
+
+4. Master Relationship Matrix
+Parent
+
+Child
+
+Relationship
+
+User
+
+Wallet
+
+1:1
+
+User
+
+Bookings
+
+1:N
+
+User
+
+Reviews
+
+1:N
+
+User
+
+Notifications
+
+1:N
+
+User
+
+Favorites
+
+1:N
+
+Owner
+
+Turfs
+
+1:N
+
+Turf
+
+Slots
+
+1:N
+
+Turf
+
+Reviews
+
+1:N
+
+Turf
+
+Bookings
+
+1:N
+
+Booking
+
+Payment
+
+1:1
+
+Booking
+
+Refund
+
+0:N
+
+Booking
+
+Settlement
+
+0:1
+
+Wallet
+
+Wallet Transactions 1 : N
+
+Promotion
+
+User Promotions
+
+Support Ticket Audit Logs
+
+1:N
+1:N
+
+5. Embedded Data Rules
+The following data shall be embedded:
+•
+
+Selected Slots
+
+•
+
+Pricing Breakdown
+
+•
+
+Applied Promotions
+
+•
+
+Payment Summary
+
+•
+
+Customer Snapshot
+
+•
+
+Turf Snapshot
+
+These snapshots shall represent the state of the entity at the time of booking.
+
+6. Reference Rules
+The following data shall always use references:
+•
+
+User
+
+•
+
+Owner
+
+•
+
+Turf
+
+•
+
+Wallet
+
+•
+
+Payment
+
+•
+
+Review
+
+•
+
+Notification
+
+These entities are independently managed and frequently updated.
+
+7. Ownership Matrix
+Collection Owner Module Write Access
+users
+
+User
+
+User Module
+
+owners
+
+Owner
+
+Owner Module
+
+turfs
+
+Turf
+
+Turf Module
+
+bookings
+
+Booking
+
+Booking Module
+
+slots
+
+Slot
+
+Slot Module
+
+payments Payment
+
+Payment Module
+
+wallets
+
+Wallet
+
+Wallet Module
+
+coupons
+
+Promotion
+
+Promotion Module
+
+settings
+
+Settings
+
+Settings Module
+
+Collection Owner Module Write Access
+audit_logs Audit
+
+Audit Module
+
+Cross-module direct writes are prohibited.
+
+8. Transaction Boundaries
+The following operations shall execute using Firestore Transactions or Batch Writes where
+appropriate:
+•
+
+Booking Creation
+
+•
+
+Booking Cancellation
+
+•
+
+Payment Confirmation
+
+•
+
+Refund Processing
+
+•
+
+Wallet Credit/Debit
+
+•
+
+Settlement Creation
+
+This ensures data consistency during multi-document updates.
+
+9. Relationship Success Criteria
+The relationship architecture shall be considered successful when:
+•
+
+Every entity has a single owner.
+
+•
+
+Historical data remains immutable.
+
+•
+
+Read performance is optimized.
+
+•
+
+Firestore read costs are minimized.
+
+•
+
+Modules remain loosely coupled.
+
+•
+
+Cross-module dependencies are controlled.
+
+Chapter 2 – Database Architecture
+Section 2.4 – Collection Design Standards
+
+1. Purpose
+This section defines the common design standards that every Firestore collection shall follow.
+The objective is to establish a uniform database structure, improve maintainability, simplify
+development and ensure consistency across all business entities.
+All collections created in TurfBook Pro shall comply with the standards defined in this chapter.
+
+2. Collection Naming Standards
+The following naming conventions shall be used.
+Rules
+
+•
+
+Lowercase only.
+
+•
+
+Snake_case format.
+
+•
+
+Plural nouns.
+
+•
+
+Business-oriented names.
+
+•
+
+Stable identifiers.
+
+Examples
+users
+owners
+turfs
+bookings
+payments
+wallet_transactions
+promotion_campaigns
+audit_logs
+support_tickets
+Collection names shall never include version numbers or module prefixes.
+
+3. Common System Fields
+Every collection shall contain the following common fields unless explicitly exempted.
+Field
+
+Type
+
+Required Description
+
+id
+
+String
+
+Yes
+
+Firestore Document ID
+
+businessId String
+
+Optional Human-readable identifier
+
+status
+
+Yes
+
+Current entity status
+
+createdAt Timestamp Yes
+
+Creation timestamp
+
+createdBy String
+
+Yes
+
+Creator User/Admin ID
+
+updatedAt Timestamp Yes
+
+Last update timestamp
+
+updatedBy String
+
+Last updater User/Admin ID
+
+String
+
+Yes
+
+These fields shall be standardized across the platform.
+
+4. Business ID Standards
+Business IDs shall follow a consistent format.
+Entity
+
+Prefix Example
+
+User
+
+USR
+
+Owner
+
+OWN OWN-2026-000001
+
+Turf
+
+TRF
+
+TRF-2026-000001
+
+Booking
+
+BK
+
+BK-2026-000001
+
+Payment
+
+PAY
+
+PAY-2026-000001
+
+Wallet
+
+WAL WAL-2026-000001
+
+USR-2026-000001
+
+Settlement SET
+
+SET-2026-000001
+
+Ticket
+
+TKT-2026-000001
+
+TKT
+
+Business IDs shall remain immutable after creation.
+
+5. Timestamp Policy
+The following timestamp fields shall be used consistently.
+Field
+
+Purpose
+
+createdAt Record creation
+updatedAt Last modification
+deletedAt Soft deletion (where applicable)
+archivedAt Archive date (where applicable)
+All timestamps shall be stored in UTC.
+Client applications shall convert timestamps to the user's local timezone for display.
+
+6. Status Field Standards
+Every major business entity shall define an explicit status lifecycle.
+Example:
+
+Pending
+↓
+Active
+↓
+Inactive
+↓
+Archived
+Status values shall be documented individually for each collection.
+
+7. Soft Delete Strategy
+Business records shall generally use soft deletion.
+Example
+status = Archived
+deletedAt = timestamp
+Historical business records shall not be physically deleted through normal application
+operations.
+
+8. Metadata Standards
+Each collection may include a metadata object when additional system information is required.
+Example
+{
+"metadata": {
+"source": "Web",
+"version": 1,
+"migrationVersion": 1
+}
+}
+Metadata shall never contain business logic.
+
+9. Reference Standards
+Entity references shall store business relationships using document IDs.
+
+Example
+{
+"userId": "...",
+"ownerId": "...",
+"turfId": "...",
+"bookingId": "..."
+}
+Reference fields shall use consistent naming.
+Rules:
+•
+
+userId
+
+•
+
+ownerId
+
+•
+
+turfId
+
+•
+
+bookingId
+
+•
+
+paymentId
+
+Field names shall never vary between collections.
+
+10. Embedded Document Standards
+Only immutable or read-optimized data shall be embedded.
+Examples:
+•
+
+Pricing Snapshot
+
+•
+
+Customer Snapshot
+
+•
+
+Turf Snapshot
+
+•
+
+Applied Coupon
+
+•
+
+Selected Slots
+
+Embedded documents shall not be updated after the parent document is finalized.
+
+11. Versioning Policy
+Business entities may include an optional version field.
+{
+"version": 1
+}
+Versioning shall support future schema evolution without breaking backward compatibility.
+
+12. Firestore Document Size Policy
+Document size shall remain within Firestore limits.
+Guidelines:
+•
+
+Avoid storing excessively large arrays.
+
+•
+
+Store media in Cloud Storage.
+
+•
+
+Split oversized datasets into separate collections where appropriate.
+
+•
+
+Design documents to remain well below Firestore's maximum document size.
+
+13. Data Integrity Rules
+The platform shall enforce:
+•
+
+Immutable financial records.
+
+•
+
+Immutable historical snapshots.
+
+•
+
+Consistent reference naming.
+
+•
+
+Standard timestamps.
+
+•
+
+Standard status lifecycle.
+
+•
+
+Standard metadata structure.
+
+14. Success Criteria
+Collection standards shall be considered complete when:
+•
+
+Every collection follows identical conventions.
+
+•
+
+Developers can create new collections without introducing inconsistencies.
+
+•
+
+Common fields remain standardized.
+
+•
+
+Database evolution remains manageable.
+
+Chapter 2 – Database Architecture
+Section 2.5 – Master Collection Dependency Matrix
+
+1. Purpose
+This section defines the dependency relationships between all Firestore collections used within
+TurfBook Pro.
+The objective is to identify which collections operate independently, which collections depend
+on others, and the correct order for designing, implementing and maintaining the database.
+By defining these dependencies before implementation, the platform minimizes circular
+relationships, prevents inconsistent data ownership and simplifies future maintenance.
+
+2. Dependency Principles
+The following principles govern collection dependencies.
+
+DEP-001 — Independent First
+Collections that represent primary business entities shall remain independent.
+Examples:
+•
+
+users
+
+•
+
+owners
+
+•
+
+turfs
+
+•
+
+cities
+
+•
+
+settings
+
+These collections shall never depend on transactional collections.
+
+DEP-002 — Transactional Second
+Transactional collections shall reference master collections.
+Examples:
+bookings
+↓
+users
+↓
+turfs
+↓
+owners
+Transactional collections shall never own master data.
+
+DEP-003 — Financial Isolation
+Financial collections shall remain isolated from business collections.
+Examples:
+•
+
+payments
+
+•
+
+refunds
+
+•
+
+wallets
+
+•
+
+wallet_transactions
+
+•
+
+settlements
+
+Financial records shall reference business entities but shall never modify them directly.
+
+DEP-004 — Configuration Independence
+Platform configuration shall remain independent of operational data.
+The settings collection shall not depend on:
+•
+
+bookings
+
+•
+
+payments
+
+•
+
+wallets
+
+•
+
+promotions
+
+Instead, operational modules shall read configuration when required.
+
+DEP-005 — Audit Independence
+Audit logs shall reference business entities but shall never participate in business transactions.
+Business operations shall continue even if audit storage is temporarily unavailable, while
+failures are separately monitored and retried where applicable.
+
+3. Dependency Levels
+The database is organized into dependency levels.
+
+Level 1 — Foundation Collections
+These collections have no business dependencies.
+settings
+cities
+users
+owners
+turfs
+
+Level 2 — Operational Collections
+Depend on Level 1.
+slots
+favorites
+reviews
+notifications
+support_tickets
+
+Level 3 — Core Transaction Collections
+Depend on Levels 1 and 2.
+bookings
+
+Level 4 — Financial Collections
+Depend on completed business transactions.
+payments
+refunds
+wallets
+wallet_transactions
+settlements
+
+Level 5 — Marketing Collections
+Depend on users and bookings.
+coupons
+promotion_campaigns
+booking_rewards
+referral_campaigns
+
+user_promotions
+
+Level 6 — Monitoring Collections
+Depend on all operational modules.
+audit_logs
+analytics_snapshots
+system_health
+
+Level 7 — Infrastructure Collections
+Support the platform but do not own business logic.
+id_counters
+file_metadata
+
+4. Dependency Matrix
+Collection
+
+Depends On
+
+users
+
+—
+
+owners
+
+—
+
+cities
+
+—
+
+settings
+
+—
+
+turfs
+
+owners, cities
+
+slots
+
+turfs
+
+bookings
+
+users, turfs, slots
+
+payments
+
+bookings
+
+refunds
+
+payments
+
+wallets
+
+users
+
+wallet_transactions
+
+wallets
+
+settlements
+
+bookings, payments
+
+Collection
+
+Depends On
+
+reviews
+
+bookings
+
+favorites
+
+users, turfs
+
+coupons
+
+settings
+
+promotion_campaigns settings
+booking_rewards
+
+settings
+
+referral_campaigns
+
+settings
+
+user_promotions
+
+users, bookings
+
+notifications
+
+users
+
+support_tickets
+
+users, bookings
+
+announcements
+
+settings
+
+audit_logs
+
+All Business Modules
+
+analytics_snapshots
+
+All Business Modules
+
+system_health
+
+Infrastructure Services
+
+id_counters
+
+—
+
+file_metadata
+
+users, owners, turfs
+
+5. Collection Creation Order
+Collections shall be designed and implemented in the following sequence.
+1. settings
+2. cities
+3. users
+4. owners
+5. turfs
+↓
+6. slots
+7. wallets
+8. bookings
+↓
+9. payments
+
+10. refunds
+11. settlements
+↓
+12. promotions
+↓
+13. notifications
+↓
+14. reviews
+↓
+15. support
+↓
+16. audit
+↓
+17. analytics
+↓
+18. infrastructure
+This sequence minimizes dependency conflicts during implementation.
+
+6. Module Interaction Rules
+Each module shall interact only with collections it owns.
+Example:
+Booking Module
+✓ bookings
+✓ slots (through Slot Service)
+✓ payments (through Payment Service)
+✗ wallet_transactions (direct write prohibited)
+
+Cross-module communication shall always occur through service interfaces.
+
+7. Circular Dependency Prevention
+The architecture shall prohibit circular dependencies.
+Example:
+Booking
+↓
+Payment
+↓
+Settlement
+Allowed.
+
+Booking
+↓
+Payment
+↓
+Booking
+Not Allowed.
+
+8. Success Criteria
+The dependency architecture shall be considered complete when:
+•
+
+Every collection has a clearly defined dependency chain.
+
+•
+
+Circular dependencies are eliminated.
+
+•
+
+Development order is established.
+
+•
+
+Cross-module ownership remains protected.
+
+•
+
+Future modules can be introduced without restructuring existing dependencies.
+
+Chapter 2 – Database Architecture
+2.6 Users Collection
+
+Collection Overview
+Property
+
+Value
+
+Collection Name users
+Owner Module
+
+User Module
+
+Primary Purpose Store customer account and profile information
+Write Access
+
+User Module
+
+Property
+
+Value
+
+Read Access
+
+Authorized Services
+
+Business ID Prefix USR
+
+Relationships
+Related Collection Relationship
+wallets
+
+1:1
+
+bookings
+
+1:N
+
+reviews
+
+1:N
+
+favorites
+
+1:N
+
+notifications
+
+1:N
+
+support_tickets
+
+1:N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+authUid
+
+String
+
+fullName
+
+String
+
+email
+
+String
+
+phone
+
+String
+
+profileImage String
+gender
+
+Enum
+
+dateOfBirth
+
+Timestamp
+
+cityId
+
+String
+
+walletId
+
+String
+
+status
+
+Enum
+
+emailVerified Boolean
+
+Required
+
+Field
+
+Type
+
+Required
+
+phoneVerified Boolean
+lastLoginAt
+
+Timestamp
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Status Lifecycle
+Pending Registration
+↓
+Active
+↓
+Suspended
+↓
+Archived
+
+Validation Rules
+•
+
+authUid must be unique.
+
+•
+
+email must be unique.
+
+•
+
+phone must be unique.
+
+•
+
+walletId must exist before user activation.
+
+•
+
+Empty full name is not allowed.
+
+•
+
+Email format must be valid.
+
+•
+
+Phone number must follow the supported country format.
+
+Indexes
+Composite indexes:
+email + status
+phone + status
+
+cityId + status
+Single-field indexes:
+businessId
+authUid
+walletId
+
+Read Patterns
+Most common reads:
+•
+
+Login
+
+•
+
+Profile
+
+•
+
+Booking creation
+
+•
+
+Wallet lookup
+
+•
+
+Notification delivery
+
+•
+
+Admin search
+
+Write Patterns
+Typical writes:
+•
+
+Registration
+
+•
+
+Profile update
+
+•
+
+Verification update
+
+•
+
+Status change
+
+•
+
+Last login update
+
+Security Rules
+Customer:
+•
+
+Read own profile.
+
+•
+
+Update allowed profile fields only.
+
+Owner:
+•
+
+No access.
+
+Super Admin:
+
+•
+
+Read all profiles.
+
+•
+
+Update account status.
+
+•
+
+Cannot modify authentication credentials directly.
+
+Sample Document
+{
+"businessId": "USR-2026-000001",
+"authUid": "firebase_uid",
+"fullName": "Ahad Lari",
+"email": "ahad@example.com",
+"phone": "+919876543210",
+"walletId": "WAL-2026-000001",
+"status": "Active",
+"emailVerified": true,
+"phoneVerified": true,
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /auth/register
+
+•
+
+POST /auth/login
+
+•
+
+GET /users/profile
+
+•
+
+PATCH /users/profile
+
+•
+
+PATCH /admin/users/status
+
+Related Cloud Functions
+•
+
+Create Wallet after successful registration.
+
+•
+
+Send welcome notification.
+
+•
+
+Generate Business ID.
+
+Architect Notes (Freeze)
+Decision 1
+authUid will always be the primary authentication reference.
+The system will never use email or phone as internal relationships.
+
+Decision 2
+walletId will be stored inside the user document.
+This avoids an extra query during booking and payment operations.
+
+Decision 3
+Personal profile data only.
+No booking statistics like:
+•
+
+totalBookings
+
+•
+
+totalSpent
+
+•
+
+rewardPoints
+
+will be stored here.
+Those values belong to Analytics or dedicated services to avoid stale data.
+
+Chapter 2 – Database Architecture
+2.7 Owners Collection
+
+Collection Overview
+Property
+
+Value
+
+Collection Name owners
+Owner Module
+
+Owner Module
+
+Primary Purpose Store turf owner profile, business and verification information
+
+Property
+
+Value
+
+Write Access
+
+Owner Module
+
+Read Access
+
+Authorized Services
+
+Business ID Prefix OWN
+
+Relationships
+Related Collection Relationship
+turfs
+
+1:N
+
+settlements
+
+1:N
+
+support_tickets
+
+1:N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+authUid
+
+String
+
+fullName
+
+String
+
+email
+
+String
+
+phone
+
+String
+
+businessName
+
+String
+
+profileImage
+
+String
+
+kycStatus
+
+Enum
+
+approvalStatus
+
+Enum
+
+commissionRate Number
+bankAccount
+
+Object
+
+status
+
+Enum
+
+lastLoginAt
+
+Timestamp
+
+Required
+
+Field
+
+Type
+
+approvedAt
+
+Timestamp
+
+approvedBy
+
+String
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Required
+
+Bank Account Object
+{
+"accountHolderName": "",
+"accountNumber": "",
+"ifscCode": "",
+"bankName": ""
+}
+Note: Account number should be encrypted before storage.
+
+Status Lifecycle
+Pending Registration
+↓
+KYC Pending
+↓
+Under Review
+↓
+Approved
+↓
+Suspended
+↓
+Archived
+
+Validation Rules
+
+•
+
+authUid must be unique.
+
+•
+
+businessName is mandatory.
+
+•
+
+KYC approval is required before creating the first turf.
+
+•
+
+IFSC code must be valid.
+
+•
+
+Commission rate cannot be negative.
+
+•
+
+Only approved owners can accept bookings.
+
+Indexes
+Composite:
+approvalStatus + status
+businessName + status
+Single:
+businessId
+authUid
+
+Read Patterns
+•
+
+Owner Login
+
+•
+
+Owner Dashboard
+
+•
+
+Admin Approval Queue
+
+•
+
+Turf Creation
+
+•
+
+Settlement Processing
+
+Write Patterns
+•
+
+Owner Registration
+
+•
+
+KYC Submission
+
+•
+
+Profile Update
+
+•
+
+Approval / Rejection
+
+•
+
+Bank Details Update
+
+Security Rules
+
+Owner:
+•
+
+Read own profile.
+
+•
+
+Update allowed profile fields.
+
+•
+
+Cannot modify approval status or commission rate.
+
+Super Admin:
+•
+
+Full read access.
+
+•
+
+Approve / Reject KYC.
+
+•
+
+Update commission rate.
+
+•
+
+Suspend owner.
+
+Sample Document
+{
+"businessId": "OWN-2026-000001",
+"authUid": "firebase_uid",
+"fullName": "John Doe",
+"businessName": "Royal Sports Arena",
+"email": "owner@example.com",
+"phone": "+919876543210",
+"kycStatus": "Approved",
+"approvalStatus": "Approved",
+"commissionRate": 10,
+"status": "Active",
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /owners/register
+
+•
+
+PATCH /owners/profile
+
+•
+
+POST /owners/kyc
+
+•
+
+PATCH /admin/owners/approve
+
+•
+
+PATCH /admin/owners/reject
+
+Related Cloud Functions
+•
+
+Generate Owner Business ID.
+
+•
+
+Notify owner on approval/rejection.
+
+•
+
+Trigger onboarding checklist after approval.
+
+Architecture Decisions
+Decision 1
+authUid is the permanent authentication reference.
+
+Decision 2
+An owner cannot create a turf until approvalStatus = Approved.
+
+Decision 3
+Sensitive bank information shall be encrypted at rest and never returned in public APIs.
+
+Decision 4
+Business information belongs to the owners collection, while individual turf details belong to
+the turfs collection. Business-level data and facility-level data shall remain separated.
+
+Chapter 2 – Database Architecture
+2.8 Turfs Collection
+
+Collection Overview
+Property
+
+Value
+
+Collection Name turfs
+
+Property
+
+Value
+
+Owner Module
+
+Turf Module
+
+Primary Purpose Store sports facility information
+Write Access
+
+Turf Module
+
+Read Access
+
+Public (Approved & Active Turfs Only)
+
+Business ID Prefix TRF
+
+Relationships
+Related Collection Relationship
+owners
+
+N:1
+
+cities
+
+N:1
+
+slots
+
+1:N
+
+bookings
+
+1:N
+
+reviews
+
+1:N
+
+favorites
+
+1:N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+ownerId
+
+String
+
+cityId
+
+String
+
+name
+
+String
+
+description
+
+String
+
+sports
+
+Array<String>
+
+amenities
+
+Array<String>
+
+images
+
+Array<Object>
+
+address
+
+Object
+
+Required
+
+Field
+
+Type
+
+location
+
+GeoPoint
+
+workingHours Object
+approvalStatus Enum
+status
+
+Enum
+
+averageRating Number
+totalReviews
+
+Number
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Images Object
+"images": [
+{
+"id": "IMG-001",
+"url": "https://...",
+"isPrimary": true,
+"displayOrder": 1,
+"uploadedAt": "...",
+"status": "Active"
+}
+]
+
+Address Object
+{
+"line1": "",
+"line2": "",
+"area": "",
+"city": "",
+"state": "",
+"pincode": ""
+}
+
+Working Hours
+{
+"monday": {
+"isClosed": false,
+
+Required
+
+"open": "06:00",
+"close": "23:00"
+},
+"tuesday": {
+"isClosed": false,
+"open": "06:00",
+"close": "23:00"
+}
+}
+
+Status Lifecycle
+Draft
+↓
+Pending Approval
+↓
+Active
+↓
+Suspended
+↓
+Archived
+
+Validation Rules
+•
+
+Owner must be approved.
+
+•
+
+Turf name is mandatory.
+
+•
+
+At least one supported sport is required.
+
+•
+
+At least one active image is required before approval.
+
+•
+
+Valid GeoPoint is mandatory.
+
+•
+
+Working hours cannot overlap.
+
+•
+
+Only approved and active turfs are visible to customers.
+
+Indexes
+
+Composite
+cityId + status
+cityId + sports
+approvalStatus + status
+averageRating + status
+Single
+businessId
+ownerId
+
+Read Patterns
+•
+
+Home Page
+
+•
+
+Turf Search
+
+•
+
+Turf Details
+
+•
+
+Owner Dashboard
+
+•
+
+Admin Approval Queue
+
+Write Patterns
+•
+
+Create Turf
+
+•
+
+Update Turf
+
+•
+
+Upload Images
+
+•
+
+Update Working Hours
+
+•
+
+Approve / Reject Turf
+
+•
+
+Suspend / Activate Turf
+
+Security Rules
+Owner
+•
+
+Can create and manage only own turfs.
+
+Customer
+•
+
+Read only Approved & Active turfs.
+
+Super Admin
+
+•
+
+Full access.
+
+•
+
+Approve, Reject, Suspend and Archive turfs.
+
+Sample Document
+{
+"businessId": "TRF-2026-000001",
+"ownerId": "OWN-2026-000001",
+"cityId": "CITY-001",
+"name": "Royal Cricket Arena",
+"description": "Premium outdoor cricket turf.",
+"sports": ["Cricket"],
+"amenities": ["Parking", "Washroom", "Flood Lights"],
+"images": [
+{
+"id": "IMG-001",
+"url": "https://cdn.example.com/turf1.jpg",
+"isPrimary": true,
+"displayOrder": 1,
+"uploadedAt": "2026-06-27T10:00:00Z",
+"status": "Active"
+}
+],
+"approvalStatus": "Approved",
+"status": "Active",
+"averageRating": 4.8,
+"totalReviews": 145,
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /owners/turfs
+
+•
+
+GET /turfs
+
+•
+
+GET /turfs/{id}
+
+•
+
+PATCH /owners/turfs/{id}
+
+•
+
+PATCH /admin/turfs/{id}/approve
+
+•
+
+PATCH /admin/turfs/{id}/status
+
+Related Cloud Functions
+
+•
+
+Generate Turf Business ID
+
+•
+
+Update Search Index
+
+•
+
+Recalculate Average Rating
+
+Architecture Decisions
+•
+
+Pricing is managed exclusively by the Pricing Module and is not stored in this collection.
+
+•
+
+Slot availability is managed through the Slots Collection.
+
+•
+
+Review details remain in the Reviews Collection; only aggregated rating data is stored
+here.
+
+•
+
+Multiple sports are supported per turf.
+
+•
+
+Images are stored as structured objects to support ordering, moderation and future
+enhancements.
+
+Chapter 2 – Database Architecture
+2.9 Slots Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name slots
+Owner Module
+
+Slot Module
+
+Primary Purpose Manage bookable time slots for every turf
+Write Access
+
+Slot Module
+
+Read Access
+
+Public (Availability Only)
+
+Business ID Prefix SLT
+
+Relationships
+Related Collection Relationship
+turfs
+
+N:1
+
+bookings
+
+N : 1 (after confirmation)
+
+Document Schema
+Field
+
+Type
+
+businessId String
+turfId
+
+String
+
+slotDate
+
+Date
+
+startTime String
+endTime
+
+String
+
+duration
+
+Number
+
+status
+
+Enum
+
+bookingId String
+hold
+
+Object
+
+createdAt Timestamp
+updatedAt Timestamp
+
+Required
+
+Hold Object
+{
+"heldBy": "USR-2026-000021",
+"holdExpiresAt": "2026-06-27T10:35:00Z"
+}
+
+Status Lifecycle
+Available
+↓
+Held
+↓
+Booked
+↓
+Blocked
+↓
+Completed
+
+Validation Rules
+•
+
+Slot must belong to an existing turf.
+
+•
+
+endTime must be greater than startTime.
+
+•
+
+Slot duration must match platform configuration.
+
+•
+
+Only one active hold is allowed per slot.
+
+•
+
+Expired holds shall automatically release the slot.
+
+•
+
+A booked slot cannot return to Available directly.
+
+Indexes
+Composite
+turfId + slotDate + status
+slotDate + status
+
+Single
+businessId
+bookingId
+
+Read Patterns
+•
+
+Turf Details
+
+•
+
+Slot Availability
+
+•
+
+Booking Page
+
+•
+
+Owner Calendar
+
+Write Patterns
+•
+
+Generate Daily Slots
+
+•
+
+Hold Slot
+
+•
+
+Release Hold
+
+•
+
+Confirm Booking
+
+•
+
+Block Slot
+
+•
+
+Complete Slot
+
+Security Rules
+Customer
+•
+
+Read slot availability only.
+
+•
+
+Cannot update slots.
+
+Owner
+•
+
+Read slots for own turfs.
+
+•
+
+Block/unblock slots where permitted.
+
+•
+
+Cannot manually mark slots as booked.
+
+Super Admin
+•
+
+Full access.
+
+Sample Document
+
+{
+"businessId": "SLT-2026-000001",
+"turfId": "TRF-2026-000001",
+"slotDate": "2026-07-10",
+"startTime": "18:00",
+"endTime": "19:00",
+"duration": 60,
+"status": "Held",
+"hold": {
+"heldBy": "USR-2026-000021",
+"holdExpiresAt": "2026-07-10T17:35:00Z"
+},
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+GET /turfs/{id}/slots
+
+•
+
+POST /slots/hold
+
+•
+
+DELETE /slots/hold
+
+•
+
+PATCH /slots/block
+
+•
+
+PATCH /slots/unblock
+
+Related Cloud Functions
+•
+
+Generate Future Slots
+
+•
+
+Release Expired Holds
+
+•
+
+Mark Completed Slots
+
+•
+
+Cleanup Old Slots
+
+Architecture Decisions
+•
+
+Slot pricing is resolved through the Pricing Engine and is not stored in the slot
+document.
+
+•
+
+Temporary reservation data is stored only inside the hold object.
+
+•
+
+bookingId is assigned only after successful payment and booking confirmation.
+
+•
+
+Slot generation follows the turf's configured working hours.
+
+•
+
+Hold expiry is managed automatically by background processing.
+
+Chapter 2 – Database Architecture
+2.10 Bookings Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name bookings
+Owner Module
+
+Booking Module
+
+Primary Purpose Store customer booking transactions
+Write Access
+
+Booking Module
+
+Read Access
+
+Customer, Owner, Super Admin
+
+Business ID Prefix BK
+
+Relationships
+Related Collection Relationship
+users
+
+N:1
+
+owners
+
+N:1
+
+turfs
+
+N:1
+
+payments
+
+1:1
+
+refunds
+
+0:N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+userId
+
+String
+
+ownerId
+
+String
+
+turfId
+
+String
+
+slotIds
+
+Array<String>
+
+paymentId
+
+String
+
+bookingStatus
+
+Enum
+
+paymentStatus
+
+Enum
+
+pricing
+
+Object
+
+Required
+
+Field
+
+Type
+
+customerSnapshot Object
+turfSnapshot
+
+Object
+
+appliedCoupon
+
+Object
+
+wallet
+
+Object
+
+cancellation
+
+Object
+
+refund
+
+Object
+
+notes
+
+String
+
+bookedAt
+
+Timestamp
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Pricing Object
+{
+"baseAmount": 1200,
+"peakHourCharge": 200,
+"weekendCharge": 100,
+"festivalCharge": 0,
+"ownerOverride": 0,
+"discount": 300,
+"walletUsed": 200,
+"tax": 180,
+"finalAmount": 1180
+}
+
+Customer Snapshot
+{
+"userId": "USR-2026-000021",
+"name": "Ahad Lari",
+"phone": "+919876543210"
+}
+
+Turf Snapshot
+
+Required
+
+{
+"turfId": "TRF-2026-000001",
+"name": "Royal Cricket Arena",
+"address": "Gomti Nagar, Lucknow"
+}
+
+Applied Coupon
+{
+"couponId": "CPN-001",
+"code": "WELCOME100",
+"discount": 100
+}
+
+Wallet Object
+{
+"walletId": "WAL-2026-000001",
+"amountUsed": 200
+}
+
+Cancellation Object
+{
+"cancelledBy": "Customer",
+"reason": "",
+"cancelledAt": ""
+}
+
+Refund Object
+{
+"eligible": true,
+"refundId": "REF-2026-000001"
+}
+
+Booking Status Lifecycle
+Pending Payment
+↓
+Confirmed
+
+↓
+Completed
+↓
+Cancelled
+↓
+Refunded
+
+Payment Status
+Pending
+↓
+Paid
+↓
+Failed
+↓
+Refunded
+
+Validation Rules
+•
+
+Customer must be active.
+
+•
+
+Turf must be approved and active.
+
+•
+
+All selected slots must be available.
+
+•
+
+Pricing must be calculated by the Pricing Engine.
+
+•
+
+Payment must be verified before confirmation.
+
+•
+
+Booking cannot exist without at least one slot.
+
+•
+
+Completed bookings cannot be cancelled.
+
+Indexes
+Composite
+
+userId + bookingStatus
+ownerId + bookingStatus
+turfId + bookedAt
+bookingStatus + paymentStatus
+Single
+businessId
+paymentId
+
+Read Patterns
+•
+
+Customer Booking History
+
+•
+
+Owner Booking Dashboard
+
+•
+
+Booking Details
+
+•
+
+Admin Monitoring
+
+•
+
+Refund Processing
+
+Write Patterns
+•
+
+Create Booking
+
+•
+
+Confirm Booking
+
+•
+
+Cancel Booking
+
+•
+
+Complete Booking
+
+•
+
+Attach Payment
+
+•
+
+Attach Refund
+
+Security Rules
+Customer
+•
+
+Read own bookings.
+
+•
+
+Cancel eligible bookings.
+
+Owner
+•
+
+Read bookings for owned turfs.
+
+•
+
+Cannot modify payment data.
+
+Super Admin
+•
+
+Full access.
+
+Sample Document
+{
+"businessId": "BK-2026-000001",
+"userId": "USR-2026-000021",
+"ownerId": "OWN-2026-000001",
+"turfId": "TRF-2026-000001",
+"slotIds": [
+"SLT-2026-000145"
+],
+"bookingStatus": "Confirmed",
+"paymentStatus": "Paid",
+"pricing": {
+"baseAmount": 1200,
+"finalAmount": 1180
+},
+"customerSnapshot": {
+"name": "Ahad Lari"
+},
+"turfSnapshot": {
+"name": "Royal Cricket Arena"
+},
+"bookedAt": "2026-07-10T17:30:00Z",
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /bookings
+
+•
+
+GET /bookings
+
+•
+
+GET /bookings/{id}
+
+•
+
+PATCH /bookings/{id}/cancel
+
+•
+
+PATCH /bookings/{id}/complete
+
+Related Cloud Functions
+•
+
+Expire Pending Bookings
+
+•
+
+Release Slots After Failed Payment
+
+•
+
+Generate Booking Confirmation Notification
+
+•
+
+Trigger Review Reminder After Completion
+
+Architecture Decisions
+•
+
+Pricing is stored as an immutable snapshot.
+
+•
+
+Customer and turf details are stored as immutable snapshots.
+
+•
+
+Slot IDs are referenced instead of embedding full slot documents.
+
+•
+
+Booking becomes Confirmed only after successful payment verification.
+
+•
+
+Refund information is attached only after refund initiation.
+
+•
+
+Historical booking data shall never be modified except for status transitions allowed by
+business rules.
+
+Chapter 2 – Database Architecture
+2.11 Payments Collection
+
+Collection Overview
+Property
+
+Value
+
+Collection Name payments
+Owner Module
+
+Payment Module
+
+Primary Purpose Store all payment transactions
+Write Access
+
+Payment Module
+
+Read Access
+
+Customer, Owner (Limited), Super Admin
+
+Business ID Prefix PAY
+
+Relationships
+Related Collection Relationship
+bookings
+
+1:1
+
+refunds
+
+1:N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+bookingId
+
+String
+
+userId
+
+String
+
+ownerId
+
+String
+
+gateway
+
+Enum
+
+gatewayOrderId
+
+String
+
+gatewayPaymentId String
+gatewaySignature String
+amount
+
+Number
+
+currency
+
+String
+
+status
+
+Enum
+
+Required
+
+Field
+
+Type
+
+paymentMethod
+
+Enum
+
+Required
+
+paymentAttempts Number
+idempotencyKey
+
+String
+
+webhookVerified
+
+Boolean
+
+failure
+
+Object
+
+metadata
+
+Object
+
+paidAt
+
+Timestamp
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Failure Object
+{
+"code": "PAYMENT_FAILED",
+"message": "Bank declined transaction.",
+"gatewayErrorCode": "BAD_REQUEST_ERROR"
+}
+
+Metadata Object
+{
+"gatewayResponseId": "...",
+"gatewayResponseTime": "...",
+"webhookReceivedAt": "..."
+}
+
+Status Lifecycle
+Pending
+↓
+Processing
+↓
+Successful
+
+↙
+
+↘
+
+Failed Refunded
+
+Validation Rules
+•
+
+Every payment must belong to exactly one booking.
+
+•
+
+Amount must exactly match the booking's payable amount.
+
+•
+
+Currency must be supported by the platform.
+
+•
+
+Gateway signature must be verified before marking payment as Successful.
+
+•
+
+Successful payments cannot be edited.
+
+•
+
+Duplicate successful payments for the same booking are prohibited.
+
+Indexes
+Composite
+bookingId + status
+userId + status
+ownerId + status
+status + paidAt
+Single
+businessId
+gatewayOrderId
+gatewayPaymentId
+idempotencyKey
+
+Read Patterns
+•
+
+Payment Verification
+
+•
+
+Customer Payment History
+
+•
+
+Owner Revenue Reports
+
+•
+
+Refund Processing
+
+•
+
+Admin Monitoring
+
+Write Patterns
+•
+
+Create Payment
+
+•
+
+Update Gateway Status
+
+•
+
+Verify Signature
+
+•
+
+Mark Successful
+
+•
+
+Mark Failed
+
+•
+
+Attach Refund Reference
+
+Security Rules
+Customer
+•
+
+Read own payment records.
+
+Owner
+•
+
+Read payment summary related to owned bookings.
+
+•
+
+Cannot access gateway credentials or sensitive metadata.
+
+Super Admin
+•
+
+Full access.
+
+Sample Document
+{
+"businessId": "PAY-2026-000001",
+"bookingId": "BK-2026-000021",
+"userId": "USR-2026-000021",
+"ownerId": "OWN-2026-000003",
+"gateway": "Razorpay",
+"gatewayOrderId": "order_Qx12345",
+"gatewayPaymentId": "pay_Qx98765",
+"amount": 1180,
+"currency": "INR",
+"status": "Successful",
+"paymentMethod": "UPI",
+"paymentAttempts": 1,
+"idempotencyKey": "a2f8b8ef-5b91-4fd6-a65c-1f6d42cbfd11",
+"webhookVerified": true,
+"paidAt": "2026-07-10T17:35:00Z",
+"createdAt": "...",
+
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /payments/create-order
+
+•
+
+POST /payments/verify
+
+•
+
+POST /payments/webhook
+
+•
+
+GET /payments/{id}
+
+•
+
+GET /payments/history
+
+Related Cloud Functions
+•
+
+Verify Payment Webhook
+
+•
+
+Retry Failed Payment Verification
+
+•
+
+Trigger Booking Confirmation
+
+•
+
+Trigger Wallet Credit (if applicable)
+
+•
+
+Trigger Settlement Processing
+
+Architecture Decisions
+•
+
+Payments are immutable after reaching Successful or Refunded status.
+
+•
+
+Gateway responses are stored only for reconciliation and audit purposes.
+
+•
+
+Booking confirmation is triggered only after successful payment verification.
+
+•
+
+Gateway-specific logic remains isolated within the Payment Module.
+
+•
+
+Payment records are retained permanently for financial auditing.
+
+•
+
+Multiple payment attempts are tracked within the same payment record until a
+successful transaction is completed or the booking expires.
+
+Chapter 2 – Database Architecture
+2.12 Wallets Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name wallets
+Owner Module
+
+Wallet Module
+
+Primary Purpose Store current wallet state for customers
+Write Access
+
+Wallet Module
+
+Read Access
+
+Customer, Super Admin
+
+Business ID Prefix WAL
+
+Relationships
+Related Collection Relationship
+users
+
+1:1
+
+wallet_transactions 1 : N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+userId
+
+String
+
+availableBalance Number
+lockedBalance
+
+Number
+
+lifetimeCredits
+
+Number
+
+lifetimeDebits
+
+Number
+
+status
+
+Enum
+
+lastTransactionAt Timestamp
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Status Lifecycle
+
+Required
+
+Active
+↓
+Suspended
+↓
+Archived
+
+Validation Rules
+•
+
+One wallet per customer.
+
+•
+
+Available balance cannot be negative.
+
+•
+
+Locked balance cannot be negative.
+
+•
+
+Wallet balance updates only through Wallet Transactions.
+
+•
+
+Manual balance modification is prohibited.
+
+Indexes
+Composite
+userId + status
+Single
+businessId
+userId
+
+Read Patterns
+•
+
+Booking Checkout
+
+•
+
+Wallet Balance
+
+•
+
+Wallet Dashboard
+
+•
+
+Admin Wallet View
+
+Write Patterns
+•
+
+Create Wallet
+
+•
+
+Update Balance
+
+•
+
+Lock Funds
+
+•
+
+Unlock Funds
+
+•
+
+Suspend Wallet
+
+Security Rules
+Customer
+•
+
+Read own wallet only.
+
+Owner
+•
+
+No access.
+
+Super Admin
+•
+
+Read all wallets.
+
+•
+
+Suspend wallet.
+
+•
+
+Cannot directly change balances.
+
+Sample Document
+{
+"businessId": "WAL-2026-000001",
+"userId": "USR-2026-000021",
+"availableBalance": 850,
+"lockedBalance": 0,
+"lifetimeCredits": 4200,
+"lifetimeDebits": 3350,
+"status": "Active",
+"lastTransactionAt": "2026-07-10T17:40:00Z",
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+GET /wallet
+
+•
+
+GET /wallet/balance
+
+•
+
+GET /wallet/history
+
+Related Cloud Functions
+•
+
+Create Wallet on User Registration
+
+•
+
+Expire Promotional Credits
+
+•
+
+Recalculate Wallet Balance (Recovery)
+
+Architecture Decisions
+•
+
+Wallet stores only the current financial state.
+
+•
+
+Transaction history is maintained exclusively in wallet_transactions.
+
+•
+
+Balance changes are always initiated through the Wallet Module.
+
+•
+
+Direct database updates to balances are prohibited.
+
+•
+
+Wallet recovery is possible by replaying the transaction ledger.
+
+MASTER ARCHITECTURE DOCUMENT (MAD)
+Chapter 2 – Database Architecture
+2.13 Wallet Transactions Collection
+
+Collection Overview
+Property
+
+Value
+
+Collection Name wallet_transactions
+Owner Module
+
+Wallet Module
+
+Primary Purpose Immutable wallet ledger
+Write Access
+
+Wallet Module
+
+Read Access
+
+Customer, Super Admin
+
+Business ID Prefix WTX
+
+Relationships
+Related Collection Relationship
+wallets
+
+N:1
+
+bookings
+
+0:1
+
+payments
+
+0:1
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+walletId
+
+String
+
+userId
+
+String
+
+bookingId
+
+String
+
+paymentId
+
+String
+
+transactionType Enum
+amount
+
+Number
+
+balanceBefore Number
+balanceAfter
+
+Number
+
+description
+
+String
+
+Required
+
+Field
+
+Type
+
+reference
+
+String
+
+status
+
+Enum
+
+createdAt
+
+Timestamp
+
+Required
+
+Transaction Types
+Credit
+Debit
+Refund
+Reward
+Referral Bonus
+Adjustment
+Expiry
+
+Status Lifecycle
+Pending
+↓
+Completed
+↓
+Reversed
+
+Validation Rules
+•
+
+Amount must be greater than zero.
+
+•
+
+Every transaction belongs to one wallet.
+
+•
+
+Completed transactions are immutable.
+
+•
+
+Every balance update must create one ledger entry.
+
+•
+
+Manual deletion is prohibited.
+
+Indexes
+Composite
+walletId + createdAt
+userId + createdAt
+transactionType + createdAt
+Single
+businessId
+bookingId
+paymentId
+
+Read Patterns
+•
+
+Wallet History
+
+•
+
+Booking Checkout
+
+•
+
+Refund Verification
+
+•
+
+Admin Audit
+
+Write Patterns
+•
+
+Credit Wallet
+
+•
+
+Debit Wallet
+
+•
+
+Process Refund
+
+•
+
+Reward Credit
+
+•
+
+Expire Credits
+
+Security Rules
+Customer
+•
+
+Read own transactions.
+
+Owner
+•
+
+No access.
+
+Super Admin
+
+•
+
+Read all transactions.
+
+•
+
+Cannot modify completed transactions.
+
+Sample Document
+{
+"businessId": "WTX-2026-000001",
+"walletId": "WAL-2026-000001",
+"userId": "USR-2026-000021",
+"bookingId": "BK-2026-000021",
+"transactionType": "Debit",
+"amount": 200,
+"balanceBefore": 1050,
+"balanceAfter": 850,
+"description": "Booking payment",
+"status": "Completed",
+"createdAt": "2026-07-10T17:35:00Z"
+}
+
+Related APIs
+•
+
+GET /wallet/transactions
+
+•
+
+GET /wallet/transactions/{id}
+
+Related Cloud Functions
+•
+
+Expire Promotional Wallet Credits
+
+•
+
+Ledger Integrity Verification
+
+•
+
+Financial Audit Report Generation
+
+Architecture Decisions
+•
+
+Wallet Transactions are the single source of truth for all wallet movements.
+
+•
+
+Wallet balance is a cached operational value; the ledger remains authoritative.
+
+•
+
+Completed transactions are immutable.
+
+•
+
+Every credit or debit must create exactly one ledger entry.
+
+•
+
+Refunds, rewards and referral bonuses use the same ledger model.
+
+Chapter 2 – Database Architecture
+2.14 Refunds Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name refunds
+Owner Module
+
+Payment Module
+
+Primary Purpose Store refund transactions
+Write Access
+
+Payment Module
+
+Read Access
+
+Customer, Owner (Limited), Super Admin
+
+Business ID Prefix REF
+
+Relationships
+Related Collection Relationship
+payments
+
+N:1
+
+bookings
+
+N:1
+
+users
+
+N:1
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+paymentId
+
+String
+
+bookingId
+
+String
+
+userId
+
+String
+
+gatewayRefundId String
+refundType
+
+Enum
+
+amount
+
+Number
+
+reason
+
+String
+
+initiatedBy
+
+Enum
+
+status
+
+Enum
+
+gatewayStatus
+
+String
+
+Required
+
+Field
+
+Type
+
+processedAt
+
+Timestamp
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Required
+
+Refund Types
+Full
+Partial
+
+Refund Status Lifecycle
+Requested
+↓
+Processing
+↓
+Completed
+↘
+Failed
+
+Validation Rules
+•
+
+Refund amount must be greater than zero.
+
+•
+
+Refund amount must not exceed the original payment amount.
+
+•
+
+A completed booking cannot receive duplicate full refunds.
+
+•
+
+Partial refunds shall not exceed the remaining refundable balance.
+
+•
+
+Every refund must reference a valid payment and booking.
+
+Indexes
+Composite
+
+paymentId + status
+bookingId + status
+userId + status
+Single
+businessId
+gatewayRefundId
+
+Read Patterns
+•
+
+Customer Refund History
+
+•
+
+Booking Details
+
+•
+
+Admin Financial Dashboard
+
+•
+
+Refund Verification
+
+Write Patterns
+•
+
+Create Refund Request
+
+•
+
+Process Refund
+
+•
+
+Update Gateway Status
+
+•
+
+Complete Refund
+
+•
+
+Mark Failed
+
+Security Rules
+Customer
+•
+
+Read own refunds.
+
+Owner
+•
+
+Read refund status related to own bookings.
+
+•
+
+Cannot initiate or modify refunds.
+
+Super Admin
+•
+
+Full access.
+
+Sample Document
+
+{
+"businessId": "REF-2026-000001",
+"paymentId": "PAY-2026-000145",
+"bookingId": "BK-2026-000145",
+"userId": "USR-2026-000021",
+"refundType": "Partial",
+"amount": 500,
+"reason": "Customer cancelled within refund window.",
+"initiatedBy": "System",
+"status": "Completed",
+"gatewayStatus": "Processed",
+"processedAt": "2026-07-10T18:15:00Z",
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /refunds
+
+•
+
+GET /refunds/{id}
+
+•
+
+GET /refunds/history
+
+Related Cloud Functions
+•
+
+Verify Refund Status
+
+•
+
+Retry Failed Refund Synchronization
+
+•
+
+Credit Wallet (if wallet refund selected)
+
+•
+
+Notify Customer
+
+•
+
+Generate Refund Audit Record
+
+Architecture Decisions
+•
+
+Refunds are immutable after reaching Completed status.
+
+•
+
+A single payment may generate multiple partial refunds.
+
+•
+
+Refund processing remains independent of booking lifecycle.
+
+•
+
+Gateway-specific refund information remains isolated within the Payment Module.
+
+•
+
+Refund history is retained permanently for financial auditing.
+
+Chapter 2 – Database Architecture
+2.15 Coupons Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name coupons
+Owner Module
+
+Promotion Module
+
+Primary Purpose Manage discount coupons
+Write Access
+
+Promotion Module
+
+Read Access
+
+Customer (Eligible Coupons), Super Admin
+
+Business ID Prefix CPN
+
+Relationships
+Related Collection Relationship
+user_promotions
+
+1:N
+
+bookings
+
+1:N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+code
+
+String
+
+title
+
+String
+
+description
+
+String
+
+discountType
+
+Enum
+
+discountValue
+
+Number
+
+maximumDiscount
+
+Number
+
+minimumBookingAmount Number
+usageLimit
+
+Number
+
+usagePerUser
+
+Number
+
+applicableCities
+
+Array<String>
+
+applicableTurfs
+
+Array<String>
+
+Required
+
+Field
+
+Type
+
+applicableSports
+
+Array<String>
+
+firstBookingOnly
+
+Boolean
+
+stackable
+
+Boolean
+
+validFrom
+
+Timestamp
+
+validUntil
+
+Timestamp
+
+status
+
+Enum
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Discount Types
+Flat
+Percentage
+
+Status Lifecycle
+Draft
+↓
+Scheduled
+↓
+Active
+↓
+Expired
+↓
+Archived
+
+Validation Rules
+•
+
+Coupon code must be unique.
+
+Required
+
+•
+
+Percentage discount cannot exceed 100%.
+
+•
+
+Maximum discount applies only to percentage coupons.
+
+•
+
+Valid Until must be after Valid From.
+
+•
+
+Usage limit must be greater than zero.
+
+•
+
+Coupon cannot be activated without a validity period.
+
+Indexes
+Composite
+status + validFrom
+status + validUntil
+code + status
+Single
+businessId
+code
+
+Read Patterns
+•
+
+Checkout
+
+•
+
+Available Coupons
+
+•
+
+Admin Dashboard
+
+•
+
+Coupon Validation
+
+Write Patterns
+•
+
+Create Coupon
+
+•
+
+Activate Coupon
+
+•
+
+Deactivate Coupon
+
+•
+
+Archive Coupon
+
+Security Rules
+Customer
+•
+
+Read eligible active coupons only.
+
+Owner
+•
+
+No direct access.
+
+Super Admin
+•
+
+Full access.
+
+Sample Document
+{
+"businessId": "CPN-2026-000001",
+"code": "WELCOME100",
+"discountType": "Flat",
+"discountValue": 100,
+"minimumBookingAmount": 500,
+"usageLimit": 10000,
+"usagePerUser": 1,
+"firstBookingOnly": true,
+"stackable": false,
+"status": "Active",
+"validFrom": "...",
+"validUntil": "...",
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /admin/coupons
+
+•
+
+GET /coupons
+
+•
+
+POST /coupons/validate
+
+•
+
+PATCH /admin/coupons/{id}
+
+Related Cloud Functions
+•
+
+Activate Scheduled Coupons
+
+•
+
+Expire Coupons
+
+•
+
+Usage Limit Monitor
+
+Architecture Decisions
+•
+
+Coupon eligibility is validated by the Promotion Engine.
+
+•
+
+Applied coupon details are stored as an immutable snapshot in the booking.
+
+•
+
+Coupon usage count is updated only after successful payment.
+
+•
+
+Expired coupons remain available for historical reporting.
+
+•
+
+Coupons never modify pricing directly; they return a calculated discount to the Pricing
+Engine.
+
+Chapter 2 – Database Architecture
+2.16 Promotion Campaigns Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name promotion_campaigns
+Owner Module
+
+Promotion Module
+
+Primary Purpose Manage promotional campaigns
+Write Access
+
+Promotion Module
+
+Read Access
+
+Customer (Active Campaigns), Super Admin
+
+Business ID Prefix CMP
+
+Relationships
+Related Collection Relationship
+coupons
+
+1:N
+
+booking_rewards
+
+1:N
+
+referral_campaigns 1 : N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+name
+
+String
+
+description
+
+String
+
+campaignType
+
+Enum
+
+applicableCities Array<String>
+applicableTurfs
+
+Array<String>
+
+applicableSports Array<String>
+startDate
+
+Timestamp
+
+endDate
+
+Timestamp
+
+priority
+
+Number
+
+status
+
+Enum
+
+Required
+
+Field
+
+Type
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Required
+
+Campaign Types
+Seasonal
+Festival
+Event
+Referral
+Loyalty
+Owner Sponsored
+Platform Wide
+
+Status Lifecycle
+Draft
+↓
+Scheduled
+↓
+Active
+↓
+Completed
+↓
+Archived
+
+Validation Rules
+•
+
+Campaign name must be unique.
+
+•
+
+Start date must be before end date.
+
+•
+
+Priority must be zero or greater.
+
+•
+
+Active campaigns must have a defined validity period.
+
+•
+
+Archived campaigns cannot be reactivated.
+
+Indexes
+Composite
+status + startDate
+status + endDate
+campaignType + status
+Single
+businessId
+name
+
+Read Patterns
+•
+
+Home Page Promotions
+
+•
+
+Campaign Landing Pages
+
+•
+
+Admin Dashboard
+
+•
+
+Pricing Engine
+
+Write Patterns
+•
+
+Create Campaign
+
+•
+
+Schedule Campaign
+
+•
+
+Activate Campaign
+
+•
+
+Complete Campaign
+
+•
+
+Archive Campaign
+
+Security Rules
+Customer
+•
+
+Read active campaigns only.
+
+Owner
+•
+
+Read owner-sponsored campaigns assigned to their turfs.
+
+Super Admin
+•
+
+Full access.
+
+Sample Document
+{
+"businessId": "CMP-2026-000001",
+"name": "Independence Day Campaign",
+"campaignType": "Festival",
+"applicableCities": [
+"CITY-001"
+],
+"priority": 10,
+"status": "Active",
+"startDate": "...",
+"endDate": "...",
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /admin/campaigns
+
+•
+
+GET /campaigns
+
+•
+
+GET /campaigns/{id}
+
+•
+
+PATCH /admin/campaigns/{id}
+
+•
+
+PATCH /admin/campaigns/{id}/status
+
+Related Cloud Functions
+•
+
+Activate Scheduled Campaigns
+
+•
+
+Complete Expired Campaigns
+
+•
+
+Refresh Promotion Cache
+
+Architecture Decisions
+•
+
+A campaign does not directly apply discounts.
+
+•
+
+Campaigns act as containers for promotional activities.
+
+•
+
+Multiple coupons, rewards and referral programs may belong to one campaign.
+
+•
+
+The Pricing Engine evaluates only active campaigns.
+
+•
+
+Historical campaigns remain available for analytics and reporting.
+
+MASTER ARCHITECTURE DOCUMENT (MAD)
+2.17 Booking Rewards Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name booking_rewards
+Owner Module
+
+Promotion Module
+
+Primary Purpose Manage milestone and loyalty rewards
+Write Access
+
+Promotion Module
+
+Read Access
+
+Customer, Super Admin
+
+Business ID Prefix RWD
+
+Relationships
+Related Collection
+
+Relationship
+
+promotion_campaigns N : 1
+user_promotions
+
+1:N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+campaignId
+
+String
+
+name
+
+String
+
+rewardType
+
+Enum
+
+rewardValue
+
+Number
+
+eligibilityType Enum
+eligibilityValue Number
+expiryDays
+
+Number
+
+stackable
+
+Boolean
+
+status
+
+Enum
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Required
+
+Reward Types
+Wallet Credit
+Flat Discount
+Percentage Discount
+Free Booking Credit
+
+Eligibility Types
+Booking Count
+Total Spend
+Referral Count
+Campaign Completion
+
+Status Lifecycle
+Draft
+↓
+Active
+↓
+Expired
+↓
+Archived
+
+Validation Rules
+•
+
+Reward value must be greater than zero.
+
+•
+
+Eligibility value must be greater than zero.
+
+•
+
+Expiry days cannot be negative.
+
+•
+
+Archived rewards cannot be granted.
+
+Indexes
+Composite
+status + rewardType
+eligibilityType + status
+Single
+businessId
+campaignId
+
+Read Patterns
+•
+
+Reward Evaluation
+
+•
+
+Customer Rewards
+
+•
+
+Admin Dashboard
+
+Write Patterns
+•
+
+Create Reward
+
+•
+
+Activate Reward
+
+•
+
+Archive Reward
+
+Security Rules
+Customer
+•
+
+Read eligible rewards only.
+
+Owner
+•
+
+No access.
+
+Super Admin
+•
+
+Full access.
+
+Sample Document
+{
+"businessId": "RWD-2026-000001",
+"campaignId": "CMP-2026-000001",
+
+"name": "10th Booking Reward",
+"rewardType": "Wallet Credit",
+"rewardValue": 200,
+"eligibilityType": "Booking Count",
+"eligibilityValue": 10,
+"stackable": false,
+"status": "Active"
+}
+
+Related APIs
+•
+
+POST /admin/rewards
+
+•
+
+GET /rewards
+
+•
+
+GET /rewards/{id}
+
+Related Cloud Functions
+•
+
+Reward Eligibility Evaluation
+
+•
+
+Reward Distribution
+
+•
+
+Reward Expiry Processing
+
+Architecture Decisions
+•
+
+Rewards are granted only after eligibility verification.
+
+•
+
+Reward fulfillment (wallet credit, coupon generation, etc.) is handled by the Promotion
+Module.
+
+•
+
+Reward history is recorded in the user_promotions collection.
+
+•
+
+Rewards remain immutable after activation.
+
+Chapter 2 – Database Architecture
+2.18 Referral Campaigns Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name referral_campaigns
+Owner Module
+
+Promotion Module
+
+Primary Purpose Manage referral program rules
+Write Access
+
+Promotion Module
+
+Read Access
+
+Customer, Super Admin
+
+Business ID Prefix RFC
+
+Relationships
+Related Collection
+
+Relationship
+
+promotion_campaigns N : 1
+user_promotions
+
+1:N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+campaignId
+
+String
+
+name
+
+String
+
+referralRewardType
+
+Enum
+
+referralRewardValue Number
+refereeRewardType
+
+Enum
+
+refereeRewardValue Number
+qualificationType
+
+Enum
+
+qualificationValue
+
+Number
+
+maxReferralsPerUser Number
+referralCodeLength
+
+Number
+
+status
+
+Enum
+
+Required
+
+Field
+
+Type
+
+startDate
+
+Timestamp
+
+endDate
+
+Timestamp
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Reward Types
+Wallet Credit
+Flat Discount
+Percentage Discount
+Free Booking Credit
+
+Qualification Types
+Successful Registration
+First Booking
+Completed Booking
+Minimum Spend
+
+Status Lifecycle
+Draft
+↓
+Scheduled
+↓
+Active
+↓
+Expired
+
+Required
+
+↓
+Archived
+
+Validation Rules
+•
+
+Referral reward must be greater than zero.
+
+•
+
+Referee reward must be greater than zero.
+
+•
+
+Referral code length must be between 6 and 12 characters.
+
+•
+
+End date must be after start date.
+
+•
+
+A user cannot refer themselves.
+
+•
+
+One referral can only be claimed once by a referee.
+
+•
+
+Rewards are issued only after qualification conditions are satisfied.
+
+Indexes
+Composite
+status + startDate
+status + endDate
+qualificationType + status
+Single
+businessId
+campaignId
+
+Read Patterns
+•
+
+Referral Dashboard
+
+•
+
+Referral Validation
+
+•
+
+Checkout Reward Validation
+
+•
+
+Admin Promotion Management
+
+Write Patterns
+•
+
+Create Referral Campaign
+
+•
+
+Activate Referral Campaign
+
+•
+
+Expire Referral Campaign
+
+•
+
+Archive Referral Campaign
+
+Security Rules
+Customer
+•
+
+Read active referral campaigns.
+
+•
+
+Cannot modify campaign configuration.
+
+Owner
+•
+
+No access.
+
+Super Admin
+•
+
+Full access.
+
+Sample Document
+{
+"businessId": "RFC-2026-000001",
+"campaignId": "CMP-2026-000005",
+"name": "Invite & Earn",
+"referralRewardType": "Wallet Credit",
+"referralRewardValue": 150,
+"refereeRewardType": "Flat Discount",
+"refereeRewardValue": 100,
+"qualificationType": "Completed Booking",
+"qualificationValue": 1,
+"maxReferralsPerUser": 50,
+"referralCodeLength": 8,
+"status": "Active",
+"startDate": "...",
+"endDate": "...",
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /admin/referral-campaigns
+
+•
+
+GET /referral-campaigns
+
+•
+
+POST /referrals/validate
+
+•
+
+POST /referrals/apply
+
+•
+
+GET /referrals/history
+
+Related Cloud Functions
+•
+
+Generate Referral Codes
+
+•
+
+Validate Referral Qualification
+
+•
+
+Issue Referral Rewards
+
+•
+
+Detect Suspicious Referral Activity
+
+•
+
+Expire Referral Campaigns
+
+Architecture Decisions
+•
+
+Referral campaigns define only the business rules; individual referral activity is recorded
+in the user_promotions collection.
+
+•
+
+Referral rewards are issued only after the qualifying event is completed.
+
+•
+
+Self-referrals are permanently rejected.
+
+•
+
+A referee can redeem only one referral invitation.
+
+•
+
+Referral history remains immutable for audit and fraud investigation.
+
+•
+
+Referral reward distribution is handled asynchronously after qualification verification.
+
+Chapter 2 – Database Architecture
+2.19 User Promotions Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name user_promotions
+Owner Module
+
+Promotion Module
+
+Primary Purpose Store promotion usage and reward history
+Write Access
+
+Promotion Module
+
+Read Access
+
+Customer, Super Admin
+
+Business ID Prefix UPR
+
+Relationships
+Related Collection Relationship
+users
+
+N:1
+
+bookings
+
+0:1
+
+coupons
+
+0:1
+
+booking_rewards
+
+0:1
+
+referral_campaigns 0 : 1
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+userId
+
+String
+
+bookingId
+
+String
+
+promotionType Enum
+sourceId
+
+String
+
+rewardType
+
+Enum
+
+rewardValue
+
+Number
+
+couponCode
+
+String
+
+status
+
+Enum
+
+Required
+
+Field
+
+Type
+
+grantedAt
+
+Timestamp
+
+redeemedAt
+
+Timestamp
+
+expiresAt
+
+Timestamp
+
+metadata
+
+Object
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Promotion Types
+Coupon
+Referral
+Booking Reward
+Campaign Reward
+
+Reward Types
+Wallet Credit
+Flat Discount
+Percentage Discount
+Free Booking Credit
+
+Status Lifecycle
+Eligible
+↓
+Granted
+↓
+Redeemed
+
+Required
+
+↘
+Expired
+
+Metadata Object
+{
+"campaignId": "CMP-2026-000001",
+"remarks": "First Booking Reward"
+}
+
+Validation Rules
+•
+
+Every record must belong to one user.
+
+•
+
+sourceId must reference a valid promotion configuration.
+
+•
+
+A redeemed promotion cannot be redeemed again.
+
+•
+
+Expired promotions cannot be redeemed.
+
+•
+
+Wallet rewards must reference a successful wallet transaction.
+
+•
+
+Promotion history is immutable after redemption.
+
+Indexes
+Composite
+userId + status
+promotionType + status
+userId + promotionType
+expiresAt + status
+Single
+businessId
+bookingId
+sourceId
+
+Read Patterns
+•
+
+My Rewards
+
+•
+
+Coupon History
+
+•
+
+Referral History
+
+•
+
+Booking Reward History
+
+•
+
+Admin Promotion Reports
+
+Write Patterns
+•
+
+Grant Promotion
+
+•
+
+Redeem Promotion
+
+•
+
+Expire Promotion
+
+•
+
+Record Reward Distribution
+
+Security Rules
+Customer
+•
+
+Read own promotion history.
+
+•
+
+Cannot modify any record.
+
+Owner
+•
+
+No access.
+
+Super Admin
+•
+
+Read all records.
+
+•
+
+Cannot modify redeemed history.
+
+Sample Document
+{
+"businessId": "UPR-2026-000001",
+"userId": "USR-2026-000021",
+"bookingId": "BK-2026-000145",
+"promotionType": "Coupon",
+"sourceId": "CPN-2026-000001",
+"couponCode": "WELCOME100",
+"rewardType": "Flat Discount",
+"rewardValue": 100,
+"status": "Redeemed",
+"grantedAt": "2026-07-10T17:20:00Z",
+"redeemedAt": "2026-07-10T17:35:00Z",
+"createdAt": "...",
+
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+GET /promotions/history
+
+•
+
+GET /promotions/rewards
+
+•
+
+GET /promotions/coupons
+
+•
+
+POST /promotions/redeem
+
+Related Cloud Functions
+•
+
+Grant Booking Reward
+
+•
+
+Grant Referral Reward
+
+•
+
+Expire Promotions
+
+•
+
+Reward Distribution Audit
+
+Architecture Decisions
+•
+
+user_promotions is the single source of truth for a user's promotion history.
+
+•
+
+Promotion rules remain in their respective master collections.
+
+•
+
+Every granted or redeemed promotion generates exactly one history record.
+
+•
+
+Redeemed records are immutable.
+
+•
+
+Wallet credits and booking discounts are traceable through this collection.
+
+•
+
+Historical promotion records are never deleted.
+
+Chapter 2 – Database Architecture
+2.20 Notifications Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name notifications
+Owner Module
+
+Notification Module
+
+Primary Purpose Store user notification history and delivery status
+Write Access
+
+Notification Module
+
+Read Access
+
+Notification Recipient, Super Admin
+
+Business ID Prefix NTF
+
+Relationships
+Related Collection
+
+Relationship
+
+users
+
+N:1
+
+bookings
+
+0:1
+
+payments
+
+0:1
+
+promotion_campaigns 0 : 1
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+userId
+
+String
+
+notificationType Enum
+channel
+
+Array<Enum>
+
+title
+
+String
+
+message
+
+String
+
+priority
+
+Enum
+
+status
+
+Enum
+
+deepLink
+
+String
+
+relatedEntityType Enum
+
+Required
+
+Field
+
+Type
+
+relatedEntityId
+
+String
+
+scheduledFor
+
+Timestamp
+
+deliveredAt
+
+Timestamp
+
+readAt
+
+Timestamp
+
+retryCount
+
+Number
+
+metadata
+
+Object
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Notification Types
+Booking
+Payment
+Refund
+Promotion
+Wallet
+System
+Support
+Review
+
+Delivery Channels
+InApp
+Push
+Email
+
+Priority Levels
+
+Required
+
+Low
+Normal
+High
+Critical
+
+Status Lifecycle
+Queued
+↓
+Processing
+↓
+Delivered
+↓
+Read
+↘
+Failed
+↘
+Expired
+
+Metadata Object
+{
+"icon": "booking",
+"actionText": "View Booking"
+}
+
+Validation Rules
+•
+
+Every notification must belong to exactly one user.
+
+•
+
+At least one delivery channel is required.
+
+•
+
+Title and message cannot be empty.
+
+•
+
+Retry count cannot be negative.
+
+•
+
+Read timestamp can only be set after successful delivery.
+
+•
+
+Failed notifications may be retried until the configured retry limit.
+
+Indexes
+Composite
+userId + status
+userId + createdAt
+priority + status
+scheduledFor + status
+Single
+businessId
+relatedEntityId
+
+Read Patterns
+•
+
+Notification Center
+
+•
+
+Home Screen
+
+•
+
+Booking Updates
+
+•
+
+Payment Updates
+
+•
+
+Promotion Feed
+
+•
+
+Admin Monitoring
+
+Write Patterns
+•
+
+Create Notification
+
+•
+
+Queue Notification
+
+•
+
+Deliver Notification
+
+•
+
+Retry Delivery
+
+•
+
+Mark As Read
+
+•
+
+Expire Notification
+
+Security Rules
+Customer
+•
+
+Read only own notifications.
+
+•
+
+Mark own notifications as read.
+
+Owner
+•
+
+Read only notifications belonging to their account.
+
+Super Admin
+•
+
+Read all notifications.
+
+•
+
+Retry failed notifications.
+
+•
+
+Cannot edit delivered notification content.
+
+Sample Document
+{
+"businessId": "NTF-2026-000001",
+"userId": "USR-2026-000021",
+"notificationType": "Booking",
+"channel": [
+"InApp",
+"Push"
+],
+"title": "Booking Confirmed",
+"message": "Your booking has been confirmed.",
+"priority": "High",
+"status": "Delivered",
+"deepLink": "/bookings/BK-2026-000145",
+"relatedEntityType": "Booking",
+"relatedEntityId": "BK-2026-000145",
+"retryCount": 0,
+"deliveredAt": "2026-07-10T17:36:00Z",
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+GET /notifications
+
+•
+
+PATCH /notifications/{id}/read
+
+•
+
+PATCH /notifications/read-all
+
+•
+
+GET /notifications/unread-count
+
+Related Cloud Functions
+•
+
+Send Push Notification
+
+•
+
+Send Email Notification
+
+•
+
+Retry Failed Notifications
+
+•
+
+Delete Expired Notifications
+
+•
+
+Schedule Future Notifications
+
+Architecture Decisions
+•
+
+Notifications are generated only through the Notification Module.
+
+•
+
+A single notification may be delivered through multiple channels.
+
+•
+
+Notification content becomes immutable after successful delivery.
+
+•
+
+Read status is tracked independently of delivery status.
+
+•
+
+Failed deliveries are retried according to platform configuration.
+
+•
+
+Historical notifications are retained for user reference and audit purposes.
+
+Chapter 2 – Database Architecture
+2.21 Notification Templates Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name notification_templates
+Owner Module
+
+Notification Module
+
+Primary Purpose Store reusable notification templates
+Write Access
+
+Notification Module
+
+Read Access
+
+Internal Services, Super Admin
+
+Business ID Prefix TPL
+
+Relationships
+Related Collection Relationship
+notifications
+
+1:N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+templateKey
+
+String
+
+name
+
+String
+
+notificationType
+
+Enum
+
+supportedChannels Array<Enum>
+titleTemplate
+
+String
+
+messageTemplate
+
+String
+
+supportedLanguages Array<String>
+version
+
+Number
+
+status
+
+Enum
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Required
+
+Notification Types
+Booking
+Payment
+Refund
+Promotion
+Wallet
+Support
+System
+Authentication
+
+Supported Channels
+InApp
+Push
+Email
+
+Status Lifecycle
+Draft
+↓
+Active
+↓
+Deprecated
+↓
+Archived
+
+Placeholder Format
+{{customerName}}
+
+{{bookingId}}
+{{turfName}}
+{{bookingDate}}
+{{amount}}
+{{walletBalance}}
+
+Validation Rules
+•
+
+templateKey must be unique.
+
+•
+
+At least one supported channel is required.
+
+•
+
+Title template is mandatory.
+
+•
+
+Message template is mandatory.
+
+•
+
+Version must be greater than zero.
+
+•
+
+Deprecated templates cannot be assigned to new notifications.
+
+Indexes
+Composite
+notificationType + status
+status + version
+Single
+businessId
+templateKey
+
+Read Patterns
+•
+
+Notification Generation
+
+•
+
+Email Generation
+
+•
+
+Push Notification Delivery
+
+•
+
+Admin Template Management
+
+Write Patterns
+
+•
+
+Create Template
+
+•
+
+Publish Template
+
+•
+
+Update Template Version
+
+•
+
+Archive Template
+
+Security Rules
+Customer
+•
+
+No direct access.
+
+Owner
+•
+
+No direct access.
+
+Super Admin
+•
+
+Full access.
+
+Notification Module
+•
+
+Read active templates.
+
+•
+
+Resolve placeholders before delivery.
+
+Sample Document
+{
+"businessId": "TPL-2026-000001",
+"templateKey": "BOOKING_CONFIRMED",
+"name": "Booking Confirmation",
+"notificationType": "Booking",
+"supportedChannels": [
+"InApp",
+"Push",
+"Email"
+],
+"titleTemplate": "Booking Confirmed",
+"messageTemplate": "Hi {{customerName}}, your booking at {{turfName}} for {{bookingDate}}
+has been confirmed.",
+"supportedLanguages": [
+"en",
+"hi"
+],
+"version": 1,
+"status": "Active",
+"createdAt": "...",
+
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /admin/notification-templates
+
+•
+
+GET /admin/notification-templates
+
+•
+
+PATCH /admin/notification-templates/{id}
+
+•
+
+PATCH /admin/notification-templates/{id}/status
+
+Related Cloud Functions
+•
+
+Template Cache Refresh
+
+•
+
+Template Version Cleanup
+
+•
+
+Scheduled Template Activation
+
+Architecture Decisions
+•
+
+Templates contain no user-specific data.
+
+•
+
+Dynamic values are injected only during notification generation.
+
+•
+
+Templates are versioned to prevent breaking historical notifications.
+
+•
+
+Notifications store the final rendered message; later template changes do not affect
+previously delivered notifications.
+
+•
+
+All notification channels use the same template source with channel-specific rendering
+where required.
+
+Chapter 2 – Database Architecture
+2.22 Announcements Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name announcements
+Owner Module
+
+Admin Module
+
+Primary Purpose Manage platform-wide announcements
+Write Access
+
+Admin Module
+
+Read Access
+
+Public / Target Audience
+
+Business ID Prefix ANN
+
+Relationships
+No direct business relationship with transactional collections.
+Announcements may optionally reference a business entity using relatedEntityType and
+relatedEntityId.
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+title
+
+String
+
+description
+
+String
+
+announcementType Enum
+targetAudience
+
+Array<Enum>
+
+priority
+
+Enum
+
+bannerImage
+
+String
+
+deepLink
+
+String
+
+relatedEntityType
+
+Enum
+
+relatedEntityId
+
+String
+
+isPinned
+
+Boolean
+
+publishAt
+
+Timestamp
+
+Required
+
+Field
+
+Type
+
+expireAt
+
+Timestamp
+
+status
+
+Enum
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Announcement Types
+Information
+Promotion
+Maintenance
+Tournament
+Feature Release
+System Alert
+
+Target Audience
+All Users
+Customers
+Owners
+Administrators
+
+Priority Levels
+Low
+Normal
+High
+Critical
+
+Status Lifecycle
+
+Required
+
+Draft
+↓
+Scheduled
+↓
+Published
+↓
+Expired
+↓
+Archived
+
+Validation Rules
+•
+
+Title is mandatory.
+
+•
+
+Description is mandatory.
+
+•
+
+At least one target audience must be selected.
+
+•
+
+Publish time must be before expiry time.
+
+•
+
+Only one pinned announcement per priority level.
+
+•
+
+Archived announcements cannot be republished.
+
+Indexes
+Composite
+status + publishAt
+status + expireAt
+priority + status
+Single
+businessId
+announcementType
+
+Read Patterns
+
+•
+
+Home Screen Banner
+
+•
+
+Announcement Center
+
+•
+
+App Dashboard
+
+•
+
+Owner Dashboard
+
+•
+
+Admin Dashboard
+
+Write Patterns
+•
+
+Create Announcement
+
+•
+
+Schedule Announcement
+
+•
+
+Publish Announcement
+
+•
+
+Pin / Unpin Announcement
+
+•
+
+Archive Announcement
+
+Security Rules
+Customer
+•
+
+Read published announcements applicable to their audience.
+
+Owner
+•
+
+Read announcements applicable to owners.
+
+Super Admin
+•
+
+Full access.
+
+Sample Document
+{
+"businessId": "ANN-2026-000001",
+"title": "Independence Day Tournament",
+"description": "Join our Independence Day cricket tournament and win exciting rewards.",
+"announcementType": "Tournament",
+"targetAudience": [
+"All Users"
+],
+"priority": "High",
+"isPinned": true,
+"publishAt": "2026-08-10T09:00:00Z",
+"expireAt": "2026-08-16T23:59:59Z",
+"status": "Published",
+"createdAt": "...",
+
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /admin/announcements
+
+•
+
+GET /announcements
+
+•
+
+GET /announcements/{id}
+
+•
+
+PATCH /admin/announcements/{id}
+
+•
+
+PATCH /admin/announcements/{id}/publish
+
+•
+
+PATCH /admin/announcements/{id}/archive
+
+Related Cloud Functions
+•
+
+Publish Scheduled Announcements
+
+•
+
+Expire Announcements
+
+•
+
+Refresh Announcement Cache
+
+Architecture Decisions
+•
+
+Announcements are broadcast messages and are not tied to individual users.
+
+•
+
+Audience targeting is evaluated during content delivery.
+
+•
+
+Published announcements are immutable except for archival operations.
+
+•
+
+Expired announcements remain available for historical reporting.
+
+•
+
+Deep links allow announcements to redirect users to relevant application screens.
+
+Chapter 2 – Database Architecture
+2.23 Reviews Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name reviews
+Owner Module
+
+Review Module
+
+Primary Purpose Store customer ratings and reviews for completed bookings
+Write Access
+
+Review Module
+
+Read Access
+
+Public (Approved Reviews), Super Admin
+
+Business ID Prefix REV
+
+Relationships
+Related Collection Relationship
+bookings
+
+N:1
+
+users
+
+N:1
+
+turfs
+
+N:1
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+bookingId
+
+String
+
+userId
+
+String
+
+turfId
+
+String
+
+rating
+
+Number
+
+review
+
+String
+
+images
+
+Array<Object>
+
+ownerReply
+
+Object
+
+helpfulCount
+
+Number
+
+reportCount
+
+Number
+
+moderationStatus Enum
+
+Required
+
+Field
+
+Type
+
+visibility
+
+Enum
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Required
+
+Images Object
+[
+{
+"id": "IMG-001",
+"url": "https://...",
+"displayOrder": 1
+}
+]
+
+Owner Reply Object
+{
+"message": "Thank you for your valuable feedback.",
+"repliedAt": "...",
+"repliedBy": "OWN-2026-000001"
+}
+
+Moderation Status
+Pending
+↓
+Approved
+↓
+Rejected
+
+Visibility
+Public
+Hidden
+
+Validation Rules
+•
+
+Only completed bookings can be reviewed.
+
+•
+
+One review is allowed per booking.
+
+•
+
+Rating must be between 1 and 5.
+
+•
+
+Owner reply can be added only once and may be edited.
+
+•
+
+Hidden reviews are excluded from public ratings.
+
+•
+
+Deleted bookings do not remove review history.
+
+Indexes
+Composite
+turfId + moderationStatus
+turfId + rating
+userId + createdAt
+Single
+businessId
+bookingId
+
+Read Patterns
+•
+
+Turf Details
+
+•
+
+Customer Profile
+
+•
+
+Owner Dashboard
+
+•
+
+Admin Moderation
+
+•
+
+Rating Analytics
+
+Write Patterns
+•
+
+Create Review
+
+•
+
+Update Review
+
+•
+
+Add Owner Reply
+
+•
+
+Approve / Reject Review
+
+•
+
+Hide Review
+
+Security Rules
+Customer
+•
+
+Create one review for completed bookings.
+
+•
+
+Edit own review within configured edit window.
+
+•
+
+Read public reviews.
+
+Owner
+•
+
+Read reviews for owned turfs.
+
+•
+
+Reply to reviews.
+
+•
+
+Cannot edit customer reviews.
+
+Super Admin
+•
+
+Full access.
+
+•
+
+Moderate, hide or reject reviews.
+
+Sample Document
+{
+"businessId": "REV-2026-000001",
+"bookingId": "BK-2026-000145",
+"userId": "USR-2026-000021",
+"turfId": "TRF-2026-000001",
+"rating": 5,
+"review": "Excellent turf with great lighting and clean facilities.",
+"helpfulCount": 12,
+"reportCount": 0,
+"moderationStatus": "Approved",
+"visibility": "Public",
+"ownerReply": {
+"message": "Thank you! We look forward to hosting you again.",
+"repliedAt": "2026-07-12T10:30:00Z",
+"repliedBy": "OWN-2026-000001"
+},
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /reviews
+
+•
+
+GET /turfs/{id}/reviews
+
+•
+
+PATCH /reviews/{id}
+
+•
+
+POST /reviews/{id}/reply
+
+•
+
+POST /reviews/{id}/report
+
+•
+
+PATCH /admin/reviews/{id}/moderate
+
+Related Cloud Functions
+•
+
+Recalculate Turf Rating
+
+•
+
+Update Review Statistics
+
+•
+
+Detect Spam Reviews
+
+•
+
+Notify Owner About New Review
+
+Architecture Decisions
+•
+
+Reviews can only be created for completed bookings.
+
+•
+
+Each booking can generate exactly one review.
+
+•
+
+Only approved and public reviews contribute to the turf's average rating.
+
+•
+
+Review images are optional and support future gallery expansion.
+
+•
+
+Owner replies are stored within the review document because they have a strict 1:1
+relationship.
+
+•
+
+Review moderation is handled independently from review creation.
+
+Chapter 2 – Database Architecture
+2.24 Favorites Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name favorites
+Owner Module
+
+User Module
+
+Primary Purpose Store customer's favorite turfs
+Write Access
+
+User Module
+
+Read Access
+
+Customer, Super Admin
+
+Business ID Prefix FAV
+
+Relationships
+Related Collection Relationship
+users
+
+N:1
+
+turfs
+
+N:1
+
+Document Schema
+Field
+
+Type
+
+Required
+
+businessId String
+userId
+
+String
+
+turfId
+
+String
+
+createdAt Timestamp
+Note: No updatedAt field is required because a favorite is either created or deleted. It is never
+edited.
+
+Validation Rules
+•
+
+A user can favorite the same turf only once.
+
+•
+
+User and Turf must exist.
+
+•
+
+Duplicate favorites are prohibited.
+
+•
+
+Removing a favorite permanently deletes the record.
+
+Indexes
+
+Composite
+userId + turfId
+userId + createdAt
+Single
+businessId
+turfId
+
+Read Patterns
+•
+
+My Favorites
+
+•
+
+Customer Dashboard
+
+•
+
+Turf Details (Favorite Status)
+
+Write Patterns
+•
+
+Add Favorite
+
+•
+
+Remove Favorite
+
+Security Rules
+Customer
+•
+
+Read own favorites.
+
+•
+
+Add and remove own favorites only.
+
+Owner
+•
+
+No access.
+
+Super Admin
+•
+
+Read all favorites.
+
+Sample Document
+{
+"businessId": "FAV-2026-000001",
+"userId": "USR-2026-000021",
+"turfId": "TRF-2026-000015",
+"createdAt": "2026-07-10T18:10:00Z"
+}
+
+Related APIs
+•
+
+POST /favorites
+
+•
+
+DELETE /favorites/{turfId}
+
+•
+
+GET /favorites
+
+Related Cloud Functions
+None
+
+Architecture Decisions
+•
+
+Favorites contain only relationships between users and turfs.
+
+•
+
+Turf information is always loaded from the turfs collection.
+
+•
+
+No historical records are maintained after removal.
+
+•
+
+Duplicate favorite records are not allowed.
+
+Chapter 2 – Database Architecture
+2.25 Support Tickets Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name support_tickets
+Owner Module
+
+Support Module
+
+Primary Purpose Manage customer and owner support requests
+Write Access
+
+Support Module
+
+Read Access
+
+Ticket Owner, Assigned Admin, Super Admin
+
+Business ID Prefix TKT
+
+Relationships
+Related Collection Relationship
+users
+
+0:N
+
+owners
+
+0:N
+
+bookings
+
+0:N
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+raisedByType
+
+Enum
+
+raisedById
+
+String
+
+bookingId
+
+String
+
+category
+
+Enum
+
+subject
+
+String
+
+description
+
+String
+
+attachments
+
+Array<Object>
+
+priority
+
+Enum
+
+status
+
+Enum
+
+assignedTo
+
+String
+
+Required
+
+Field
+
+Type
+
+resolution
+
+Object
+
+internalNotes
+
+Array<Object>
+
+lastResponseAt Timestamp
+closedAt
+
+Timestamp
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Categories
+Booking
+Payment
+Refund
+Wallet
+Promotion
+Account
+Technical Issue
+General Inquiry
+
+Priority Levels
+Low
+Medium
+High
+Critical
+
+Status Lifecycle
+Open
+
+Required
+
+↓
+In Progress
+↓
+Waiting for Customer
+↓
+Resolved
+↓
+Closed
+
+Attachment Object
+[
+{
+"id": "ATT-001",
+"url": "https://...",
+"fileName": "payment_receipt.jpg",
+"uploadedAt": "..."
+}
+]
+
+Resolution Object
+{
+"summary": "Refund processed successfully.",
+"resolvedBy": "ADM-2026-000001",
+"resolvedAt": "..."
+}
+
+Internal Note Object
+[
+{
+"adminId": "ADM-2026-000001",
+"note": "Customer contacted payment gateway.",
+"createdAt": "..."
+}
+]
+
+Validation Rules
+•
+
+A ticket must belong to either a customer or an owner.
+
+•
+
+Subject and description are mandatory.
+
+•
+
+Closed tickets cannot be reopened directly.
+
+•
+
+Resolution is mandatory before closing.
+
+•
+
+Attachments must satisfy platform file validation rules.
+
+Indexes
+Composite
+raisedById + status
+assignedTo + status
+priority + status
+category + status
+Single
+businessId
+bookingId
+
+Read Patterns
+•
+
+My Support Tickets
+
+•
+
+Admin Ticket Queue
+
+•
+
+Booking Support
+
+•
+
+Payment Disputes
+
+•
+
+Owner Support Dashboard
+
+Write Patterns
+•
+
+Create Ticket
+
+•
+
+Assign Ticket
+
+•
+
+Add Internal Note
+
+•
+
+Update Status
+
+•
+
+Resolve Ticket
+
+•
+
+Close Ticket
+
+Security Rules
+Customer
+•
+
+Create tickets.
+
+•
+
+Read own tickets.
+
+•
+
+Reply to own tickets.
+
+Owner
+•
+
+Create tickets.
+
+•
+
+Read own tickets.
+
+•
+
+Reply to own tickets.
+
+Support Admin
+•
+
+Read assigned tickets.
+
+•
+
+Add internal notes.
+
+•
+
+Resolve tickets.
+
+Super Admin
+•
+
+Full access.
+
+Sample Document
+{
+"businessId": "TKT-2026-000001",
+"raisedByType": "Customer",
+"raisedById": "USR-2026-000021",
+"bookingId": "BK-2026-000145",
+"category": "Refund",
+"subject": "Refund not received",
+"description": "My booking was cancelled but I haven't received my refund.",
+"priority": "High",
+"status": "In Progress",
+"assignedTo": "ADM-2026-000003",
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /support/tickets
+
+•
+
+GET /support/tickets
+
+•
+
+GET /support/tickets/{id}
+
+•
+
+PATCH /support/tickets/{id}
+
+•
+
+POST /support/tickets/{id}/reply
+
+•
+
+PATCH /admin/support/tickets/{id}/assign
+
+•
+
+PATCH /admin/support/tickets/{id}/resolve
+
+Related Cloud Functions
+•
+
+Notify Assigned Admin
+
+•
+
+Notify Customer on Status Change
+
+•
+
+Escalate Overdue Tickets
+
+•
+
+SLA Monitoring
+
+Architecture Decisions
+•
+
+A ticket belongs to either a customer or an owner.
+
+•
+
+Internal notes are never visible to customers or owners.
+
+•
+
+Attachments are stored in Cloud Storage; only metadata is stored in Firestore.
+
+•
+
+Ticket conversation history is preserved permanently for audit purposes.
+
+•
+
+Resolution details become immutable after the ticket is closed.
+
+Chapter 2 – Database Architecture
+2.26 Settings Collection
+
+Collection Overview
+Property
+
+Value
+
+Collection Name settings
+
+Property
+
+Value
+
+Owner Module
+
+Settings Module
+
+Primary Purpose Store platform-wide runtime configuration
+Write Access
+
+Settings Module
+
+Read Access
+
+Authorized Services, Super Admin
+
+Business ID Prefix CFG
+
+Relationships
+This collection has no business ownership dependencies.
+It provides configuration to all platform modules.
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+category
+
+Enum
+
+configuration Object
+version
+
+Number
+
+status
+
+Enum
+
+updatedBy
+
+String
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Categories
+Platform
+Booking
+Pricing
+Wallet
+
+Required
+
+Promotion
+Notification
+Security
+Feature Flags
+
+Platform Configuration Example
+{
+"category": "Platform",
+"configuration": {
+"platformName": "TurfBook Pro",
+"defaultCurrency": "INR",
+"timezone": "Asia/Kolkata"
+}
+}
+
+Booking Configuration Example
+{
+"category": "Booking",
+"configuration": {
+"holdDurationMinutes": 10,
+"maxAdvanceBookingDays": 30,
+"minimumAdvanceBookingMinutes": 30,
+"allowCancellation": true,
+"cancellationWindowHours": 24
+}
+}
+
+Pricing Configuration Example
+{
+"category": "Pricing",
+"configuration": {
+"enablePeakPricing": true,
+"enableWeekendPricing": true,
+"enableFestivalPricing": true,
+"taxPercentage": 18
+}
+}
+
+Wallet Configuration Example
+
+{
+"category": "Wallet",
+"configuration": {
+"maximumBalance": 50000,
+"allowWalletPayments": true,
+"minimumRedeemAmount": 100
+}
+}
+
+Feature Flags Example
+{
+"category": "Feature Flags",
+"configuration": {
+"walletEnabled": true,
+"referralEnabled": true,
+"reviewImagesEnabled": false,
+"maintenanceMode": false
+}
+}
+
+Status Lifecycle
+Draft
+↓
+Active
+↓
+Deprecated
+↓
+Archived
+
+Validation Rules
+•
+
+Category must be unique.
+
+•
+
+Configuration object cannot be empty.
+
+•
+
+Version must increment on every published update.
+
+•
+
+Deprecated configurations cannot become active again.
+
+•
+
+Feature flags must contain Boolean values only.
+
+Indexes
+Composite
+category + status
+Single
+businessId
+category
+
+Read Patterns
+•
+
+Application Startup
+
+•
+
+Booking Engine
+
+•
+
+Pricing Engine
+
+•
+
+Wallet Service
+
+•
+
+Promotion Engine
+
+•
+
+Notification Service
+
+•
+
+Admin Settings Panel
+
+Write Patterns
+•
+
+Create Configuration
+
+•
+
+Update Configuration
+
+•
+
+Publish New Version
+
+•
+
+Activate / Archive Configuration
+
+Security Rules
+Customer
+•
+
+No direct access.
+
+Owner
+•
+
+No direct access.
+
+Super Admin
+•
+
+Full access.
+
+Internal Services
+
+•
+
+Read active configurations only.
+
+Sample Document
+{
+"businessId": "CFG-BOOKING",
+"category": "Booking",
+"configuration": {
+"holdDurationMinutes": 10,
+"maxAdvanceBookingDays": 30,
+"minimumAdvanceBookingMinutes": 30,
+"allowCancellation": true,
+"cancellationWindowHours": 24
+},
+"version": 3,
+"status": "Active",
+"updatedBy": "ADM-2026-000001",
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+GET /admin/settings
+
+•
+
+PATCH /admin/settings/{category}
+
+•
+
+GET /settings/public
+
+Related Cloud Functions
+•
+
+Refresh Configuration Cache
+
+•
+
+Publish Configuration Version
+
+•
+
+Validate Configuration Integrity
+
+Architecture Decisions
+•
+
+Each configuration category is stored as a separate document within the settings
+collection.
+
+•
+
+Business logic never contains hardcoded configuration values.
+
+•
+
+Services read only Active configuration documents.
+
+•
+
+Configuration updates are version-controlled.
+
+•
+
+Frequently accessed settings should be cached in memory by backend services.
+
+•
+
+Feature Flags are managed within the same collection to maintain centralized
+configuration.
+
+Chapter 2 – Database Architecture
+2.27 Audit Logs Collection
+
+Collection Overview
+Property
+
+Value
+
+Collection Name audit_logs
+
+Property
+
+Value
+
+Owner Module
+
+Audit Module
+
+Primary Purpose Store immutable audit records for security, compliance and business events
+Write Access
+
+Audit Module
+
+Read Access
+
+Super Admin
+
+Business ID Prefix AUD
+
+Relationships
+Audit records may reference any business entity through:
+•
+
+actorId
+
+•
+
+targetEntityType
+
+•
+
+targetEntityId
+
+No direct ownership relationship exists.
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+eventType
+
+Enum
+
+category
+
+Enum
+
+actorType
+
+Enum
+
+actorId
+
+String
+
+targetEntityType Enum
+targetEntityId
+
+String
+
+action
+
+String
+
+result
+
+Enum
+
+requestId
+
+String
+
+ipAddress
+
+String
+
+Required
+
+Field
+
+Type
+
+userAgent
+
+String
+
+metadata
+
+Object
+
+createdAt
+
+Timestamp
+
+Event Categories
+Authentication
+Booking
+Payment
+Refund
+Wallet
+Promotion
+Review
+Support
+Administration
+Configuration
+Security
+System
+
+Actor Types
+Customer
+Owner
+Administrator
+System
+Cloud Function
+
+Required
+
+Result Types
+Success
+Failure
+Blocked
+
+Metadata Example
+{
+"oldValue": "Pending",
+"newValue": "Approved",
+"reason": "Owner verification completed"
+}
+
+Validation Rules
+•
+
+Audit records are append-only.
+
+•
+
+Update operations are prohibited.
+
+•
+
+Delete operations are prohibited.
+
+•
+
+Every record must contain an event category.
+
+•
+
+Security events must always include a result.
+
+•
+
+System-generated events use actorType = System.
+
+Indexes
+Composite
+category + createdAt
+actorId + createdAt
+targetEntityType + targetEntityId
+Single
+businessId
+requestId
+
+Read Patterns
+•
+
+Security Investigation
+
+•
+
+Admin Audit Panel
+
+•
+
+Financial Audit
+
+•
+
+Configuration History
+
+•
+
+User Activity Investigation
+
+Write Patterns
+•
+
+Create Audit Record
+
+No update operations.
+No delete operations.
+
+Security Rules
+Customer
+•
+
+No access.
+
+Owner
+•
+
+No access.
+
+Support Admin
+•
+
+Read access only for permitted investigations.
+
+Super Admin
+•
+
+Full read access.
+
+Audit Module
+•
+
+Create only.
+
+Sample Document
+{
+"businessId": "AUD-2026-000001",
+"eventType": "OWNER_APPROVED",
+"category": "Administration",
+"actorType": "Administrator",
+"actorId": "ADM-2026-000001",
+"targetEntityType": "Owner",
+"targetEntityId": "OWN-2026-000015",
+"action": "Approve Owner",
+"result": "Success",
+"requestId": "REQ-8df72ab1",
+"ipAddress": "203.110.xxx.xxx",
+
+"userAgent": "Chrome 138",
+"metadata": {
+"previousStatus": "Under Review",
+"currentStatus": "Approved"
+},
+"createdAt": "2026-07-10T18:40:00Z"
+}
+
+Related APIs
+•
+
+GET /admin/audit-logs
+
+•
+
+GET /admin/audit-logs/{id}
+
+Related Cloud Functions
+•
+
+Archive Old Audit Logs
+
+•
+
+Audit Integrity Verification
+
+•
+
+Compliance Report Generation
+
+Architecture Decisions
+•
+
+Audit logs are immutable and append-only.
+
+•
+
+Business modules never write directly to the audit_logs collection; all audit events pass
+through the Audit Module.
+
+•
+
+Audit records are retained according to the platform's data retention policy.
+
+•
+
+Audit events support end-to-end request tracing through requestId.
+
+•
+
+Sensitive values (passwords, tokens, payment credentials) must never be stored in audit
+metadata.
+
+Chapter 2 – Database Architecture
+2.28 Analytics Snapshots Collection
+
+Collection Overview
+
+Property
+
+Value
+
+Collection Name analytics_snapshots
+Owner Module
+
+Analytics Module
+
+Primary Purpose Store pre-computed analytics for dashboards and reports
+Write Access
+
+Analytics Module
+
+Read Access
+
+Super Admin, Authorized Internal Services
+
+Business ID Prefix ANL
+
+Relationships
+Analytics snapshots aggregate information from multiple business collections.
+No direct ownership relationship exists.
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+snapshotType
+
+Enum
+
+snapshotDate
+
+Date
+
+metrics
+
+Object
+
+generatedBy
+
+Enum
+
+generationStatus Enum
+generatedAt
+
+Timestamp
+
+createdAt
+
+Timestamp
+
+Snapshot Types
+Daily
+Weekly
+Monthly
+
+Required
+
+Quarterly
+Yearly
+
+Generation Sources
+System
+Cloud Function
+Manual
+
+Generation Status
+Pending
+Generating
+Completed
+Failed
+
+Metrics Object
+{
+"totalBookings": 245,
+"completedBookings": 228,
+"cancelledBookings": 17,
+"totalRevenue": 245600,
+"refundAmount": 5400,
+"newUsers": 38,
+"newOwners": 4,
+"averageBookingValue": 1077,
+"averageRating": 4.7
+}
+
+Validation Rules
+•
+
+One snapshot per snapshot type and date.
+
+•
+
+Snapshot generation is append-only.
+
+•
+
+Metrics must contain validated numeric values.
+
+•
+
+Failed snapshots cannot overwrite completed snapshots.
+
+Indexes
+Composite
+snapshotType + snapshotDate
+generationStatus + generatedAt
+Single
+businessId
+
+Read Patterns
+•
+
+Admin Dashboard
+
+•
+
+Revenue Dashboard
+
+•
+
+Business Reports
+
+•
+
+Trend Analysis
+
+•
+
+Executive Summary
+
+Write Patterns
+•
+
+Generate Snapshot
+
+•
+
+Regenerate Failed Snapshot
+
+Completed snapshots are never edited.
+
+Security Rules
+Customer
+•
+
+No access.
+
+Owner
+•
+
+No direct access.
+
+Super Admin
+•
+
+Read all snapshots.
+
+Analytics Module
+•
+
+Generate and store snapshots.
+
+Sample Document
+
+{
+"businessId": "ANL-2026-000001",
+"snapshotType": "Daily",
+"snapshotDate": "2026-07-10",
+"metrics": {
+"totalBookings": 245,
+"completedBookings": 228,
+"cancelledBookings": 17,
+"totalRevenue": 245600,
+"refundAmount": 5400,
+"newUsers": 38,
+"newOwners": 4,
+"averageBookingValue": 1077,
+"averageRating": 4.7
+},
+"generatedBy": "Cloud Function",
+"generationStatus": "Completed",
+"generatedAt": "2026-07-11T00:10:00Z",
+"createdAt": "2026-07-11T00:10:00Z"
+}
+
+Related APIs
+•
+
+GET /admin/analytics/dashboard
+
+•
+
+GET /admin/analytics/reports
+
+•
+
+POST /admin/analytics/regenerate
+
+Related Cloud Functions
+•
+
+Generate Daily Snapshot
+
+•
+
+Generate Weekly Snapshot
+
+•
+
+Generate Monthly Snapshot
+
+•
+
+Generate Revenue Reports
+
+•
+
+Verify Analytics Integrity
+
+Architecture Decisions
+•
+
+Analytics snapshots are derived data and never act as the source of truth.
+
+•
+
+Business collections remain the authoritative source for all calculations.
+
+•
+
+Snapshots are generated asynchronously to avoid impacting transactional
+performance.
+
+•
+
+Dashboards and reports should read snapshots whenever available instead of
+recalculating metrics.
+
+•
+
+Historical snapshots are retained to support long-term trend analysis.
+
+Chapter 2 – Database Architecture
+2.29 System Health Collection
+
+Collection Overview
+Property
+
+Value
+
+Collection Name system_health
+Owner Module
+
+Monitoring Module
+
+Primary Purpose Store operational health and monitoring status
+Write Access
+
+Monitoring Module
+
+Read Access
+
+Super Admin, DevOps
+
+Business ID Prefix HLT
+
+Relationships
+This collection is independent.
+It monitors infrastructure and platform services.
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+serviceName
+
+String
+
+serviceType
+
+Enum
+
+status
+
+Enum
+
+responseTimeMs Number
+lastCheckedAt
+
+Timestamp
+
+uptimePercentage Number
+errorCount
+
+Number
+
+warningCount
+
+Number
+
+metadata
+
+Object
+
+createdAt
+
+Timestamp
+
+Required
+
+Field
+
+Type
+
+updatedAt
+
+Timestamp
+
+Required
+
+Service Types
+Backend API
+Firestore
+Authentication
+Cloud Functions
+Notification Service
+Payment Gateway
+Storage
+Scheduler
+Queue Worker
+
+Status Lifecycle
+Healthy
+↓
+Warning
+↓
+Critical
+↓
+Offline
+
+Metadata Object
+{
+"lastError": "Payment gateway timeout",
+"affectedRegion": "Asia",
+
+"version": "1.2.5"
+}
+
+Validation Rules
+•
+
+Every service name must be unique.
+
+•
+
+Response time cannot be negative.
+
+•
+
+Uptime percentage must be between 0 and 100.
+
+•
+
+Health checks are updated only by the Monitoring Module.
+
+•
+
+Historical incidents are handled separately from current health status.
+
+Indexes
+Composite
+status + serviceType
+serviceType + lastCheckedAt
+Single
+businessId
+serviceName
+
+Read Patterns
+•
+
+Operations Dashboard
+
+•
+
+DevOps Monitoring
+
+•
+
+Incident Detection
+
+•
+
+Service Status Page
+
+Write Patterns
+•
+
+Update Health Status
+
+•
+
+Record Health Check
+
+•
+
+Update Metrics
+
+Security Rules
+Customer
+
+•
+
+No access.
+
+Owner
+•
+
+No access.
+
+DevOps
+•
+
+Read all records.
+
+Super Admin
+•
+
+Full access.
+
+Monitoring Module
+•
+
+Read and update health records.
+
+Sample Document
+{
+"businessId": "HLT-2026-000001",
+"serviceName": "Payment Gateway",
+"serviceType": "Payment Gateway",
+"status": "Healthy",
+"responseTimeMs": 142,
+"uptimePercentage": 99.98,
+"errorCount": 0,
+"warningCount": 1,
+"lastCheckedAt": "2026-07-11T00:05:00Z",
+"metadata": {
+"version": "1.0.3"
+},
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+GET /admin/system-health
+
+•
+
+GET /admin/system-health/{service}
+
+•
+
+POST /admin/system-health/check
+
+Related Cloud Functions
+•
+
+Scheduled Health Check
+
+•
+
+Queue Health Monitor
+
+•
+
+Database Connectivity Check
+
+•
+
+Payment Gateway Health Check
+
+•
+
+Service Availability Monitor
+
+Architecture Decisions
+•
+
+The collection stores only the latest operational status of each monitored service.
+
+•
+
+Historical outages and incidents should be stored in dedicated monitoring/logging
+systems, not in this collection.
+
+•
+
+Health checks run automatically at configurable intervals.
+
+•
+
+Monitoring data is operational metadata and never participates in business
+transactions.
+
+•
+
+Alerts are generated by the Monitoring Module based on configured thresholds.
+
+Chapter 2 – Database Architecture
+2.30 ID Counters Collection
+
+Collection Overview
+Property
+
+Value
+
+Collection Name id_counters
+Owner Module
+
+Infrastructure Module
+
+Primary Purpose Generate sequential business IDs for all entities
+Write Access
+
+Infrastructure Module
+
+Read Access
+
+Internal Services
+
+Business ID Prefix N/A
+
+Relationships
+This collection has no direct relationship with business collections.
+It provides sequential ID generation for all platform modules.
+
+Document Schema
+Field
+
+Type
+
+counterKey
+
+String
+
+prefix
+
+String
+
+currentValue
+
+Number
+
+digitLength
+
+Number
+
+lastGeneratedId String
+updatedAt
+
+Counter Keys
+USER
+OWNER
+TURF
+SLOT
+
+Timestamp
+
+Required
+
+BOOKING
+PAYMENT
+REFUND
+WALLET
+WALLET_TRANSACTION
+COUPON
+CAMPAIGN
+REWARD
+REFERRAL
+PROMOTION
+NOTIFICATION
+ANNOUNCEMENT
+REVIEW
+FAVORITE
+SUPPORT_TICKET
+
+Validation Rules
+•
+
+Counter Key must be unique.
+
+•
+
+Prefix must be unique.
+
+•
+
+Current Value cannot decrease.
+
+•
+
+Digit Length must be greater than zero.
+
+•
+
+IDs are generated only through atomic transactions.
+
+•
+
+Manual counter modification is prohibited.
+
+Indexes
+Single
+
+counterKey
+prefix
+
+Read Patterns
+•
+
+Business ID Generation
+
+•
+
+Infrastructure Monitoring
+
+Write Patterns
+•
+
+Increment Counter
+
+•
+
+Generate Business ID
+
+Security Rules
+Customer
+•
+
+No access.
+
+Owner
+•
+
+No access.
+
+Super Admin
+•
+
+Read only.
+
+Infrastructure Module
+•
+
+Read and update using atomic transactions only.
+
+Sample Document
+{
+"counterKey": "BOOKING",
+"prefix": "BK",
+"currentValue": 1452,
+"digitLength": 6,
+"lastGeneratedId": "BK-001452",
+"updatedAt": "2026-07-11T00:00:00Z"
+}
+
+ID Generation Examples
+
+Entity
+
+Generated ID
+
+User
+
+USR-000001
+
+Owner
+
+OWN-000001
+
+Turf
+
+TRF-000001
+
+Slot
+
+SLT-000001
+
+Booking BK-000001
+Payment PAY-000001
+Refund REF-000001
+
+Related APIs
+None
+Business IDs are generated internally and are never exposed as a public API.
+
+Related Cloud Functions
+•
+
+Initialize Missing Counter
+
+•
+
+Counter Integrity Verification
+
+Architecture Decisions
+•
+
+Every entity type has its own independent counter.
+
+•
+
+Business IDs are generated using Firestore atomic transactions to prevent duplicate IDs.
+
+•
+
+Counter values are strictly incremental and never reused, even if a record is deleted.
+
+•
+
+Business IDs are immutable after creation.
+
+•
+
+All modules must obtain IDs through the Infrastructure Module; direct counter access is
+prohibited.
+
+Chapter 2 – Database Architecture
+
+2.31 File Metadata Collection
+
+Collection Overview
+Property
+
+Value
+
+Collection Name file_metadata
+Owner Module
+
+File Management Module
+
+Primary Purpose Store metadata for all uploaded files
+Write Access
+
+File Management Module
+
+Read Access
+
+Authorized Services
+
+Business ID Prefix FIL
+
+Relationships
+Files may belong to any supported business entity.
+Ownership is maintained through:
+•
+
+ownerEntityType
+
+•
+
+ownerEntityId
+
+Document Schema
+Field
+
+Type
+
+businessId
+
+String
+
+ownerEntityType Enum
+ownerEntityId
+
+String
+
+fileCategory
+
+Enum
+
+fileName
+
+String
+
+storagePath
+
+String
+
+publicUrl
+
+String
+
+mimeType
+
+String
+
+fileSize
+
+Number
+
+Required
+
+Field
+
+Type
+
+checksum
+
+String
+
+uploadStatus
+
+Enum
+
+version
+
+Number
+
+isDeleted
+
+Boolean
+
+uploadedBy
+
+String
+
+createdAt
+
+Timestamp
+
+updatedAt
+
+Timestamp
+
+Owner Entity Types
+User
+Owner
+Turf
+Review
+Support Ticket
+System
+
+File Categories
+Profile Image
+Turf Image
+Review Image
+KYC Document
+Support Attachment
+System Document
+
+Upload Status Lifecycle
+
+Required
+
+Uploading
+↓
+Uploaded
+↓
+Processing
+↓
+Available
+↘
+Failed
+↓
+Deleted
+
+Validation Rules
+•
+
+Every file must belong to one business entity.
+
+•
+
+Storage path must be unique.
+
+•
+
+File size must be greater than zero.
+
+•
+
+MIME type must be supported by platform policy.
+
+•
+
+Deleted files cannot be restored without administrator intervention.
+
+•
+
+Version must increment whenever a file is replaced.
+
+Indexes
+Composite
+ownerEntityType + ownerEntityId
+fileCategory + uploadStatus
+uploadStatus + createdAt
+Single
+
+businessId
+storagePath
+
+Read Patterns
+•
+
+User Profile
+
+•
+
+Turf Gallery
+
+•
+
+Review Images
+
+•
+
+KYC Verification
+
+•
+
+Support Attachments
+
+Write Patterns
+•
+
+Upload File
+
+•
+
+Replace File
+
+•
+
+Mark Upload Complete
+
+•
+
+Soft Delete File
+
+Security Rules
+Customer
+•
+
+Read only files they are authorized to access.
+
+•
+
+Upload profile images and review images where permitted.
+
+Owner
+•
+
+Read and upload files related to owned resources.
+
+•
+
+Upload KYC documents.
+
+Super Admin
+•
+
+Full access.
+
+File Management Module
+•
+
+Manage upload lifecycle.
+
+•
+
+Validate ownership before file association.
+
+Sample Document
+
+{
+"businessId": "FIL-2026-000001",
+"ownerEntityType": "Turf",
+"ownerEntityId": "TRF-2026-000021",
+"fileCategory": "Turf Image",
+"fileName": "ground_01.jpg",
+"storagePath": "turfs/TRF-2026-000021/images/ground_01.jpg",
+"publicUrl": "https://storage.example.com/...",
+"mimeType": "image/jpeg",
+"fileSize": 254812,
+"checksum": "5f4dcc3b5aa765d61d8327deb882cf99",
+"uploadStatus": "Available",
+"version": 1,
+"isDeleted": false,
+"uploadedBy": "OWN-2026-000003",
+"createdAt": "...",
+"updatedAt": "..."
+}
+
+Related APIs
+•
+
+POST /files/upload
+
+•
+
+POST /files/complete
+
+•
+
+DELETE /files/{id}
+
+•
+
+GET /files/{id}
+
+Related Cloud Functions
+•
+
+Generate Signed Upload URL
+
+•
+
+Validate Uploaded File
+
+•
+
+Virus Scan
+
+•
+
+Generate Image Thumbnails
+
+•
+
+Remove Soft Deleted Files
+
+•
+
+Cleanup Orphaned Files
+
+Architecture Decisions
+•
+
+Only file metadata is stored in Firestore; binary files are stored in Cloud Storage.
+
+•
+
+Every uploaded file must belong to exactly one business entity.
+
+•
+
+File replacement creates a new version while preserving metadata history.
+
+•
+
+Soft delete is used to prevent accidental data loss.
+
+•
+
+File access is always validated against the ownership of the associated business entity.
+
+•
+
+Integrity checks may use the checksum field to detect duplicate or corrupted uploads.
+
+MASTER ARCHITECTURE DOCUMENT (MAD)
+Chapter 3 – API Architecture
+3.2 API Security Standards
+
+Authentication
+Type
+
+Standard
+
+Authentication Firebase JWT
+Authorization
+
+RBAC
+
+Token Type
+
+Bearer Token
+
+Token Validation Every Request
+
+Authorization Matrix
+Role
+
+Access
+
+Guest
+
+Public APIs
+
+Customer
+
+Customer APIs
+
+Owner
+
+Owner APIs
+
+Support Admin Support APIs
+Super Admin
+
+Full Access
+
+Internal Service Internal APIs
+
+Security Rules
+•
+
+Every protected endpoint requires a valid JWT.
+
+•
+
+Authorization is verified after authentication.
+
+•
+
+Sensitive operations require role validation.
+
+•
+
+Input validation is mandatory.
+
+•
+
+HTTPS is required in production.
+
+•
+
+Rate limiting applies to public APIs.
+
+Standard Headers
+Authorization: Bearer <JWT>
+Content-Type: application/json
+
+Architecture Decisions
+•
+
+Authentication is handled only by Firebase.
+
+•
+
+Business modules never validate passwords.
+
+•
+
+Authorization is centralized through middleware.
+
+•
+
+APIs never expose sensitive internal data.
+
+3.2 FINAL
+
+3.3 API Naming Standards
+
+URI Rules
+/api/v1/users
+/api/v1/bookings
+/api/v1/payments
+/api/v1/wallet
+
+Naming Rules
+•
+
+lowercase
+
+•
+
+plural resources
+
+•
+
+nouns only
+
+•
+
+kebab-case when required
+
+Examples
+
+Good
+
+Bad
+
+/bookings /createBooking
+/owners
+
+/ownerList
+
+/wallet
+
+/walletData
+
+Architecture Decisions
+•
+
+Resource-oriented URLs.
+
+•
+
+No verbs inside endpoint names.
+
+•
+
+Version always included.
+
+3.3 FINAL
+
+3.4 Error Code Standards
+
+Standard Format
+MODULE_ERROR_REASON
+Examples
+BOOKING_SLOT_UNAVAILABLE
+PAYMENT_FAILED
+INVALID_COUPON
+UNAUTHORIZED_ACCESS
+OWNER_NOT_APPROVED
+
+Error Categories
+Prefix
+AUTH
+USER
+OWNER
+
+Prefix
+TURF
+SLOT
+BOOKING
+PAYMENT
+WALLET
+PROMOTION
+SYSTEM
+
+Architecture Decisions
+•
+
+Every error has a unique code.
+
+•
+
+Messages are user-friendly.
+
+•
+
+Internal exceptions are never exposed.
+
+3.4 FINAL
+
+3.5 Pagination Standards
+
+Request
+?page=1
+?limit=20
+
+Response
+{
+"page": 1,
+"limit": 20,
+"totalRecords": 250,
+"totalPages": 13,
+"data": []
+}
+
+Rules
+•
+
+Default limit = 20
+
+•
+
+Maximum limit = 100
+
+•
+
+Sorting supported.
+
+•
+
+Filtering supported.
+
+3.5 FINAL
+
+3.6 Endpoint Groups
+Module
+
+Prefix
+
+Authentication /auth
+Users
+
+/users
+
+Owners
+
+/owners
+
+Turfs
+
+/turfs
+
+Slots
+
+/slots
+
+Bookings
+
+/bookings
+
+Payments
+
+/payments
+
+Wallet
+
+/wallet
+
+Promotions
+
+/promotions
+
+Notifications
+
+/notifications
+
+Reviews
+
+/reviews
+
+Support
+
+/support
+
+Admin
+
+/admin
+
+Chapter 3 – API Architecture
+3.7 Authentication APIs
+
+POST /auth/register
+Purpose
+Register a new customer account.
+
+Authentication
+Public
+
+Request
+{
+"fullName": "",
+"email": "",
+"phone": "",
+"password": ""
+}
+
+Success Response
+201 Created
+Returns
+•
+
+JWT Token
+
+•
+
+User Profile
+
+•
+
+Wallet Created
+
+Business Rules
+•
+
+Email must be unique.
+
+•
+
+Phone must be unique.
+
+•
+
+Wallet is created automatically.
+
+•
+
+Business ID generated automatically.
+
+Error Codes
+EMAIL_ALREADY_EXISTS
+PHONE_ALREADY_EXISTS
+INVALID_REQUEST
+
+POST /auth/login
+
+Purpose
+Authenticate existing customer.
+
+Authentication
+Public
+
+Request
+{
+"email": "",
+"password": ""
+}
+
+Success Response
+200 OK
+Returns
+•
+
+JWT
+
+•
+
+User
+
+•
+
+Permissions
+
+Business Rules
+•
+
+User must be Active.
+
+•
+
+Email must be verified (if enabled).
+
+•
+
+Login event recorded in Audit Logs.
+
+Error Codes
+INVALID_CREDENTIALS
+ACCOUNT_SUSPENDED
+ACCOUNT_NOT_FOUND
+
+POST /auth/logout
+
+Purpose
+Invalidate current session.
+
+Authentication
+Customer
+Owner
+Admin
+
+Response
+204 No Content
+
+Business Rules
+•
+
+Refresh token revoked.
+
+•
+
+Session terminated.
+
+POST /auth/refresh-token
+
+Purpose
+Generate new access token.
+
+Authentication
+Refresh Token
+
+Response
+Returns
+•
+
+New JWT
+
+Error Codes
+INVALID_REFRESH_TOKEN
+TOKEN_EXPIRED
+
+POST /auth/forgot-password
+
+Purpose
+Send password reset link.
+
+Authentication
+Public
+
+Request
+{
+"email": ""
+}
+
+Response
+200 OK
+
+Business Rules
+•
+
+Email must exist.
+
+•
+
+Reset link expires automatically.
+
+POST /auth/reset-password
+
+Purpose
+Reset password using secure token.
+
+Authentication
+Reset Token
+
+Request
+{
+"token": "",
+"newPassword": ""
+}
+
+Response
+200 OK
+
+Error Codes
+INVALID_TOKEN
+TOKEN_EXPIRED
+
+POST /auth/verify-email
+
+Purpose
+Verify user email.
+
+Authentication
+Verification Token
+
+Response
+200 OK
+
+Business Rules
+•
+
+Email verified once only.
+
+•
+
+Audit Log generated.
+
+POST /auth/verify-phone
+
+Purpose
+Verify customer phone number using OTP.
+
+Authentication
+OTP
+
+Request
+{
+"phone": "",
+"otp": ""
+}
+
+Response
+200 OK
+
+Error Codes
+INVALID_OTP
+OTP_EXPIRED
+
+Authentication Module Summary
+Endpoint
+
+Method
+
+/auth/register
+
+POST
+
+/auth/login
+
+POST
+
+/auth/logout
+
+POST
+
+/auth/refresh-token
+
+POST
+
+/auth/forgot-password POST
+
+Endpoint
+
+Method
+
+/auth/reset-password POST
+/auth/verify-email
+
+POST
+
+/auth/verify-phone
+
+POST
+
+Chapter 3
+3.8 User APIs
+Method Endpoint
+
+Auth
+
+Purpose
+
+GET
+
+/users/profile
+
+Customer Get own profile
+
+PATCH /users/profile
+
+Customer Update profile
+
+PATCH /users/profile/image
+
+Customer Update profile image
+
+PATCH /users/change-password Customer Change password
+DELETE /users/account
+
+Customer Request account deletion
+
+Business Rules
+•
+
+Customer can access only own profile.
+
+•
+
+Email & phone uniqueness enforced.
+
+•
+
+Account deletion follows soft-delete policy.
+
+•
+
+Profile image uploads through File Management Module.
+
+3.8 FINAL
+
+3.9 Owner APIs
+Method Endpoint
+
+Auth
+
+Purpose
+
+POST
+
+/owners/register
+
+Customer Register as owner
+
+GET
+
+/owners/profile
+
+Owner
+
+View profile
+
+PATCH /owners/profile
+
+Owner
+
+Update profile
+
+Method Endpoint
+
+Auth
+
+Purpose
+
+POST
+
+/owners/kyc
+
+Owner
+
+Upload KYC
+
+GET
+
+/owners/dashboard Owner
+
+Dashboard summary
+
+Business Rules
+•
+
+KYC mandatory before approval.
+
+•
+
+Only approved owners can create turfs.
+
+•
+
+Dashboard shows only owned data.
+
+3.9 FINAL
+
+3.10 Turf APIs
+Method Endpoint
+
+Auth Purpose
+
+POST
+
+/owners/turfs
+
+Owner Create turf
+
+GET
+
+/turfs
+
+Public Search turfs
+
+GET
+
+/turfs/{id}
+
+Public Turf details
+
+PATCH /owners/turfs/{id} Owner Update turf
+DELETE /owners/turfs/{id} Owner Archive turf
+GET
+
+/owners/turfs
+
+Owner My turfs
+
+Business Rules
+•
+
+Owner can manage only own turfs.
+
+•
+
+Only Approved & Active turfs are public.
+
+•
+
+Pricing handled by Pricing Engine.
+
+•
+
+Slots managed separately.
+
+3.10 FINAL
+
+3.11 Slot APIs
+
+Method Endpoint
+
+Auth
+
+GET
+
+/turfs/{id}/slots Public
+
+POST
+
+/slots/hold
+
+Purpose
+View available slots
+
+Customer Hold slot
+
+DELETE /slots/hold
+
+Customer Release hold
+
+PATCH /slots/block
+
+Owner
+
+Block slot
+
+PATCH /slots/unblock Owner
+
+Unblock slot
+
+Business Rules
+•
+
+Hold expires automatically.
+
+•
+
+Only available slots can be held.
+
+•
+
+Owners cannot book slots directly.
+
+•
+
+Blocked slots are unavailable for booking.
+
+3.11 FINAL
+
+3.12 Booking APIs
+Method Endpoint
+
+Auth
+
+POST
+
+/bookings
+
+Customer Create booking
+
+GET
+
+/bookings
+
+Customer Booking history
+
+GET
+
+/bookings/{id}
+
+Customer Booking details
+
+PATCH /bookings/{id}/cancel
+
+Customer Cancel booking
+
+PATCH /bookings/{id}/complete System
+
+Purpose
+
+Complete booking
+
+Business Rules
+•
+
+Booking requires valid held slots.
+
+•
+
+Booking is confirmed only after successful payment.
+
+•
+
+Cancellation follows platform policy.
+
+•
+
+Completed bookings cannot be cancelled.
+
+3.13 Payment APIs
+Method Endpoint
+
+Auth
+
+Purpose
+
+POST
+
+/payments/create-order Customer Create payment order
+
+POST
+
+/payments/verify
+
+Customer Verify payment
+
+POST
+
+/payments/webhook
+
+Gateway Payment webhook
+
+GET
+
+/payments/{id}
+
+Customer Payment details
+
+GET
+
+/payments/history
+
+Customer Payment history
+
+Business Rules
+•
+
+Payment amount must match booking amount.
+
+•
+
+Booking confirmed only after verification.
+
+•
+
+Duplicate successful payments are rejected.
+
+•
+
+Webhook verification is mandatory.
+
+3.13 FINAL
+
+3.14 Wallet APIs
+Method Endpoint
+
+Auth
+
+Purpose
+
+GET
+
+/wallet
+
+Customer Wallet details
+
+GET
+
+/wallet/balance
+
+Customer Current balance
+
+GET
+
+/wallet/transactions Customer Transaction history
+
+Business Rules
+•
+
+Balance cannot be updated directly.
+
+•
+
+Every balance change creates a ledger entry.
+
+•
+
+Wallet belongs to one customer.
+
+3.14 FINAL
+
+3.15 Promotion APIs
+
+Method Endpoint
+
+Auth
+
+Purpose
+
+GET
+
+/coupons
+
+Customer Available coupons
+
+POST
+
+/coupons/validate
+
+Customer Validate coupon
+
+GET
+
+/promotions/history Customer Promotion history
+
+GET
+
+/rewards
+
+Customer Available rewards
+
+POST
+
+/referrals/apply
+
+Customer Apply referral
+
+GET
+
+/referrals/history
+
+Customer Referral history
+
+Business Rules
+•
+
+Coupons validated before payment.
+
+•
+
+Referral rewards issued only after qualification.
+
+•
+
+Promotions follow campaign rules.
+
+•
+
+Redeemed promotions cannot be reused.
+
+3.15 FINAL
+
+3.16 Notification APIs
+Method Endpoint
+
+Auth
+
+Purpose
+
+GET
+
+/notifications
+
+Customer Notification list
+
+PATCH /notifications/{id}/read
+
+Customer Mark as read
+
+PATCH /notifications/read-all
+
+Customer Mark all read
+
+GET
+
+/notifications/unread-count Customer Unread count
+
+GET
+
+/announcements
+
+Public
+
+Published announcements
+
+Business Rules
+•
+
+Users access only their own notifications.
+
+•
+
+Delivered notifications are immutable.
+
+•
+
+Announcements are read-only.
+
+3.16 FINAL
+
+3.17 Review APIs
+Method Endpoint
+
+Auth
+
+POST
+
+/reviews
+
+Customer Create review
+
+GET
+
+/turfs/{id}/reviews Public
+
+PATCH /reviews/{id}
+
+Purpose
+
+Turf reviews
+
+Customer Edit review
+
+POST
+
+/reviews/{id}/reply Owner
+
+Reply to review
+
+POST
+
+/reviews/{id}/report Customer Report review
+
+Business Rules
+•
+
+One review per completed booking.
+
+•
+
+Owners cannot edit reviews.
+
+•
+
+Hidden reviews excluded from ratings.
+
+3.17 FINAL
+
+3.18 Support APIs
+Method Endpoint
+
+Auth
+
+POST
+
+/support/tickets
+
+Customer/Owner Create ticket
+
+GET
+
+/support/tickets
+
+Customer/Owner Ticket list
+
+GET
+
+/support/tickets/{id}
+
+Customer/Owner Ticket details
+
+POST
+
+/support/tickets/{id}/reply Customer/Owner Reply
+
+PATCH /support/tickets/{id}
+
+Support Admin
+
+Business Rules
+•
+
+Ticket owner only.
+
+•
+
+Internal notes hidden.
+
+•
+
+Closed tickets are read-only.
+
+3.18 FINAL
+
+3.19 Admin APIs
+
+Purpose
+
+Update status
+
+Method Endpoint
+
+Auth
+
+Purpose
+
+GET
+
+/admin/dashboard
+
+Super Admin Dashboard
+
+GET
+
+/admin/users
+
+Super Admin User management
+
+GET
+
+/admin/owners
+
+Super Admin Owner management
+
+PATCH /admin/owners/{id}/approve Super Admin Approve owner
+PATCH /admin/turfs/{id}/approve
+
+Super Admin Approve turf
+
+GET
+
+/admin/settings
+
+Super Admin Platform settings
+
+PATCH /admin/settings/{category}
+
+Super Admin Update settings
+
+GET
+
+/admin/audit-logs
+
+Super Admin Audit logs
+
+GET
+
+/admin/analytics/dashboard Super Admin Analytics
+
+Business Rules
+•
+
+All admin actions are audited.
+
+•
+
+Role-based authorization required.
+
+•
+
+Configuration updates are versioned.
+
+MASTER ARCHITECTURE DOCUMENT
+Chapter 4 – Backend Architecture
+4.1 Backend Overview
+
+Technology Stack
+Component
+
+Technology
+
+Runtime
+
+Node.js
+
+Framework
+
+Express.js
+
+Language
+
+JavaScript (ES2023)
+
+Database
+
+Firebase Firestore
+
+Authentication
+
+Firebase Authentication
+
+Storage
+
+Firebase Cloud Storage
+
+Payment Gateway Razorpay
+
+Component
+
+Technology
+
+Validation
+
+Zod
+
+Logging
+
+Winston
+
+API Documentation Swagger (OpenAPI 3.0)
+
+Architecture Style
+Client
+│
+REST API
+│
+Controllers
+│
+Services
+│
+Repositories
+│
+Firestore
+
+Core Principles
+•
+
+Layered Architecture
+
+•
+
+Separation of Concerns
+
+•
+
+Repository Pattern
+
+•
+
+Service-Oriented Design
+
+•
+
+Dependency Injection Ready
+
+•
+
+Stateless APIs
+
+Request Flow
+Client
+↓
+Route
+↓
+Middleware
+
+↓
+Controller
+↓
+Service
+↓
+Repository
+↓
+Firestore
+
+Architecture Decisions
+•
+
+Controllers contain no business logic.
+
+•
+
+Services own all business logic.
+
+•
+
+Repositories perform database operations only.
+
+•
+
+Middleware handles cross-cutting concerns.
+
+•
+
+Firestore is accessed only through repositories.
+
+4.1 FINAL
+
+4.2 Project Folder Structure
+backend/
+├── src/
+│
+├── config/
+├── routes/
+├── controllers/
+├── services/
+├── repositories/
+├── middlewares/
+├── validators/
+├── modules/
+├── cloud-functions/
+├── utils/
+
+├── constants/
+├── helpers/
+├── jobs/
+├── events/
+├── sockets/
+├── docs/
+├── tests/
+│
+├── app.js
+└── server.js
+
+Folder Responsibilities
+Folder
+
+Purpose
+
+config
+
+Configuration
+
+routes
+
+API Routes
+
+controllers
+
+Request Handling
+
+services
+
+Business Logic
+
+repositories
+
+Firestore Queries
+
+middlewares
+
+Authentication, Validation
+
+validators
+
+Request Validation
+
+modules
+
+Feature Modules
+
+cloud-functions Firebase Functions
+jobs
+
+Scheduled Jobs
+
+utils
+
+Shared Utilities
+
+tests
+
+Unit & Integration Tests
+
+4.2 FINAL
+
+4.3 Module Structure
+Every feature follows the same structure.
+booking/
+booking.routes.js
+
+booking.controller.js
+booking.service.js
+booking.repository.js
+booking.validator.js
+booking.constants.js
+
+Rules
+•
+
+One module per feature.
+
+•
+
+No cross-module database access.
+
+•
+
+Shared utilities remain in /utils.
+
+4.3 FINAL
+
+4.4 Controller Standards
+
+Responsibilities
+•
+
+Receive Request
+
+•
+
+Validate Input
+
+•
+
+Call Service
+
+•
+
+Return Response
+
+Controllers SHALL NOT
+•
+
+Execute Firestore queries
+
+•
+
+Calculate pricing
+
+•
+
+Handle business rules
+
+•
+
+Send notifications directly
+
+4.4 FINAL
+
+4.5 Service Standards
+
+Responsibilities
+•
+
+Business Logic
+
+•
+
+Pricing
+
+•
+
+Booking Validation
+
+•
+
+Transactions
+
+•
+
+Event Publishing
+
+Services SHALL NOT
+•
+
+Access HTTP Request
+
+•
+
+Build API Responses
+
+4.5 FINAL
+
+4.6 Repository Standards
+
+Responsibilities
+•
+
+Firestore CRUD
+
+•
+
+Query Optimization
+
+•
+
+Transactions
+
+•
+
+Batch Operations
+
+Repositories SHALL NOT
+•
+
+Perform validation
+
+•
+
+Apply business rules
+
+•
+
+Call external APIs
+
+4.7 Middleware Architecture
+
+Middleware Pipeline
+Request
+↓
+Request Logger
+↓
+Authentication
+↓
+Authorization
+↓
+Request Validation
+↓
+Rate Limiter
+↓
+Controller
+
+Standard Middlewares
+Middleware
+
+Purpose
+
+Logger
+
+Log Requests
+
+Authentication Verify JWT
+Authorization Verify Roles
+Validation
+
+Validate Request Body
+
+Rate Limiter
+
+Prevent Abuse
+
+Error Handler Handle Exceptions
+
+Rules
+
+•
+
+Middleware execution order is fixed.
+
+•
+
+Authentication always precedes authorization.
+
+•
+
+Validation runs before controller execution.
+
+4.7 FINAL
+
+4.8 Request Validation
+
+Validation Standard
+Every request shall be validated before reaching business logic.
+
+Validation Layers
+Layer
+
+Responsibility
+
+Route
+
+Request Format
+
+Validator Field Validation
+Service Business Validation
+
+Validation Rules
+•
+
+Required fields
+
+•
+
+Enum validation
+
+•
+
+Length validation
+
+•
+
+Number validation
+
+•
+
+Date validation
+
+•
+
+Custom business validation
+
+4.8 FINAL
+
+4.9 Error Handling
+
+Error Flow
+
+Controller
+↓
+Service
+↓
+Throw Error
+↓
+Global Error Handler
+↓
+JSON Response
+
+Error Categories
+Category
+
+Example
+
+Validation
+
+Invalid Request
+
+Authentication Invalid Token
+Authorization Access Denied
+Business
+
+Slot Unavailable
+
+External
+
+Payment Gateway Error
+
+System
+
+Database Failure
+
+Rules
+•
+
+All errors return standard response format.
+
+•
+
+Internal stack traces are never exposed.
+
+•
+
+Errors are logged before response.
+
+4.9 FINAL
+
+4.10 Logging Standards
+
+Log Levels
+INFO
+WARN
+ERROR
+FATAL
+
+Logged Events
+•
+
+API Requests
+
+•
+
+Authentication
+
+•
+
+Payments
+
+•
+
+Refunds
+
+•
+
+Exceptions
+
+•
+
+Admin Actions
+
+Rules
+•
+
+Sensitive data never logged.
+
+•
+
+Every log contains Request ID.
+
+•
+
+Logs are immutable.
+
+4.10 FINAL
+
+4.11 Cloud Functions
+
+Background Functions
+Function
+
+Purpose
+
+Slot Expiry
+
+Release Held Slots
+
+Booking Completion Complete Booking
+Notification Delivery Send Notifications
+
+Function
+
+Purpose
+
+Rating Update
+
+Recalculate Ratings
+
+Analytics Generation Create Snapshots
+Wallet Expiry
+
+Expire Promotional Credits
+
+Payment Verification Verify Gateway Webhooks
+
+Rules
+•
+
+Functions must be idempotent.
+
+•
+
+Automatic retry supported.
+
+•
+
+Execution failures logged.
+
+4.11 FINAL
+
+4.12 Scheduled Jobs
+
+Scheduled Tasks
+Schedule
+
+Task
+
+Every Minute Release Expired Holds
+Every Hour
+
+Retry Failed Jobs
+
+Daily
+
+Analytics Snapshot
+
+Daily
+
+Cleanup Expired Promotions
+
+Daily
+
+Health Check
+
+Weekly
+
+Archive Logs
+
+Monthly
+
+Cleanup Old Files
+
+Rules
+•
+
+Jobs must be restart-safe.
+
+•
+
+Failed jobs retried automatically.
+
+•
+
+Long-running jobs execute asynchronously.
+
+4.12 FINAL
+
+4.13 Event-Driven Architecture
+
+Published Events
+BookingCreated
+BookingConfirmed
+BookingCancelled
+PaymentSuccessful
+PaymentFailed
+RefundCompleted
+WalletCredited
+ReviewSubmitted
+
+Event Consumers
+Event
+
+Consumer
+
+BookingConfirmed Notifications
+PaymentSuccessful Analytics
+RefundCompleted Wallet
+ReviewSubmitted
+
+Rating Engine
+
+Rules
+•
+
+Events are immutable.
+
+•
+
+Failed consumers retry automatically.
+
+•
+
+Events never modify source data.
+
+4.13 FINAL
+
+4.14 Backend Security
+
+Security Controls
+•
+
+JWT Authentication
+
+•
+
+RBAC Authorization
+
+•
+
+Request Validation
+
+•
+
+Rate Limiting
+
+•
+
+Input Sanitization
+
+•
+
+CORS Protection
+
+•
+
+Secure Headers
+
+•
+
+HTTPS Enforcement
+
+Rules
+•
+
+Passwords never stored.
+
+•
+
+Secrets managed through environment variables.
+
+•
+
+Sensitive APIs require authentication.
+
+4.14 FINAL
+
+4.15 Performance & Caching
+
+Optimization Strategy
+Component Optimization
+Firestore
+
+Composite Indexes
+
+Settings
+
+Memory Cache
+
+Analytics
+
+Snapshot Cache
+
+Notifications Background Queue
+Images
+
+CDN Delivery
+
+Performance Rules
+•
+
+Minimize Firestore reads.
+
+•
+
+Batch writes where possible.
+
+•
+
+Async processing for non-critical tasks.
+
+•
+
+Pagination for list endpoints.
+
+•
+
+Cache frequently accessed configuration.
+
+Chapter 5 – Frontend Architecture
+5.1 Frontend Overview
+
+Technology Stack
+Component
+
+Technology
+
+Framework
+
+React.js
+
+Build Tool
+
+Vite
+
+Language
+
+JavaScript (ES2023)
+
+UI Library
+
+Material UI (MUI)
+
+Routing
+
+React Router
+
+State Management Redux Toolkit
+
+Component
+
+Technology
+
+Forms
+
+React Hook Form
+
+Validation
+
+Zod
+
+HTTP Client
+
+Axios
+
+Maps
+
+Google Maps API
+
+Notifications
+
+Firebase Cloud Messaging
+
+Application Architecture
+Pages
+↓
+Components
+↓
+Redux Store
+↓
+API Layer
+↓
+Backend
+
+Core Principles
+•
+
+Component-Based Design
+
+•
+
+Reusable UI
+
+•
+
+Responsive Layout
+
+•
+
+Lazy Loading
+
+•
+
+Route Protection
+
+•
+
+Centralized State
+
+5.1 FINAL
+
+5.2 Project Folder Structure
+src/
+├── assets/
+├── components/
+├── layouts/
+├── pages/
+├── routes/
+├── services/
+├── store/
+├── hooks/
+├── contexts/
+├── utils/
+├── constants/
+├── validators/
+├── styles/
+├── App.jsx
+└── main.jsx
+
+Folder Responsibilities
+Folder
+
+Purpose
+
+pages
+
+Screens
+
+components Reusable Components
+layouts
+
+Dashboard Layouts
+
+services
+
+API Calls
+
+store
+
+Redux Store
+
+hooks
+
+Custom Hooks
+
+validators
+
+Form Validation
+
+utils
+
+Shared Helpers
+
+5.2 FINAL
+
+5.3 Application Layout
+Guest Layout
+
+↓
+Customer Layout
+↓
+Owner Dashboard
+↓
+Admin Dashboard
+
+Rules
+•
+
+Every role has its own layout.
+
+•
+
+Shared components remain reusable.
+
+•
+
+Layout controls navigation and permissions.
+
+5.3 FINAL
+
+5.4 Routing Architecture
+
+Public Routes
+•
+
+Home
+
+•
+
+Search
+
+•
+
+Turf Details
+
+•
+
+Login
+
+•
+
+Register
+
+•
+
+Forgot Password
+
+Customer Routes
+•
+
+Dashboard
+
+•
+
+Bookings
+
+•
+
+Wallet
+
+•
+
+Notifications
+
+•
+
+Favorites
+
+•
+
+Reviews
+
+•
+
+Profile
+
+Owner Routes
+•
+
+Dashboard
+
+•
+
+Turfs
+
+•
+
+Bookings
+
+•
+
+Earnings
+
+•
+
+Reviews
+
+•
+
+Support
+
+•
+
+Profile
+
+Admin Routes
+•
+
+Dashboard
+
+•
+
+Users
+
+•
+
+Owners
+
+•
+
+Turfs
+
+•
+
+Payments
+
+•
+
+Promotions
+
+•
+
+Analytics
+
+•
+
+Settings
+
+5.4 FINAL
+
+5.5 Route Protection
+Role
+
+Accessible Routes
+
+Guest
+
+Public
+
+Customer
+
+Customer
+
+Owner
+
+Owner
+
+Role
+
+Accessible Routes
+
+Super Admin Admin
+
+Rules
+•
+
+JWT required.
+
+•
+
+Role verification before rendering.
+
+•
+
+Unauthorized users redirected.
+
+5.5 FINAL
+
+5.6 State Management
+
+Redux Slices
+Auth
+User
+Booking
+Slot
+Wallet
+Notification
+Promotion
+Settings
+
+Rules
+•
+
+Global data → Redux.
+
+•
+
+Form state → Local Component State.
+
+•
+
+Server state refreshed via API.
+
+5.6 FINAL
+
+5.7 API Integration
+
+API Flow
+React
+↓
+Axios
+↓
+Interceptor
+↓
+Backend
+
+Rules
+•
+
+JWT attached automatically.
+
+•
+
+Refresh token handled centrally.
+
+•
+
+API errors handled globally.
+
+5.7 FINAL
+
+5.8 Component Standards
+
+Component Types
+Type
+
+Purpose
+
+UI Components
+
+Buttons, Cards
+
+Business Components Booking Card
+Layout Components
+
+Navbar, Sidebar
+
+Shared Components
+
+Loader, Modal
+
+Rules
+•
+
+Components remain reusable.
+
+•
+
+No API calls inside UI components.
+
+•
+
+Business logic stays outside presentation.
+
+5.8 FINAL
+
+5.9 Form Standards
+
+Rules
+•
+
+React Hook Form.
+
+•
+
+Zod validation.
+
+•
+
+Inline validation messages.
+
+•
+
+Disable submit during request.
+
+•
+
+Show loading state.
+
+5.9 FINAL
+
+5.10 Responsive Design
+
+Supported Devices
+Device Width
+Mobile <768px
+Tablet
+
+768–1024px
+
+Desktop >1024px
+
+Rules
+•
+
+Mobile-first design.
+
+•
+
+Flexible layouts.
+
+•
+
+Responsive images.
+
+•
+
+Touch-friendly controls.
+
+5.10 FINAL
+
+5.11 Performance Optimization
+
+Optimizations
+•
+
+Lazy Loading
+
+•
+
+Code Splitting
+
+•
+
+Image Optimization
+
+•
+
+Memoization
+
+•
+
+Infinite Scroll
+
+•
+
+Virtualized Lists
+
+Rules
+•
+
+Bundle size minimized.
+
+•
+
+Avoid unnecessary re-renders.
+
+•
+
+Cache static assets.
+
+5.11 FINAL
+
+5.12 Frontend Security
+
+Controls
+•
+
+Route Protection
+
+•
+
+JWT Storage Strategy
+
+•
+
+XSS Prevention
+
+•
+
+CSRF Protection
+
+•
+
+Input Sanitization
+
+Rules
+
+•
+
+Sensitive data never stored in local state.
+
+•
+
+Logout clears all user state.
+
+•
+
+Protected pages require authentication.
+
+Chapter 6 – Security Architecture
+
+6.1 Security Overview
+
+Security Objectives
+•
+
+Protect customer data.
+
+•
+
+Prevent unauthorized access.
+
+•
+
+Secure financial transactions.
+
+•
+
+Ensure data integrity.
+
+•
+
+Maintain auditability.
+
+Security Layers
+Client
+↓
+Authentication
+↓
+Authorization
+↓
+Validation
+↓
+Business Rules
+↓
+Database Security
+
+Security Principles
+•
+
+Least Privilege
+
+•
+
+Defense in Depth
+
+•
+
+Zero Trust
+
+•
+
+Secure by Default
+
+•
+
+Fail Secure
+
+6.1 FINAL
+
+6.2 Authentication Security
+
+Authentication Method
+•
+
+Firebase Authentication
+
+•
+
+JWT Access Tokens
+
+•
+
+Refresh Tokens
+
+•
+
+OTP Verification
+
+•
+
+Email Verification
+
+Rules
+•
+
+JWT required for protected APIs.
+
+•
+
+Expired tokens rejected.
+
+•
+
+Refresh tokens rotated.
+
+•
+
+Passwords never stored by application.
+
+6.2 FINAL
+
+6.3 Authorization (RBAC)
+Role
+
+Access
+
+Guest
+
+Public APIs
+
+Customer
+
+Customer Resources
+
+Role
+
+Access
+
+Owner
+
+Owned Resources
+
+Support Admin Support System
+Super Admin
+
+Platform Administration
+
+Internal Service Internal Modules
+
+Rules
+•
+
+Every request validates role.
+
+•
+
+Ownership verified before resource access.
+
+•
+
+Admin actions require elevated permissions.
+
+6.3 FINAL
+
+6.4 API Security
+
+Controls
+•
+
+HTTPS Only
+
+•
+
+JWT Authentication
+
+•
+
+Rate Limiting
+
+•
+
+Request Validation
+
+•
+
+Input Sanitization
+
+•
+
+CORS
+
+•
+
+Secure Headers
+
+Rules
+•
+
+Public APIs have stricter rate limits.
+
+•
+
+Sensitive endpoints require authentication.
+
+•
+
+API responses never expose internal errors.
+
+6.4 FINAL
+
+6.5 Data Security
+
+Protected Data
+•
+
+Personal Information
+
+•
+
+Payment References
+
+•
+
+KYC Documents
+
+•
+
+Wallet Records
+
+•
+
+Audit Logs
+
+Rules
+•
+
+Sensitive files stored securely.
+
+•
+
+Firestore Security Rules enforced.
+
+•
+
+Secrets stored in environment variables.
+
+•
+
+No plaintext credentials.
+
+6.5 FINAL
+
+6.6 File Security
+
+Controls
+•
+
+MIME Validation
+
+•
+
+File Size Limits
+
+•
+
+Virus Scanning
+
+•
+
+Signed Upload URLs
+
+•
+
+Ownership Validation
+
+Rules
+•
+
+Unsupported file types rejected.
+
+•
+
+Files linked to verified owners only.
+
+•
+
+Soft delete before permanent removal.
+
+6.6 FINAL
+
+6.7 Payment Security
+
+Controls
+•
+
+Razorpay Signature Verification
+
+•
+
+Webhook Validation
+
+•
+
+Duplicate Payment Prevention
+
+•
+
+Refund Verification
+
+Rules
+•
+
+Payment verification required before booking confirmation.
+
+•
+
+Payment credentials never stored.
+
+•
+
+Gateway failures logged.
+
+6.7 FINAL
+
+6.8 Audit & Monitoring
+
+Audit Coverage
+•
+
+Authentication
+
+•
+
+Payments
+
+•
+
+Refunds
+
+•
+
+Booking Changes
+
+•
+
+Admin Operations
+
+•
+
+Configuration Updates
+
+Rules
+•
+
+Audit logs are immutable.
+
+•
+
+Security incidents are logged.
+
+•
+
+Request tracing enabled.
+
+6.8 FINAL
+
+6.9 Incident Response
+
+Response Flow
+Detect
+↓
+Log
+↓
+Notify
+↓
+Investigate
+↓
+Resolve
+↓
+Review
+
+Rules
+•
+
+Critical incidents trigger alerts.
+
+•
+
+Root cause documented.
+
+•
+
+Corrective actions tracked.
+
+6.9 FINAL
+
+6.10 Security Compliance
+
+Compliance Goals
+•
+
+OWASP Top 10
+
+•
+
+Secure Coding Practices
+
+•
+
+Least Privilege Access
+
+•
+
+Data Protection
+
+•
+
+Audit Readiness
+
+Rules
+•
+
+Security reviews before production.
+
+•
+
+Regular dependency updates.
+
+•
+
+Vulnerability remediation process.
+
+Chapter 7 – Deployment & Infrastructure Architecture
+
+7.1 Infrastructure Overview
+
+Deployment Stack
+Component
+
+Technology
+
+Frontend
+
+Vercel
+
+Backend
+
+Google Cloud Run
+
+Database
+
+Firebase Firestore
+
+Authentication
+
+Firebase Authentication
+
+File Storage
+
+Firebase Cloud Storage
+
+Background Jobs Firebase Cloud Functions
+DNS
+
+Cloudflare
+
+CDN
+
+Cloudflare CDN
+
+High-Level Architecture
+Users
+↓
+Cloudflare
+↓
+Vercel (Frontend)
+↓
+Cloud Run (Backend API)
+↓
+Firestore
+↓
+Cloud Storage
+
+↓
+Cloud Functions
+
+Principles
+•
+
+Fully Managed Infrastructure
+
+•
+
+Auto Scaling
+
+•
+
+High Availability
+
+•
+
+Stateless Backend
+
+•
+
+Event-Driven Processing
+
+7.1 FINAL
+
+7.2 Deployment Environments
+Environment Purpose
+Development Local Development
+Staging
+
+QA & UAT
+
+Production
+
+Live Platform
+
+Rules
+•
+
+Separate Firebase project for each environment.
+
+•
+
+Environment variables isolated.
+
+•
+
+Production data never used in development.
+
+7.2 FINAL
+
+7.3 CI/CD Pipeline
+
+Pipeline Flow
+
+GitHub
+↓
+GitHub Actions
+↓
+Build
+↓
+Tests
+↓
+Deploy
+↓
+Production
+
+Deployment Steps
+•
+
+Install dependencies
+
+•
+
+Run linting
+
+•
+
+Execute tests
+
+•
+
+Build application
+
+•
+
+Deploy frontend
+
+•
+
+Deploy backend
+
+•
+
+Deploy Cloud Functions
+
+7.3 FINAL
+
+7.4 Configuration Management
+
+Configuration Sources
+•
+
+Environment Variables
+
+•
+
+Firebase Config
+
+•
+
+Settings Collection
+
+Rules
+•
+
+Secrets never stored in source code.
+
+•
+
+Production secrets encrypted.
+
+•
+
+Configuration version controlled.
+
+7.4 FINAL
+
+7.5 Monitoring
+
+Monitoring Components
+Component Tool
+API Logs
+
+Cloud Logging
+
+Errors
+
+Error Reporting
+
+Metrics
+
+Cloud Monitoring
+
+Uptime
+
+Health Checks
+
+Rules
+•
+
+Critical alerts configured.
+
+•
+
+Automatic health monitoring.
+
+•
+
+Request tracing enabled.
+
+7.5 FINAL
+
+7.6 Backup & Recovery
+
+Backup Strategy
+
+Resource
+
+Backup
+
+Firestore
+
+Scheduled Export
+
+Storage
+
+Versioning
+
+Configuration Git Repository
+Analytics
+
+Snapshot Export
+
+Rules
+•
+
+Automated backups.
+
+•
+
+Restore procedure documented.
+
+•
+
+Backup verification performed regularly.
+
+7.6 FINAL
+
+7.7 Disaster Recovery
+
+Recovery Flow
+Incident
+↓
+Assessment
+↓
+Recovery
+↓
+Verification
+↓
+Production Restored
+
+Recovery Objectives
+
+Metric Target
+RTO
+
+≤ 2 Hours
+
+RPO
+
+≤ 30 Minutes
+
+7.7 FINAL
+
+7.8 Scalability Strategy
+
+Scaling Components
+•
+
+Cloud Run Auto Scaling
+
+•
+
+Firestore Automatic Scaling
+
+•
+
+Cloud Storage
+
+•
+
+CDN
+
+•
+
+Background Workers
+
+Rules
+•
+
+Stateless backend.
+
+•
+
+Horizontal scaling.
+
+•
+
+Asynchronous processing.
+
+•
+
+Read optimization through indexes.
+
+7.8 FINAL
+
+7.9 Infrastructure Security
+
+Controls
+•
+
+HTTPS
+
+•
+
+IAM Roles
+
+•
+
+Secret Manager
+
+•
+
+Firewall Rules
+
+•
+
+Security Headers
+
+•
+
+DDoS Protection
+
+Rules
+•
+
+Least privilege access.
+
+•
+
+Secrets rotated periodically.
+
+•
+
+Infrastructure changes audited.
+
+7.9 FINAL
+
+7.10 Release Management
+
+Release Process
+Development
+↓
+Code Review
+↓
+Testing
+↓
+Staging
+↓
+Production
+
+Rules
+•
+
+Every release tagged.
+
+•
+
+Rollback strategy documented.
+
+•
+
+Production deployments require approval.
+
+Chapter 8 – Testing & Quality Assurance
+
+8.1 Testing Strategy
+
+Testing Objectives
+•
+
+Verify functional correctness.
+
+•
+
+Prevent regressions.
+
+•
+
+Ensure platform stability.
+
+•
+
+Validate business rules.
+
+•
+
+Maintain production quality.
+
+Testing Pyramid
+End-to-End Tests
+↓
+Integration Tests
+↓
+Unit Tests
+
+Principles
+•
+
+Automated testing preferred.
+
+•
+
+Critical business flows tested first.
+
+•
+
+Production defects converted into test cases.
+
+8.1 FINAL
+
+8.2 Unit Testing
+
+Covered Components
+•
+
+Services
+
+•
+
+Utilities
+
+•
+
+Validators
+
+•
+
+Helpers
+
+Rules
+•
+
+External dependencies mocked.
+
+•
+
+Fast execution.
+
+•
+
+Independent tests.
+
+•
+
+High business logic coverage.
+
+8.2 FINAL
+
+8.3 Integration Testing
+
+Covered Components
+•
+
+APIs
+
+•
+
+Firestore
+
+•
+
+Authentication
+
+•
+
+Payment Flow
+
+•
+
+Notifications
+
+Rules
+•
+
+Verify module interaction.
+
+•
+
+Validate transactions.
+
+•
+
+Test rollback scenarios.
+
+8.3 FINAL
+
+8.4 End-to-End Testing
+
+Core User Journeys
+•
+
+User Registration
+
+•
+
+Login
+
+•
+
+Turf Search
+
+•
+
+Slot Booking
+
+•
+
+Payment
+
+•
+
+Cancellation
+
+•
+
+Wallet Usage
+
+•
+
+Review Submission
+
+Rules
+•
+
+Test complete workflow.
+
+•
+
+Verify real API communication.
+
+•
+
+Validate user experience.
+
+8.4 FINAL
+
+8.5 API Testing
+
+Test Areas
+•
+
+Authentication
+
+•
+
+Validation
+
+•
+
+Authorization
+
+•
+
+Error Responses
+
+•
+
+Rate Limiting
+
+•
+
+Pagination
+
+Rules
+•
+
+Every endpoint tested.
+
+•
+
+Invalid requests verified.
+
+•
+
+Security responses validated.
+
+8.5 FINAL
+
+8.6 Performance Testing
+
+Performance Targets
+Metric
+
+Target
+
+API Response
+
+≤500 ms (95th percentile)
+
+Search API
+
+≤800 ms
+
+Dashboard Load
+
+≤2 s
+
+Booking Confirmation ≤3 s
+
+Test Types
+•
+
+Load Testing
+
+•
+
+Stress Testing
+
+•
+
+Spike Testing
+
+•
+
+Endurance Testing
+
+8.6 FINAL
+
+8.7 Security Testing
+
+Security Validation
+•
+
+Authentication
+
+•
+
+Authorization
+
+•
+
+JWT Validation
+
+•
+
+Input Validation
+
+•
+
+XSS Protection
+
+•
+
+Injection Prevention
+
+•
+
+File Upload Validation
+
+Rules
+
+•
+
+Verify access restrictions.
+
+•
+
+Test invalid tokens.
+
+•
+
+Validate role permissions.
+
+8.7 FINAL
+
+8.8 User Acceptance Testing (UAT)
+
+Business Flows
+•
+
+Customer Booking
+
+•
+
+Owner Turf Management
+
+•
+
+Payment
+
+•
+
+Refund
+
+•
+
+Promotion
+
+•
+
+Support Ticket
+
+•
+
+Admin Operations
+
+Acceptance Criteria
+•
+
+Business requirements satisfied.
+
+•
+
+Critical defects resolved.
+
+•
+
+Stakeholder approval received.
+
+8.8 FINAL
+
+8.9 Defect Management
+
+Defect Lifecycle
+New
+↓
+Assigned
+
+↓
+In Progress
+↓
+Fixed
+↓
+Verified
+↓
+Closed
+
+Severity Levels
+Level
+
+Description
+
+Critical System unusable
+High
+
+Major functionality affected
+
+Medium Partial functionality affected
+Low
+
+Cosmetic or minor issue
+
+8.9 FINAL
+
+8.10 Quality Metrics
+
+Metrics
+•
+
+Test Coverage
+
+•
+
+Pass Rate
+
+•
+
+Defect Density
+
+•
+
+Mean Time to Resolution (MTTR)
+
+•
+
+Defect Leakage
+
+•
+
+Regression Success Rate
+
+Release Criteria
+•
+
+Critical defects: 0
+
+•
+
+High defects: 0
+
+•
+
+Test pass rate: ≥95%
+
+•
+
+Security tests: 100% passed
+
+Chapter 9 – Document Appendices
+9.1 Glossary
+Term Meaning
+API
+
+Application Programming Interface
+
+JWT
+
+JSON Web Token
+
+RBAC Role-Based Access Control
+CRUD Create, Read, Update, Delete
+CDN Content Delivery Network
+CI/CD Continuous Integration / Continuous Deployment
+RTO
+
+Recovery Time Objective
+
+RPO
+
+Recovery Point Objective
+
+9.2 References
+•
+
+Firebase Documentation
+
+•
+
+Firestore Documentation
+
+•
+
+Firebase Authentication Documentation
+
+•
+
+Cloud Run Documentation
+
+•
+
+Razorpay API Documentation
+
+•
+
+React Documentation
+
+•
+
+Express.js Documentation
+
+•
+
+OWASP Top 10
+
+•
+
+OpenAPI Specification
+
+9.3 Version History
+Version Date
+1.0
+
+Description
+
+Initial Release Complete Architecture Document
+
+9.4 Document Approval
+Role
+
+Status
+
+Solution Architect Approved
+Technical Reviewer Approved
+Product Owner
+
+Approved
+
+

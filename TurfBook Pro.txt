@@ -1,0 +1,1655 @@
+TurfBook Pro — Full-Stack Web Application
+Complete AI Development Prompt
+
+Project Overview
+Build TurfBook Pro, a full-stack, production-ready turf booking platform that
+connects cricket turf owners with players across India. The platform redefines how
+sports venues are discovered and booked — think Airbnb for turf, with the slot UX of
+BookMyShow, the trust layer of Uber, and the owner dashboard depth of Shopify.
+Tech Stack: React (Vite), Firebase (Auth, Firestore, Storage, Functions, Hosting),
+Razorpay (payments), Google Maps API
+
+User Roles
+1. Super Admin
+2. Turf Owner
+3. Customer (Player)
+
+MODULE 1 — AUTHENTICATION & ONBOARDING
+Customer Authentication
+
+
+Login / Register via phone number + OTP using Firebase Phone Auth
+
+
+
+After OTP verification, collect: Full Name, Profile Photo (optional)
+
+
+
+First-time login triggers city/state selection onboarding screen — stored to
+user profile
+
+
+
+Users can change their selected city anytime from the profile page
+
+
+
+JWT-secured sessions with refresh token handling
+
+Turf Owner Authentication
+
+
+Separate registration flow at /owner/register
+
+
+
+Fields: Full Name, Business Name, Phone Number, Email, GSTIN (optional),
+Aadhaar/PAN for KYC
+
+
+
+Email verification via Firebase Auth
+
+
+
+Account goes into "Pending Approval" state — Super Admin must approve
+before the owner can publish turfs
+
+
+
+Status states: pending_review → approved → suspended
+
+Super Admin Authentication
+
+
+Secure email + password login with 2FA (TOTP via Firebase)
+
+
+
+Hardcoded role assignment in Firestore (users/{uid}.role = "superadmin")
+
+
+
+No self-registration — accounts created manually
+
+MODULE 2 — SUPER ADMIN DASHBOARD
+Access & Controls
+
+
+Route-guarded at /admin — role check via Firestore custom claims
+
+
+
+Full visibility into all platform data
+
+Turf Owner Management
+
+
+List all turf owner applications with status filters: all, pending, approved,
+suspended
+
+
+
+View full owner profile with submitted documents
+
+
+
+Approve / Reject / Suspend owner accounts with optional reason message
+(email + in-app notification sent)
+
+
+
+View all turfs created by a specific owner
+
+Turf Management
+
+
+Browse all turfs across the platform with filters: city, state, status (active,
+inactive, flagged)
+
+
+
+Force-deactivate any turf with a reason
+
+
+
+View booking history per turf
+
+Customer Management
+
+
+Search customers by name, phone number
+
+
+
+View booking history per customer
+
+
+
+Temporarily ban accounts (flag + reason)
+
+Platform Analytics Dashboard
+
+
+Total bookings today / this week / this month (with trend line chart)
+
+
+
+Revenue collected (platform commission tracking if applicable)
+
+
+
+Top 5 turfs by bookings
+
+
+
+New registrations (owners + customers) over time
+
+
+
+City-wise booking heatmap
+
+
+
+Cancellation rate and refund tracking
+
+Announcements
+
+
+Push platform-wide announcements (show as banner on customer/owner
+dashboards)
+
+Commission Settings
+
+
+Set platform commission percentage per booking (stored globally in Firestore)
+
+MODULE 3 — TURF OWNER DASHBOARD
+Onboarding Wizard (New Owner — First Turf)
+
+
+Step-by-step guided wizard to add first turf after account approval
+
+
+
+Progress bar with steps: Basic Info → Location → Photos → Facilities →
+Pricing → Working Hours → Review & Publish
+
+Turf Management — Add / Edit Turf
+Basic Info
+
+
+Turf Name (unique per city)
+
+
+
+Short Description (max 300 chars)
+
+
+
+Long Description / About (rich text editor, max 1500 chars)
+
+
+
+Sport Type: Cricket (mandatory), option to add Football / Badminton as
+secondary (multi-select)
+
+
+
+Surface Type: Turf Grass, Concrete, Matting, Artificial Turf (dropdown)
+
+
+
+Dimensions: Length × Width in feet/meters (toggle)
+
+
+
+Player Capacity (max players)
+
+Location
+
+
+State (dropdown — all Indian states)
+
+
+
+City (auto-filtered based on state)
+
+
+
+Locality / Area / Neighbourhood (text input + Google Places Autocomplete)
+
+
+
+Full Address (text)
+
+
+
+Google Maps PIN: embedded Google Maps picker — owner drops a pin to set
+exact GPS coordinates (lat/lng stored in Firestore as GeoPoint)
+
+
+
+Landmark (optional)
+
+Photos & Media
+
+
+Upload minimum 3, maximum 15 photos (Firebase Storage)
+
+
+
+Drag-and-drop reorder with thumbnail preview
+
+
+
+Designate one as "cover photo" (used as thumbnail in listing cards)
+
+
+
+Optional: YouTube video embed URL for a walkthrough video
+
+Facilities & Amenities (checkbox multi-select)
+
+
+Floodlights (Night Play)
+
+
+
+Changing Rooms / Lockers
+
+
+
+Parking Available
+
+
+
+Restrooms / Toilets
+
+
+
+Drinking Water
+
+
+
+First Aid Kit
+
+
+
+Scoreboard
+
+
+
+Commentary Box
+
+
+
+Spectator Seating
+
+
+
+Batting Practice Net
+
+
+
+Ball & Equipment Rental
+
+
+
+Coaching Available
+
+
+
+Cafeteria / Canteen
+
+
+
+Security Guard / CCTV
+
+
+
+Generator Backup (no power cut)
+
+
+
+Wi-Fi
+
+Pricing (Flexible Multi-Tier)
+
+
+Pricing is set as hourly rate
+
+
+
+Default price (₹/hr)
+
+
+
+Pricing tiers (any combination):
+
+o
+
+Weekday Day Slots (Mon–Fri, before 6 PM)
+
+o
+
+Weekday Night Slots (Mon–Fri, 6 PM+)
+
+o
+
+Weekend Day Slots (Sat–Sun, before 6 PM)
+
+o
+
+Weekend Night Slots (Sat–Sun, 6 PM+)
+
+o
+
+Public Holiday Rate (optional override)
+
+
+
+Min booking duration (1 hr, 1.5 hrs, 2 hrs — dropdown)
+
+
+
+Max advance booking window (e.g., can book up to 30 days in advance)
+
+Working Hours & Slot Configuration
+
+
+Set open / close time per day of week (Mon–Sun individually)
+
+
+
+Toggle days as "Closed" (e.g., closed every Monday)
+
+
+
+System auto-generates slots based on:
+o
+
+Open time → Close time
+
+o
+
+Slot duration (min booking duration set by owner)
+
+o
+
+Slots do not overlap; last slot must end by closing time
+
+
+
+Owner can block specific dates (for maintenance, festivals, private events)
+— calendar picker with reason field
+
+
+
+Preview generated slots for the current week before publishing
+
+Cancellation & Refund Policy
+
+
+
+
+Owner sets their own policy:
+o
+
+Full refund if cancelled X hours before (dropdown: 24h, 12h, 6h, 2h, no
+refund)
+
+o
+
+Partial refund percentage for later cancellations
+
+Policy displayed prominently on turf detail page
+
+Advance Booking Deposit
+
+
+Option: require 50% or 100% upfront at booking
+
+
+
+Remaining amount collected at venue (honor system, no in-app collection for
+the remainder)
+
+Booking Management
+Booking Dashboard (Overview)
+
+
+Today's bookings: list with time, slot, customer name, contact, status
+
+
+
+Upcoming bookings calendar view (week and month views)
+
+
+
+Color-coded status: Confirmed (green), Pending Payment (yellow), Cancelled
+(red), Completed (grey)
+
+
+
+Summary cards: Total bookings this month, Revenue this month,
+Cancellations, Occupancy rate %
+
+Per-Booking Card (shown in dashboard feed)
+
+
+Customer Full Name
+
+
+
+Customer Phone Number (click to call / WhatsApp link)
+
+
+
+Booked Slot Date & Time
+
+
+
+Duration & Amount Paid
+
+
+
+Booking Reference ID
+
+
+
+Status badge
+
+
+
+"Mark as Completed" button (after session ends)
+
+
+
+Quick note field (owner can add internal notes per booking)
+
+Manual Booking
+
+
+Owner can add offline bookings (walk-in, phone bookings) directly from
+dashboard
+
+
+
+Marks slot as occupied even without customer payment — slot blocked from
+online booking
+
+Real-time Notifications (Firebase Cloud Messaging)
+
+
+Push notification + in-app notification on new booking
+
+
+
+Notification on cancellation with reason
+
+
+
+Daily digest at 8 AM: summary of today's bookings
+
+Revenue & Analytics
+
+
+Revenue graph: daily / weekly / monthly view
+
+
+
+Booking count vs revenue per time period
+
+
+
+Slot utilization rate (booked slots / total available slots × 100%)
+
+
+
+Most popular booking times (heat map by hour and day of week)
+
+
+
+Repeat customer rate
+
+Turf Reviews
+
+
+
+Read all reviews left by customers
+
+
+
+Reply to any review (one reply per review, publicly visible)
+
+
+
+Request review from completed booking (send review link via WhatsApp /
+SMS)
+
+Owner Profile Settings
+
+
+Update personal info, bank account details (for future payout integration)
+
+
+
+Notification preferences
+
+
+
+View plan / subscription status (if monetization model is added)
+
+MODULE 4 — CUSTOMER EXPERIENCE
+Discovery — Home Screen
+
+
+Animated hero section with search bar
+
+
+
+Search input: State + City (auto-suggest based on available turfs)
+
+
+
+Quick city pills: list of top 8 cities with turfs for one-tap selection
+
+
+
+"Near Me" button: uses browser geolocation → reverse geocodes to city →
+filters turfs
+
+
+
+Trending turfs section (most booked in last 7 days)
+
+
+
+Recently viewed turfs (stored in localStorage)
+
+
+
+Blog/tips section: "How to book", cricket tips (static content for SEO)
+
+Turf Listing Page (/turfs/:state/:city)
+
+
+URL is human-readable and SEO-friendly (e.g., /turfs/uttar-pradesh/lucknow)
+
+
+
+Grid layout (2 cols mobile, 3–4 cols desktop) — Airbnb-style cards
+
+
+
+Each card shows:
+o
+
+Cover photo with image carousel on hover (desktop)
+
+o
+
+Turf name, locality/area
+
+o
+
+Star rating + review count
+
+o
+
+"Night" badge if floodlights available
+
+o
+
+Price from ₹X/hr (lowest tier shown)
+
+o
+
+Availability badge: "Available Today", "Next Available: [date]", "Fully
+Booked Today"
+
+o
+
+Quick "Book Now" CTA
+
+Filters Panel (sticky sidebar on desktop, bottom sheet on mobile)
+
+
+Price range slider (₹/hr)
+
+
+
+Facilities (multi-select checkboxes)
+
+
+
+Surface type
+
+
+
+Availability: Today, Tomorrow, This Weekend, Specific Date (date picker)
+
+
+
+Time of day: Morning (6AM–12PM), Afternoon (12–6PM), Evening (6–10PM),
+Late Night (10PM+)
+
+
+
+Minimum rating filter (1–5 stars)
+
+
+
+Sort by: Relevance, Price Low-High, Price High-Low, Top Rated, Most Booked
+
+Map View Toggle
+
+
+Full-page map with turf pins using Google Maps
+
+
+
+Click pin → mini card preview
+
+
+
+Click card → navigate to turf detail
+
+
+
+Map auto-bounds to show all turfs in selected city
+
+Turf Detail Page (/turf/:turfId/:turfSlug)
+
+
+SEO-optimized with meta tags populated from turf data
+
+Photo Gallery
+
+
+Full-width immersive photo gallery (lightbox on click)
+
+
+
+Sticky header on scroll: turf name + "Book" CTA visible at all times
+
+Info Sections
+
+
+Turf name, locality, city, state
+
+
+
+Star rating + review count (click scrolls to reviews)
+
+
+
+Facilities: icon grid (visual, not just text)
+
+
+
+Sport types and surface
+
+
+
+Full description
+
+
+
+Google Maps embed showing exact location
+
+
+
+"Get Directions" button (opens Google Maps app)
+
+
+
+Cancellation policy block (prominent, clear language)
+
+Slot Booking Interface (the core UX)
+
+
+
+
+
+
+Date Picker Strip: horizontal scrollable row of the next 30 days
+o
+
+Each date shown as: Day name + date number
+
+o
+
+Color states: Available (white), Partial (yellow), Fully Booked
+(grey/strikethrough), Blocked (red/X), Today (blue highlight)
+
+o
+
+Animated slide-in on date change
+
+Time Slot Grid: shown below date strip after selecting a date
+o
+
+Slots displayed as pill buttons in a responsive grid
+
+o
+
+States with distinct colors and animations:
+
+
+Available: green pill, hover ripple animation
+
+
+
+Selected by user: deep green with checkmark + scale-up
+animation
+
+
+
+Already Booked: red/grey, disabled, shows "Booked" label
+
+
+
+In Progress (someone currently booking): amber, pulsing "Hold"
+label
+
+
+
+Owner-blocked: strikethrough, "Unavailable" label
+
+o
+
+Multi-slot selection: user can select consecutive available slots (e.g.,
+2PM–4PM = 2 slots of 1hr)
+
+o
+
+Live price summary updates as slots are selected: "2 slots × ₹800/hr =
+₹1,600"
+
+o
+
+Selected slots animate into a "booking tray" at bottom of screen
+
+Booking Tray (sticky bottom bar)
+o
+
+Shows: date, selected time range, duration, total price
+
+o
+
+"Confirm & Pay" CTA button
+
+o
+
+Progress indicator if >1 step remains
+
+Reviews & Ratings Section
+
+
+Overall rating with star breakdown (5★, 4★, etc.) as bar chart
+
+
+
+Individual review cards: reviewer name (first name + last initial), date, star
+rating, comment, owner reply (if any)
+
+
+
+"Load More" pagination (10 reviews per page)
+
+
+
+Sort: Most Recent, Highest Rated, Lowest Rated
+
+Similar Turfs Section
+
+
+4 turf cards from same city, sorted by rating
+
+Booking Flow
+Step 1 — Review Booking
+
+
+Summary card: turf name, date, time, duration, price breakdown (slot cost,
+taxes if applicable)
+
+
+
+Cancellation policy reminder
+
+
+
+Coupon code input field (if promo system enabled)
+
+
+
+"Add Special Request" text field (note to owner)
+
+Step 2 — Payment (Razorpay Integration)
+
+
+Razorpay payment modal
+
+
+
+Supported: UPI, Net Banking, Credit/Debit Card, Wallets
+
+
+
+On successful payment: Firebase Cloud Function creates booking in
+Firestore, sends confirmation
+
+
+
+On failure: user is informed, slot is released, retry option shown
+
+Step 3 — Booking Confirmation
+
+
+Full-screen success animation (Lottie animation — cricket/celebration
+themed)
+
+
+
+Booking confirmation card:
+o
+
+Unique Booking ID (e.g., TB-LKO-20240615-0042)
+
+o
+
+Turf name, address, Google Maps link
+
+o
+
+Date, time, duration
+
+o
+
+Amount paid
+
+o
+
+QR Code (encodes Booking ID — owner can scan to verify)
+
+o
+
+Download as PDF / Save to Gallery option
+
+
+
+SMS confirmation sent to customer phone (Firebase + Twilio/MSG91)
+
+
+
+WhatsApp confirmation (optional: WhatsApp Business API)
+
+My Bookings
+
+
+Tabbed view: Upcoming | Completed | Cancelled
+
+
+
+Each card: turf name, date/time, amount, status, Booking ID
+
+
+
+Upcoming booking: option to Cancel (with refund policy reminder and
+countdown to free cancellation window)
+
+
+
+Completed booking: "Leave a Review" CTA (only once per booking)
+
+
+
+Cancelled booking: refund status badge ("Refund Initiated", "Refund
+Credited")
+
+Review Submission
+
+
+Star rating (tap to select 1–5)
+
+
+
+Text review (50–500 characters)
+
+
+
+Photo upload (up to 3 images — stored in Firebase Storage)
+
+
+
+Submitting locks the form and shows "Review Published" state
+
+
+
+Profanity filter via Cloud Function before publishing
+
+Customer Profile
+
+
+View/edit name, profile photo
+
+
+
+Change city preference
+
+
+
+Linked phone number (read-only — phone is the auth identity)
+
+
+
+Notification preferences: new offers, booking reminders
+
+
+
+Wallet balance (if platform wallet feature is added)
+
+
+
+Delete account option (GDPR-compliant, soft delete + anonymization)
+
+MODULE 5 — BOOKING ENGINE & SLOT LOGIC (BACKEND)
+Slot Generation (Firebase Cloud Function)
+
+
+Triggered on turf creation/update
+
+
+
+Generates slot documents in Firestore for the next 60 days
+
+
+
+Documents stored at: turfs/{turfId}/slots/{date}/{slotStartTime}
+
+
+
+Each slot document:
+
+
+
+{ turfId, date, startTime, endTime, durationMinutes, price, pricingTier, status:
+"available" | "booked" | "blocked" | "hold", bookingId: null | string, holdExpiry:
+null | timestamp, createdAt, updatedAt}
+
+
+
+Cron job (Cloud Scheduler) runs nightly to generate slots for the 61st day
+ahead and expire old ones
+
+Slot Reservation & Hold System (Prevent Double Booking)
+
+
+
+When customer enters booking flow: slot status set to hold, holdExpiry = now
++ 10 minutes
+
+
+
+Firestore transaction (atomic read-write) used to prevent race conditions
+
+
+
+If payment not completed in 10 minutes: Cloud Function releases hold, status
+reverts to available
+
+
+
+On payment success: status set to booked, bookingId linked
+
+
+
+Realtime Firestore listener on customer slot grid: status updates in real-time
+without refresh
+
+Booking Document Structure (Firestore)
+bookings/{bookingId}:
+{
+bookingId, turfId, turfName, turfOwnerId,
+customerId, customerName, customerPhone,
+date, startTime, endTime, durationMinutes,
+totalAmount, paymentId (Razorpay), paymentStatus,
+status: "confirmed" | "completed" | "cancelled_by_customer" |
+"cancelled_by_owner",
+cancellationReason, refundAmount, refundStatus,
+specialRequest, ownerNote,
+createdAt, updatedAt
+}
+
+MODULE 6 — NOTIFICATIONS SYSTEM
+In-App Notifications (Notification Bell)
+
+
+Firestore notifications/{userId}/items collection
+
+
+
+Unread count badge on bell icon
+
+
+
+Types: new booking, booking cancelled, reminder 2 hours before slot, review
+reply, account status change
+
+Push Notifications (FCM)
+
+
+Customer: booking confirmation, 2-hour reminder before slot, cancellation
+update, promotional offers
+
+
+
+Owner: new booking alert, cancellation alert, new review, daily booking digest
+
+SMS / WhatsApp (MSG91 or Twilio)
+
+
+Customer booking confirmation (SMS + optional WhatsApp)
+
+
+
+OTP for authentication
+
+
+
+Cancellation and refund status
+
+MODULE 7 — SEARCH & DISCOVERY ENGINE
+Algolia / Firestore Search
+
+
+Turf data synced to Algolia on create/update via Cloud Function (or use
+Firestore full-text search with Typesense as alternative)
+
+
+
+Searchable fields: turf name, city, state, locality, amenities
+
+
+
+Filters: city, state, price range, facilities, rating
+
+
+
+Geo-search: "near me" uses lat/lng to find turfs within X km radius
+
+SEO
+
+
+React Helmet / Next.js Meta tags per page
+
+
+
+Dynamic OG images for turf pages (turf cover photo as OG image)
+
+
+
+Sitemap generation for all turf listing pages
+
+
+
+Structured data (schema.org: SportsActivityLocation, LocalBusiness)
+
+
+
+Clean human-readable URLs
+
+MODULE 8 — PROMOTIONS & LOYALTY
+Coupon System
+
+
+Admin creates coupons: flat discount (₹) or percentage discount
+
+
+
+Coupon constraints: min booking value, usage limit, validity dates, specific
+cities or turfs
+
+
+
+Customer enters coupon at checkout — validated via Cloud Function
+
+
+
+Coupon usage tracked in Firestore
+
+Loyalty Points
+
+
+Customer earns 1 point per ₹10 spent
+
+
+
+Points redeemable as discount on next booking (1 point = ₹0.10)
+
+
+
+Points balance visible on profile and checkout
+
+
+
+Points expire after 180 days of account inactivity
+
+Referral Program
+
+
+Each customer gets a unique referral code
+
+
+
+Referring user earns ₹50 credit when referred user completes first booking
+
+
+
+Referred user gets ₹50 discount on first booking
+
+MODULE 9 — ADDITIONAL POWER FEATURES
+Smart Pricing (Dynamic Pricing Suggestions)
+
+
+In owner dashboard: system analyzes historical booking patterns and
+suggests optimal pricing adjustments
+
+
+
+E.g., "Your Friday evening slots have 95% occupancy — consider raising
+weekend night rate by 10%"
+
+Recurring Booking / Subscriptions
+
+
+Customer can book a fixed weekly slot (e.g., every Saturday 6–8 PM for 4
+weeks)
+
+
+
+Discounted rate offered for weekly recurring (owner sets recurring discount %)
+
+
+
+Single payment for all sessions; individual sessions cancellable per the policy
+
+Team Booking & Group Management
+
+
+Customer can create/join a "Team" profile
+
+
+
+Team captain books on behalf of team
+
+
+
+Team page shows upcoming team sessions, team members, team stats
+
+Live Availability API
+
+
+Owners can share a public availability widget (embed code) on their own
+WhatsApp Business or website
+
+
+
+Shows real-time available slots without requiring app login to view
+
+Owner Mobile Responsiveness
+
+
+Owner dashboard fully responsive — owners can manage bookings from
+phone
+
+
+
+Quick action FAB: Add manual booking, Block a date, Message a customer
+
+Customer Reviews with Photo Verification
+
+
+
+Photos uploaded with reviews are moderated via Google Cloud Vision API to
+ensure they show actual turf activity
+
+Cancellation Insurance (Premium Feature)
+
+
+Optional ₹20 add-on per booking
+
+
+
+Full refund guaranteed even for non-refundable slots (platform absorbs cost,
+owner paid in full)
+
+Bulk Slot Blocking (Owner)
+
+
+Block multiple dates at once (e.g., block entire IPL season for venue event)
+
+
+
+Block specific time ranges across multiple days
+
+MODULE 10 — DESIGN SYSTEM & UX STANDARDS
+Visual Identity
+
+
+Primary Color: Emerald Green #00A86B — energy, sport, outdoors
+
+
+
+Secondary: Deep Navy #0F172A
+
+
+
+Accent: Amber #F59E0B — for CTAs, highlights
+
+
+
+Background: Off-white #F8FAFC
+
+
+
+Success: #10B981 | Error: #EF4444 | Warning: #F59E0B
+
+
+
+Typography: Poppins (headings) + Inter (body) — Google Fonts
+
+
+
+Border radius: 12px cards, 8px buttons, 50px pills
+
+
+
+Shadows: soft multi-layer shadows (not hard)
+
+Slot Grid Animation System
+
+
+Framer Motion for all slot state transitions
+
+
+
+Slot pill hover: scale(1.05) + shadow lift
+
+
+
+Selected slot: spring animation + color fill
+
+
+
+Booked slot: shake animation attempt + tooltip "Already booked"
+
+
+
+Date change: slide + fade transition on slot grid
+
+
+
+Booking confirmation: Lottie cricket celebration animation
+
+Mobile-First Responsive Design
+
+
+Breakpoints: 375px (mobile) → 768px (tablet) → 1280px (desktop)
+
+
+
+Bottom sheet pattern for filters, booking tray, confirmations on mobile
+
+
+
+Thumb-friendly tap targets (min 44×44px)
+
+
+
+Swipe gestures: swipe left/right on date strip, swipe up on booking tray
+
+Performance Standards
+
+
+Lighthouse score target: 90+ on all metrics
+
+
+
+Image optimization: WebP format, lazy loading, blur placeholder while loading
+
+
+
+Code splitting by route
+
+
+
+Firestore offline persistence enabled for customer app
+
+
+
+Skeleton loading states on all data-fetching components
+
+Accessibility
+
+
+WCAG 2.1 AA compliant
+
+
+
+ARIA labels on all interactive elements
+
+
+
+Keyboard navigation fully supported
+
+
+
+Screen reader friendly
+
+MODULE 11 — FIREBASE ARCHITECTURE
+Firestore Collections
+users/
+
+# All users (customers + owners + admin)
+
+turfs/
+
+# Turf listings
+
+{turfId}/slots/{date}/...
+
+# Slot sub-collection
+
+bookings/
+
+# All bookings (global)
+
+reviews/
+
+# Reviews linked to turfId + bookingId
+
+notifications/{userId}/items/ # Per-user notifications
+coupons/
+
+# Platform coupons
+
+ownerApplications/
+
+# Owner registration queue
+
+announcements/
+
+# Platform-wide announcements
+
+analytics/
+
+# Aggregated analytics snapshots
+
+Firebase Security Rules
+
+
+Customer: read own user doc, read any approved turf, read available slots,
+write own bookings
+
+
+
+Owner: full write on own turfs, read own bookings, no access to other owners'
+data
+
+
+
+Admin: full read/write (via custom claims admin: true)
+
+
+
+Slots: atomic transactions only via Cloud Functions (no direct client writes on
+slot status)
+
+Cloud Functions
+
+
+onBookingCreate: send notifications to owner + customer, generate booking
+PDF
+
+
+
+onPaymentSuccess: confirm slot booking (Razorpay webhook)
+
+
+
+generateDailySlots: cron job — generate next day's slots for all active turfs
+
+
+
+releaseExpiredHolds: cron job every 5 min — release held slots past expiry
+
+
+
+syncToAlgolia: triggers on turf create/update
+
+
+
+onReviewCreate: profanity filter, update turf avg rating
+
+
+
+onOwnerApproval: send approval email/SMS to owner
+
+
+
+sendBookingReminder: scheduled 2 hours before each booking
+
+MODULE 12 — MONETIZATION MODEL
+Option A: Commission Model
+
+
+Platform takes X% (admin-configurable) of each booking value
+
+
+
+Razorpay handles split payment or platform receives full and remits to owner
+minus commission
+
+
+
+Weekly automated payouts to owner bank account
+
+Option B: Subscription Model
+
+
+Owner pays monthly subscription to list unlimited turfs
+
+
+
+Tiers: Starter (1 turf), Growth (3 turfs), Pro (unlimited)
+
+Option C: Hybrid (Recommended)
+
+
+Free plan: 1 turf, platform takes 10% commission
+
+
+
+Pro plan (₹999/month): unlimited turfs, 5% commission, priority listing,
+analytics
+
+Future Revenue Streams
+
+
+
+Premium coupon placement (owner pays for featured discounts in app home
+screen)
+
+
+
+Insurance partnerships (booking insurance)
+
+
+
+Equipment rental marketplace (cricket gear — affiliate commissions)
+
+IMPLEMENTATION NOTES FOR THE AI MODEL
+
+
+Use React 18 + Vite with React Router v6 for routing
+
+
+
+State management: Zustand for global state (auth, city selection, cart/booking
+tray)
+
+
+
+Firebase SDK v9 modular (tree-shakeable imports)
+
+
+
+Use React Query (TanStack Query) for server state, Firestore query caching
+
+
+
+Framer Motion for all animations
+
+
+
+Tailwind CSS for styling with the custom design token system above
+
+
+
+Shadcn/ui for accessible base components (Dialog, Sheet, Dropdown, etc.)
+
+
+
+React Hook Form + Zod for all form validation
+
+
+
+date-fns for date manipulation
+
+
+
+Razorpay React SDK for payment modal
+
+
+
+Google Maps JavaScript API (@react-google-maps/api) for map views and
+location picker
+
+
+
+Lottie React for success animations
+
+Component Architecture
+
+
+Feature-based folder structure: /features/auth, /features/turf,
+/features/booking, /features/owner, /features/admin
+
+
+
+Shared UI components in /components/ui
+
+
+
+Firebase service abstraction in /services/firebase
+
+
+
+Custom hooks for all Firebase operations: useAuth, useTurf, useBooking,
+useSlots, useOwnerDashboard
+
+
+
+Real-time Firestore subscriptions with cleanup in useEffect
+
+Environment Configuration
+
+
+.env.local for Firebase config, Razorpay keys, Google Maps API key, Algolia
+app ID
+
+
+
+Firebase Emulator Suite for local development
+
+
+
+Separate Firebase projects for dev and production
+
+DELIVERABLE CHECKLIST
+
+
+[ ] All 3 role-based dashboards fully functional
+
+
+
+[ ] Complete slot generation and booking engine
+
+
+
+[ ] Razorpay payment integration (test + production mode)
+
+
+
+[ ] Real-time slot updates (concurrent user safety)
+
+
+
+[ ] Google Maps location picker + embed
+
+
+
+[ ] Photo upload to Firebase Storage with ordering
+
+
+
+[ ] Full notification system (in-app + push + SMS)
+
+
+
+[ ] Mobile-responsive across all breakpoints
+
+
+
+[ ] Slot booking animation system (Framer Motion)
+
+
+
+[ ] Review and rating system
+
+
+
+[ ] Coupon and loyalty points system
+
+
+
+[ ] Admin analytics dashboard with charts
+
+
+
+[ ] SEO meta tags and structured data
+
+
+
+[ ] Firestore security rules
+
+
+
+[ ] Cloud Functions for all async operations
+
+
+
+[ ] Firebase security rules reviewed and tested
+
+
+
+[ ] Lighthouse performance ≥ 90
+
+Prompt Version: 1.0 | Platform: TurfBook Pro | Stack: React + Firebase | Target
+Market: India
+
+
