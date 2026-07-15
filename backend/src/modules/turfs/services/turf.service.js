@@ -25,6 +25,7 @@ class TurfService {
       rating: 0,
       totalReviews: 0,
       isVerified: false, // Turfs might need separate admin verification
+      status: 'PENDING', // Required for admin dashboard queries
     });
 
     logger.info(`Turf created: ${newTurf.id} by Owner: ${ownerId}`);

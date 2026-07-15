@@ -74,7 +74,11 @@ class FirestoreRepository {
     let query = this.collection;
 
     for (const condition of conditions) {
-      query = query.where(condition.field, condition.operator, condition.value);
+      if (Array.isArray(condition)) {
+        query = query.where(condition[0], condition[1], condition[2]);
+      } else {
+        query = query.where(condition.field, condition.operator, condition.value);
+      }
     }
 
     if (options.orderBy) {

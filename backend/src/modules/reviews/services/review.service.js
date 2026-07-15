@@ -1,4 +1,4 @@
-const { FirestoreRepository, db } = require('../../../infrastructure/database');
+const { FirestoreRepository, getFirestore } = require('../../../infrastructure/database');
 const { BusinessRuleError, NotFoundError, COLLECTIONS, BOOKING_STATUS } = require('../../../shared');
 const { createModuleLogger } = require('../../../infrastructure/logger');
 
@@ -8,7 +8,7 @@ const reviewRepository = new FirestoreRepository(COLLECTIONS.REVIEWS);
 class ReviewService {
   async addReview(customer, data) {
     // 1. Verify that customer actually completed the booking
-    const bookingRef = db.collection(COLLECTIONS.BOOKINGS).doc(data.bookingId);
+    const bookingRef = getFirestore().collection(COLLECTIONS.BOOKINGS).doc(data.bookingId);
     const bookingDoc = await bookingRef.get();
 
     if (!bookingDoc.exists) throw new NotFoundError('Booking not found');
@@ -31,15 +31,15 @@ class ReviewService {
     }
 
     // 3. Atomically add review and update turf rating
-    return await db.runTransaction(async (transaction) => {
+    return await getFirestore().runTransaction(async (transaction) => {
       // Fetch Turf
-      const turfRef = db.collection(COLLECTIONS.TURFS).doc(data.turfId);
+      const turfRef = getFirestore().collection(COLLECTIONS.TURFS).doc(data.turfId);
       const turfDoc = await transaction.get(turfRef);
       if (!turfDoc.exists) throw new NotFoundError('Turf not found');
       const turf = turfDoc.data();
 
       // Create Review
-      const reviewRef = db.collection(COLLECTIONS.REVIEWS).doc();
+      const reviewRef = getFirestore().collection(COLLECTIONS.REVIEWS).doc();
       const reviewData = {
         id: reviewRef.id,
         turfId: data.turfId,

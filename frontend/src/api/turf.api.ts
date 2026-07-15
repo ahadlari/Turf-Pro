@@ -41,6 +41,21 @@ export interface Turf {
   rejectionReason?: string;
   createdAt: string;
   updatedAt: string;
+  sportTypes?: string[];
+  turfType?: string;
+  groundSize?: string;
+  numberOfPlayers?: string;
+  amenities?: {
+    parking?: boolean;
+    washroom?: boolean;
+    lighting?: boolean;
+    drinkingWater?: boolean;
+    changingRoom?: boolean;
+  };
+  workingDays?: string[];
+  openingTime?: string;
+  closingTime?: string;
+  contactNumber?: string;
 }
 
 export const turfApi = {

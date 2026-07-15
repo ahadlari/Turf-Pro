@@ -24,6 +24,7 @@ const TurfDetails = lazy(() => import('@/pages/public/TurfDetails').then(module 
 const Checkout = lazy(() => import('@/pages/public/Checkout').then(module => ({ default: module.Checkout })));
 
 const MyBookings = lazy(() => import('@/pages/customer/MyBookings').then(module => ({ default: module.MyBookings })));
+const BookingSuccess = lazy(() => import('@/pages/customer/BookingSuccess').then(module => ({ default: module.BookingSuccess })));
 const MyFavorites = lazy(() => import('@/pages/customer/MyFavorites').then(module => ({ default: module.MyFavorites })));
 const ManageBookings = lazy(() => import('@/pages/owner/ManageBookings').then(module => ({ default: module.ManageBookings })));
 const ManagePromotions = lazy(() => import('@/pages/owner/ManagePromotions').then(module => ({ default: module.ManagePromotions })));
@@ -65,6 +66,7 @@ function App() {
             <Route element={<ProtectedRoute allowedRoles={['customer']} />}>
               <Route path="/customer/profile" element={<CustomerProfile />} />
               <Route path="/customer/bookings" element={<MyBookings />} />
+              <Route path="/booking-success" element={<BookingSuccess />} />
               <Route path="/customer/wallet" element={<Wallet />} />
               <Route path="/customer/favorites" element={<MyFavorites />} />
             </Route>

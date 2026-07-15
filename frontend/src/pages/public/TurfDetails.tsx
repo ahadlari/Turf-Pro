@@ -91,12 +91,16 @@ export const TurfDetails = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/40 to-transparent"></div>
         <div className="absolute bottom-0 left-0 w-full p-6 lg:px-12 max-w-7xl mx-auto animate-slide-up">
           <div className="flex flex-wrap items-center gap-3 mb-3">
-            {turf.isVerified && (
+            {turf.isVerified ? (
               <span className="bg-success text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm flex items-center">
                 <svg className="w-3.5 h-3.5 mr-1" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
                 Verified Partner
+              </span>
+            ) : (
+              <span className="bg-yellow-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm flex items-center">
+                Pending Verification
               </span>
             )}
             <span className="bg-white/20 backdrop-blur-md text-white text-sm font-semibold px-3 py-1.5 rounded-full border border-white/20 flex items-center">
@@ -192,11 +196,60 @@ export const TurfDetails = () => {
                     </p>
                   </div>
 
+                  {/* Turf Specs */}
+                  <div className="card p-6 md:p-8">
+                    <h2 className="text-xl font-bold text-navy-900 mb-6">Turf Specifications</h2>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                      {turf.sportTypes && turf.sportTypes.length > 0 && (
+                        <div>
+                          <p className="text-sm text-navy-500 font-semibold mb-1">Sports</p>
+                          <p className="font-medium text-navy-900">{turf.sportTypes.join(', ')}</p>
+                        </div>
+                      )}
+                      {turf.turfType && (
+                        <div>
+                          <p className="text-sm text-navy-500 font-semibold mb-1">Surface Type</p>
+                          <p className="font-medium text-navy-900">{turf.turfType}</p>
+                        </div>
+                      )}
+                      {turf.groundSize && (
+                        <div>
+                          <p className="text-sm text-navy-500 font-semibold mb-1">Ground Size</p>
+                          <p className="font-medium text-navy-900">{turf.groundSize}</p>
+                        </div>
+                      )}
+                      {turf.numberOfPlayers && (
+                        <div>
+                          <p className="text-sm text-navy-500 font-semibold mb-1">Format</p>
+                          <p className="font-medium text-navy-900">{turf.numberOfPlayers}</p>
+                        </div>
+                      )}
+                      {turf.workingDays && turf.workingDays.length > 0 && (
+                        <div>
+                          <p className="text-sm text-navy-500 font-semibold mb-1">Working Days</p>
+                          <p className="font-medium text-navy-900">{turf.workingDays.join(', ')}</p>
+                        </div>
+                      )}
+                      {(turf.openingTime || turf.closingTime) && (
+                        <div>
+                          <p className="text-sm text-navy-500 font-semibold mb-1">Timing</p>
+                          <p className="font-medium text-navy-900">{turf.openingTime || 'N/A'} - {turf.closingTime || 'N/A'}</p>
+                        </div>
+                      )}
+                      {turf.contactNumber && (
+                        <div>
+                          <p className="text-sm text-navy-500 font-semibold mb-1">Contact</p>
+                          <p className="font-medium text-navy-900">{turf.contactNumber}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
                   {/* Facilities */}
                   <div className="card p-6 md:p-8">
                     <h2 className="text-xl font-bold text-navy-900 mb-6">Facilities Available</h2>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                      {turf.facilities.map((facility: any) => (
+                      {turf.facilities && turf.facilities.map((facility: any) => (
                         <div key={facility.id} className="flex items-center text-navy-700 bg-white p-4 rounded-xl border border-navy-100 shadow-sm hover:border-primary-200 hover:shadow-md transition-all duration-200">
                           <div className="w-10 h-10 bg-primary-50 text-primary-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
                             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -206,6 +259,24 @@ export const TurfDetails = () => {
                           <span className="font-semibold text-sm">{facility.name}</span>
                         </div>
                       ))}
+                      
+                      {/* Render amenities boolean fields */}
+                      {turf.amenities && Object.entries(turf.amenities).map(([key, value]) => {
+                        if (value) {
+                          const formattedName = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+                          return (
+                            <div key={key} className="flex items-center text-navy-700 bg-white p-4 rounded-xl border border-navy-100 shadow-sm hover:border-primary-200 hover:shadow-md transition-all duration-200">
+                              <div className="w-10 h-10 bg-primary-50 text-primary-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                </svg>
+                              </div>
+                              <span className="font-semibold text-sm">{formattedName}</span>
+                            </div>
+                          );
+                        }
+                        return null;
+                      })}
                     </div>
                   </div>
 

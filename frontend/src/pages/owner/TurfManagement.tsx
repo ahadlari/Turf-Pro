@@ -4,19 +4,45 @@ import { turfApi, Turf } from '@/api/turf.api';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import { formatCurrency } from '@/utils/helpers';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { storage } from '@/config/firebase';
+
+const CITIES = [
+  { id: 'city_lucknow_01', name: 'Lucknow' },
+  { id: 'city_barabanki_02', name: 'Barabanki' }
+];
 
 export const TurfManagement = () => {
   const queryClient = useQueryClient();
   const [isCreating, setIsCreating] = useState(false);
+  const [editTurfId, setEditTurfId] = useState<string | null>(null);
+  const [selectedImages, setSelectedImages] = useState<FileList | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
   
-  // Basic form state for MVP Turf Creation
-  const [formData, setFormData] = useState({
+  const initialFormState = {
     name: '',
     description: '',
     basePricePerHour: 1000,
     address: '',
-    cityId: 'city_delhi_01',
-  });
+    cityId: 'city_lucknow_01',
+    sportTypes: 'Football, Cricket',
+    turfType: 'Artificial Grass',
+    groundSize: '60x40 ft',
+    numberOfPlayers: '5v5',
+    parking: false,
+    washroom: false,
+    lighting: false,
+    drinkingWater: false,
+    changingRoom: false,
+    workingDays: 'Monday - Sunday',
+    openingTime: '06:00',
+    closingTime: '23:00',
+    contactNumber: '',
+    lat: '26.8467',
+    lng: '80.9462',
+  };
+
+  const [formData, setFormData] = useState(initialFormState);
 
   const { data: response, isLoading } = useQuery({
     queryKey: ['ownerTurfs'],
@@ -25,35 +51,174 @@ export const TurfManagement = () => {
 
   const turfs = response?.data || [];
 
+  const handleEditClick = (turf: Turf) => {
+    setEditTurfId(turf.id);
+    setFormData({
+      name: turf.name,
+      description: turf.description,
+      basePricePerHour: turf.basePricePerHour,
+      address: turf.location.address,
+      cityId: turf.location.cityId,
+      sportTypes: turf.sportTypes?.join(', ') || 'Football',
+      turfType: turf.turfType || 'Artificial Grass',
+      groundSize: turf.groundSize || '',
+      numberOfPlayers: turf.numberOfPlayers || '',
+      parking: turf.amenities?.parking || false,
+      washroom: turf.amenities?.washroom || false,
+      lighting: turf.amenities?.lighting || false,
+      drinkingWater: turf.amenities?.drinkingWater || false,
+      changingRoom: turf.amenities?.changingRoom || false,
+      workingDays: turf.workingDays?.join(', ') || 'Monday - Sunday',
+      openingTime: turf.openingTime || '06:00',
+      closingTime: turf.closingTime || '23:00',
+      contactNumber: turf.contactNumber || '',
+      lat: turf.location.coordinates.lat.toString(),
+      lng: turf.location.coordinates.lng.toString(),
+    });
+    setIsCreating(true);
+    window.scrollTo(0, 0);
+  };
+
+  const uploadImagesToFirebase = async (turfId: string): Promise<{ url: string, isPrimary: boolean }[]> => {
+    if (!selectedImages || selectedImages.length === 0) return [];
+    
+    const uploadPromises = Array.from(selectedImages).map(async (file, index) => {
+      const extension = file.name.split('.').pop();
+      const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${extension}`;
+      const storageRef = ref(storage, `turfs/${turfId}/images/${fileName}`);
+      
+      // Add a 15-second timeout for each upload to prevent hanging
+      const uploadTask = uploadBytes(storageRef, file).then(async (snapshot) => {
+        const url = await getDownloadURL(snapshot.ref);
+        return { url, isPrimary: index === 0 };
+      });
+
+      const timeout = new Promise<never>((_, reject) => {
+        setTimeout(() => reject(new Error('Image upload timed out. This might be due to Firebase CORS settings or network issues.')), 15000);
+      });
+
+      return Promise.race([uploadTask, timeout]);
+    });
+    
+    return Promise.all(uploadPromises);
+  };
+
   const createMutation = useMutation({
     mutationFn: (data: Partial<Turf>) => turfApi.createTurf(data),
-    onSuccess: () => {
+    onSuccess: async (res) => {
+      let uploadSuccessful = true;
+      if (selectedImages && selectedImages.length > 0) {
+        setIsUploading(true);
+        try {
+          const uploadedImages = await uploadImagesToFirebase(res.data.id);
+          await turfApi.updateTurf(res.data.id, { images: uploadedImages });
+        } catch (error: any) {
+          console.error("Image upload error:", error);
+          toast.error(error.message || 'Turf created, but failed to upload some images.');
+          uploadSuccessful = false;
+        } finally {
+          setIsUploading(false);
+        }
+      }
+      
       queryClient.invalidateQueries({ queryKey: ['ownerTurfs'] });
-      toast.success('Turf created successfully!');
+      if (uploadSuccessful) {
+        toast.success('Turf created successfully and pending verification!');
+      }
       setIsCreating(false);
-      // Reset form
-      setFormData({ name: '', description: '', basePricePerHour: 1000, address: '', cityId: 'city_delhi_01' });
+      setFormData(initialFormState);
+      setSelectedImages(null);
     },
     onError: (error: any) => {
       toast.error(error?.message || 'Failed to create turf');
     }
   });
 
+  const updateMutation = useMutation({
+    mutationFn: (data: { id: string, payload: Partial<Turf> }) => turfApi.updateTurf(data.id, data.payload),
+    onSuccess: async (res, variables) => {
+      let uploadSuccessful = true;
+      if (selectedImages && selectedImages.length > 0) {
+        setIsUploading(true);
+        try {
+          const uploadedImages = await uploadImagesToFirebase(variables.id);
+          await turfApi.updateTurf(variables.id, { images: uploadedImages });
+        } catch (error: any) {
+          console.error("Image upload error:", error);
+          toast.error(error.message || 'Turf updated, but failed to upload some new images.');
+          uploadSuccessful = false;
+        } finally {
+          setIsUploading(false);
+        }
+      }
+      
+      queryClient.invalidateQueries({ queryKey: ['ownerTurfs'] });
+      if (uploadSuccessful) {
+        toast.success('Turf updated successfully!');
+      }
+      setIsCreating(false);
+      setEditTurfId(null);
+      setFormData(initialFormState);
+      setSelectedImages(null);
+    },
+    onError: (error: any) => {
+      toast.error(error?.message || 'Failed to update turf');
+    }
+  });
+
   const handleCreateSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    createMutation.mutate({
+    
+    // Validate image selection on create
+    if (!editTurfId && (!selectedImages || selectedImages.length === 0)) {
+        toast.error('Please select at least one image for your turf.');
+        return;
+    }
+
+    const payload: Partial<Turf> = {
       name: formData.name,
       description: formData.description,
       basePricePerHour: Number(formData.basePricePerHour),
       location: {
         address: formData.address,
         cityId: formData.cityId,
-        coordinates: { lat: 28.6139, lng: 77.2090 } // Hardcoded for MVP
+        coordinates: { lat: Number(formData.lat), lng: Number(formData.lng) }
       },
-      facilities: [{ id: 'f1', name: 'Floodlights' }, { id: 'f2', name: 'Washroom' }], // Defaults for MVP
-      images: [{ url: 'https://images.unsplash.com/photo-1518605368461-1ee7e53f0959?auto=format&fit=crop&q=80&w=800', isPrimary: true }],
+      facilities: [{ id: 'f1', name: 'General' }], // Compatibility
+      sportTypes: formData.sportTypes.split(',').map(s => s.trim()).filter(Boolean),
+      turfType: formData.turfType,
+      groundSize: formData.groundSize,
+      numberOfPlayers: formData.numberOfPlayers,
+      amenities: {
+        parking: formData.parking,
+        washroom: formData.washroom,
+        lighting: formData.lighting,
+        drinkingWater: formData.drinkingWater,
+        changingRoom: formData.changingRoom,
+      },
+      workingDays: formData.workingDays.split(',').map(s => s.trim()).filter(Boolean),
+      openingTime: formData.openingTime,
+      closingTime: formData.closingTime,
+      contactNumber: formData.contactNumber,
       isActive: true,
-    });
+    };
+
+    if (!editTurfId) {
+       payload.images = [{ url: 'https://placehold.co/800x600/e2e8f0/64748b?text=Uploading...', isPrimary: true }];
+    }
+
+    if (editTurfId) {
+      updateMutation.mutate({ id: editTurfId, payload });
+    } else {
+      createMutation.mutate(payload);
+    }
+  };
+
+  const handleCancel = () => {
+    setIsCreating(false);
+    setEditTurfId(null);
+    setFormData(initialFormState);
+    setSelectedImages(null);
   };
 
   if (isLoading) {
@@ -67,10 +232,6 @@ export const TurfManagement = () => {
               <div className="p-5 space-y-4">
                 <div className="h-5 w-3/4 bg-navy-100 rounded" />
                 <div className="h-4 w-1/2 bg-navy-100 rounded" />
-                <div className="grid grid-cols-2 gap-4 mt-4">
-                  <div className="h-10 w-full bg-navy-100 rounded" />
-                  <div className="h-10 w-full bg-navy-100 rounded" />
-                </div>
               </div>
             </div>
           ))}
@@ -78,6 +239,8 @@ export const TurfManagement = () => {
       </div>
     );
   }
+
+  const isSaving = createMutation.isPending || updateMutation.isPending || isUploading;
 
   return (
     <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 animate-fade-in">
@@ -112,10 +275,10 @@ export const TurfManagement = () => {
               <svg className="w-5 h-5 mr-2 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
               </svg>
-              Create New Turf Profile
+              {editTurfId ? 'Edit Turf Profile' : 'Create New Turf Profile'}
             </h3>
             <button 
-              onClick={() => setIsCreating(false)}
+              onClick={handleCancel}
               className="text-primary-400 hover:text-primary-600 transition-colors p-1"
               aria-label="Close form"
             >
@@ -128,117 +291,100 @@ export const TurfManagement = () => {
           <form onSubmit={handleCreateSubmit} className="p-6 md:p-8">
             <div className="grid grid-cols-1 gap-y-6 gap-x-8 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label htmlFor="name" className="block text-sm font-semibold text-navy-700 mb-2">Turf Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="input-field"
-                  placeholder="e.g. KickOff Arena 5v5"
-                />
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Turf Name</label>
+                <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="input-field" placeholder="e.g. KickOff Arena 5v5" />
               </div>
               
               <div className="sm:col-span-2">
-                <label htmlFor="description" className="block text-sm font-semibold text-navy-700 mb-2">Description</label>
-                <textarea
-                  id="description"
-                  required
-                  rows={3}
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="input-field"
-                  placeholder="Describe your turf's surface, dimensions, and vibe."
-                />
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Description</label>
+                <textarea required rows={3} value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} className="input-field" placeholder="Describe your turf's surface, dimensions, and vibe." />
               </div>
               
               <div className="sm:col-span-1">
-                <label htmlFor="basePricePerHour" className="block text-sm font-semibold text-navy-700 mb-2">Base Price / Hour (₹)</label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <span className="text-navy-500 font-medium">₹</span>
-                  </div>
-                  <input
-                    type="number"
-                    id="basePricePerHour"
-                    required
-                    min="100"
-                    value={formData.basePricePerHour}
-                    onChange={(e) => setFormData({ ...formData, basePricePerHour: Number(e.target.value) })}
-                    className="input-field pl-8"
-                  />
-                </div>
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Base Price / Hour (₹)</label>
+                <input type="number" required min="100" value={formData.basePricePerHour} onChange={(e) => setFormData({ ...formData, basePricePerHour: Number(e.target.value) })} className="input-field" />
               </div>
               
               <div className="sm:col-span-1">
-                <label htmlFor="cityId" className="block text-sm font-semibold text-navy-700 mb-2">City</label>
-                <select
-                  id="cityId"
-                  value={formData.cityId}
-                  onChange={(e) => setFormData({ ...formData, cityId: e.target.value })}
-                  className="input-field"
-                >
-                  <option value="city_delhi_01">Delhi NCR</option>
-                  <option value="city_mumbai_02">Mumbai</option>
-                  <option value="city_blr_03">Bangalore</option>
+                <label className="block text-sm font-semibold text-navy-700 mb-2">City</label>
+                <select value={formData.cityId} onChange={(e) => setFormData({ ...formData, cityId: e.target.value })} className="input-field">
+                  {CITIES.map(city => <option key={city.id} value={city.id}>{city.name}</option>)}
                 </select>
               </div>
               
               <div className="sm:col-span-2">
-                <label htmlFor="address" className="block text-sm font-semibold text-navy-700 mb-2">Full Address</label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 pt-3 pointer-events-none">
-                    <svg className="w-5 h-5 text-navy-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <input
-                    type="text"
-                    id="address"
-                    required
-                    value={formData.address}
-                    onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="input-field pl-10"
-                    placeholder="Complete street address"
-                  />
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Full Address</label>
+                <input type="text" required value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} className="input-field" placeholder="Complete street address" />
+              </div>
+
+              {/* Coordinates */}
+              <div className="sm:col-span-1">
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Latitude</label>
+                <input type="text" required value={formData.lat} onChange={(e) => setFormData({ ...formData, lat: e.target.value })} className="input-field" placeholder="26.8467" />
+              </div>
+              <div className="sm:col-span-1">
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Longitude</label>
+                <input type="text" required value={formData.lng} onChange={(e) => setFormData({ ...formData, lng: e.target.value })} className="input-field" placeholder="80.9462" />
+              </div>
+
+              {/* Sports & Turf Info */}
+              <div className="sm:col-span-1">
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Sport Types (comma separated)</label>
+                <input type="text" value={formData.sportTypes} onChange={(e) => setFormData({ ...formData, sportTypes: e.target.value })} className="input-field" placeholder="Football, Cricket" />
+              </div>
+              <div className="sm:col-span-1">
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Turf Type</label>
+                <input type="text" value={formData.turfType} onChange={(e) => setFormData({ ...formData, turfType: e.target.value })} className="input-field" placeholder="Artificial Grass" />
+              </div>
+              <div className="sm:col-span-1">
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Ground Size</label>
+                <input type="text" value={formData.groundSize} onChange={(e) => setFormData({ ...formData, groundSize: e.target.value })} className="input-field" placeholder="60x40 ft" />
+              </div>
+              <div className="sm:col-span-1">
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Number of Players</label>
+                <input type="text" value={formData.numberOfPlayers} onChange={(e) => setFormData({ ...formData, numberOfPlayers: e.target.value })} className="input-field" placeholder="5v5" />
+              </div>
+
+              {/* Times & Contact */}
+              <div className="sm:col-span-1">
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Working Days</label>
+                <input type="text" value={formData.workingDays} onChange={(e) => setFormData({ ...formData, workingDays: e.target.value })} className="input-field" placeholder="Monday - Sunday" />
+              </div>
+              <div className="sm:col-span-1">
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Contact Number</label>
+                <input type="text" required value={formData.contactNumber} onChange={(e) => setFormData({ ...formData, contactNumber: e.target.value })} className="input-field" placeholder="+91 9999999999" />
+              </div>
+              <div className="sm:col-span-1">
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Opening Time</label>
+                <input type="time" required value={formData.openingTime} onChange={(e) => setFormData({ ...formData, openingTime: e.target.value })} className="input-field" />
+              </div>
+              <div className="sm:col-span-1">
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Closing Time</label>
+                <input type="time" required value={formData.closingTime} onChange={(e) => setFormData({ ...formData, closingTime: e.target.value })} className="input-field" />
+              </div>
+
+              {/* Amenities */}
+              <div className="sm:col-span-2">
+                <label className="block text-sm font-semibold text-navy-700 mb-3">Amenities</label>
+                <div className="flex flex-wrap gap-4">
+                  <label className="flex items-center space-x-2"><input type="checkbox" checked={formData.parking} onChange={e => setFormData({...formData, parking: e.target.checked})} className="form-checkbox text-primary-600 rounded" /><span>Parking</span></label>
+                  <label className="flex items-center space-x-2"><input type="checkbox" checked={formData.washroom} onChange={e => setFormData({...formData, washroom: e.target.checked})} className="form-checkbox text-primary-600 rounded" /><span>Washroom</span></label>
+                  <label className="flex items-center space-x-2"><input type="checkbox" checked={formData.lighting} onChange={e => setFormData({...formData, lighting: e.target.checked})} className="form-checkbox text-primary-600 rounded" /><span>Lighting</span></label>
+                  <label className="flex items-center space-x-2"><input type="checkbox" checked={formData.drinkingWater} onChange={e => setFormData({...formData, drinkingWater: e.target.checked})} className="form-checkbox text-primary-600 rounded" /><span>Drinking Water</span></label>
+                  <label className="flex items-center space-x-2"><input type="checkbox" checked={formData.changingRoom} onChange={e => setFormData({...formData, changingRoom: e.target.checked})} className="form-checkbox text-primary-600 rounded" /><span>Changing Room</span></label>
                 </div>
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-sm font-semibold text-navy-700 mb-2">Images {editTurfId ? '(Select to replace existing)' : '(Required)'}</label>
+                <input type="file" multiple accept="image/*" onChange={e => setSelectedImages(e.target.files)} className="input-field py-2" />
               </div>
             </div>
             
-            <div className="mt-8 bg-blue-50 border border-blue-100 rounded-xl p-4 flex items-start">
-              <svg className="w-5 h-5 text-blue-500 mr-3 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <p className="text-sm text-blue-800 leading-relaxed">
-                By creating this turf, you agree to our platform terms. Additional details like slots, exact coordinates, and multiple photos can be configured later.
-              </p>
-            </div>
-            
             <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 mt-8">
-              <button 
-                type="button" 
-                onClick={() => setIsCreating(false)}
-                className="btn btn-secondary w-full sm:w-auto px-6"
-                disabled={createMutation.isPending}
-              >
-                Cancel
-              </button>
-              <button 
-                type="submit" 
-                className="btn btn-primary w-full sm:w-auto px-8 flex items-center justify-center"
-                disabled={createMutation.isPending}
-              >
-                {createMutation.isPending ? (
-                  <>
-                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    Creating...
-                  </>
-                ) : 'Create Turf Profile'}
+              <button type="button" onClick={handleCancel} className="btn btn-secondary w-full sm:w-auto px-6" disabled={isSaving}>Cancel</button>
+              <button type="submit" className="btn btn-primary w-full sm:w-auto px-8 flex items-center justify-center" disabled={isSaving}>
+                {isSaving ? 'Saving...' : (editTurfId ? 'Update Turf' : 'Create Turf Profile')}
               </button>
             </div>
           </form>
@@ -251,7 +397,7 @@ export const TurfManagement = () => {
           <div key={turf.id} className="card flex flex-col h-full overflow-hidden hover:shadow-card-hover transition-all duration-300 border border-navy-100 group">
             <div className="h-48 bg-navy-900 w-full relative overflow-hidden">
               <img 
-                src={turf.images[0]?.url || 'https://images.unsplash.com/photo-1518605368461-1ee7e53f0959?auto=format&fit=crop&q=80&w=800'} 
+                src={turf.images && turf.images.length > 0 ? turf.images[0].url : 'https://placehold.co/800x600/e2e8f0/64748b?text=No+Image'} 
                 alt={turf.name}
                 className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-500" 
               />
@@ -259,17 +405,11 @@ export const TurfManagement = () => {
               
               {!turf.isVerified && (
                 <div className="absolute top-3 right-3 bg-yellow-400/90 backdrop-blur-md text-yellow-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm flex items-center">
-                  <svg className="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
                   Pending Verification
                 </div>
               )}
               {turf.isVerified && (
                 <div className="absolute top-3 right-3 bg-success/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm flex items-center">
-                  <svg className="w-3.5 h-3.5 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
                   Verified
                 </div>
               )}
@@ -277,13 +417,7 @@ export const TurfManagement = () => {
             
             <div className="p-5 flex flex-col flex-grow bg-white">
               <h3 className="text-lg font-bold text-navy-900 mb-1 group-hover:text-primary-600 transition-colors">{turf.name}</h3>
-              <p className="text-sm text-navy-500 mb-4 flex items-start line-clamp-2 min-h-[40px]">
-                <svg className="w-4 h-4 mr-1.5 text-navy-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                {turf.location.address}
-              </p>
+              <p className="text-sm text-navy-500 mb-4 flex items-start line-clamp-2 min-h-[40px]">{turf.location.address}</p>
               
               <div className="bg-navy-50 rounded-xl p-3 grid grid-cols-2 gap-4 mb-5 border border-navy-100">
                 <div>
@@ -305,10 +439,7 @@ export const TurfManagement = () => {
                 <Link to={`/turfs/${turf.id}`} className="btn btn-secondary flex-1 text-sm justify-center bg-navy-50 border-navy-200 text-navy-700 hover:bg-navy-100 hover:text-navy-900">
                   Preview
                 </Link>
-                <button className="btn btn-outline flex-1 text-sm justify-center border-primary-200 text-primary-700 hover:bg-primary-50">
-                  <svg className="w-4 h-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                  </svg>
+                <button onClick={() => handleEditClick(turf)} className="btn btn-outline flex-1 text-sm justify-center border-primary-200 text-primary-700 hover:bg-primary-50">
                   Edit
                 </button>
               </div>
@@ -318,17 +449,8 @@ export const TurfManagement = () => {
 
         {turfs.length === 0 && !isCreating && (
           <div className="col-span-full text-center py-24 bg-white rounded-2xl border border-dashed border-navy-300 shadow-sm animate-fade-in">
-            <div className="w-20 h-20 mx-auto bg-primary-50 text-primary-500 rounded-full flex items-center justify-center mb-6">
-              <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-              </svg>
-            </div>
             <h3 className="text-xl font-bold text-navy-900 mb-2">No turfs listed yet</h3>
-            <p className="text-navy-500 max-w-sm mx-auto mb-8">Get started by creating your first turf profile. It only takes a minute!</p>
-            <button onClick={() => setIsCreating(true)} className="btn btn-primary px-8 py-3 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center mx-auto">
-              <svg className="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-              </svg>
+            <button onClick={() => setIsCreating(true)} className="btn btn-primary px-8 py-3 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center mx-auto mt-4">
               Add Your First Turf
             </button>
           </div>

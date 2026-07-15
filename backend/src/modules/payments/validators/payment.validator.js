@@ -10,7 +10,13 @@ const verifyPaymentSchema = z.object({
   razorpay_signature: z.string(),
 });
 
+const confirmFreeSchema = z.object({
+  bookingId: z.string().min(1, 'Booking ID is required'),
+  promoCode: z.string().min(1, 'Promo code is required'),
+});
+
 module.exports = {
   createOrderSchema,
   verifyPaymentSchema,
+  confirmFreeSchema,
 };

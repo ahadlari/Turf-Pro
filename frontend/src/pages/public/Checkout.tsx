@@ -45,6 +45,17 @@ export const Checkout = () => {
     try {
       setIsProcessing(true);
       
+      // Free Booking Bypass (100% Discount)
+      if (finalAmount <= 0 && appliedPromo) {
+        await paymentApi.confirmFreeBooking({
+          bookingId: booking.id,
+          promoCode: appliedPromo.code,
+        });
+        toast.success('Free booking confirmed successfully!');
+        navigate('/booking-success', { state: { booking: { ...booking, status: 'CONFIRMED' } } });
+        return;
+      }
+
       // 1. Create Order on backend
       const orderRes = await paymentApi.createOrder(booking.id);
       const order = orderRes.data;
@@ -67,7 +78,7 @@ export const Checkout = () => {
             });
             
             toast.success('Payment successful! Booking confirmed.');
-            navigate('/customer/bookings');
+            navigate('/booking-success', { state: { booking: { ...booking, status: 'CONFIRMED' } } });
           } catch (error: any) {
             toast.error(error.message || 'Payment verification failed.');
           }

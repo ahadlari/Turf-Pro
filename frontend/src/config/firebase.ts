@@ -25,8 +25,11 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
+import { getStorage } from 'firebase/storage';
+
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+export const storage = getStorage(app);
 
 if (import.meta.env.DEV) {
   // Bypasses reCAPTCHA in development so you don't get 'message port closed' or 400 Bad Request 

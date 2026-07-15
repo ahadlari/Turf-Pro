@@ -1,4 +1,4 @@
-const { FirestoreRepository, db } = require('../../../infrastructure/database');
+const { FirestoreRepository, getFirestore } = require('../../../infrastructure/database');
 const { NotFoundError, BusinessRuleError, AuthorizationError, COLLECTIONS, BOOKING_STATUS, SLOT_STATUS } = require('../../../shared');
 const { createModuleLogger } = require('../../../infrastructure/logger');
 
@@ -10,9 +10,9 @@ class BookingService {
   // Initiates a booking. It holds the slot and creates a PENDING booking.
   // In Phase 7 (Payment), this PENDING booking will be confirmed.
   async createBooking(customerId, { slotId }) {
-    return await db.runTransaction(async (transaction) => {
+    return await getFirestore().runTransaction(async (transaction) => {
       // 1. Fetch slot
-      const slotRef = db.collection(COLLECTIONS.SLOTS).doc(slotId);
+      const slotRef = getFirestore().collection(COLLECTIONS.SLOTS).doc(slotId);
       const slotDoc = await transaction.get(slotRef);
       
       if (!slotDoc.exists) throw new NotFoundError('Slot not found');
@@ -23,21 +23,21 @@ class BookingService {
       }
 
       // 2. Fetch turf for denormalizing data
-      const turfRef = db.collection(COLLECTIONS.TURFS).doc(slot.turfId);
+      const turfRef = getFirestore().collection(COLLECTIONS.TURFS).doc(slot.turfId);
       const turfDoc = await transaction.get(turfRef);
       if (!turfDoc.exists) throw new NotFoundError('Turf not found');
       const turf = turfDoc.data();
 
       // 3. Hold the slot
       transaction.update(slotRef, {
-        status: SLOT_STATUS.HELD,
+        status: SLOT_STATUS.HOLD,
         heldBy: customerId,
         heldAt: new Date(),
         updatedAt: new Date(),
       });
 
       // 4. Create PENDING booking
-      const bookingRef = db.collection(COLLECTIONS.BOOKINGS).doc();
+      const bookingRef = getFirestore().collection(COLLECTIONS.BOOKINGS).doc();
       const bookingData = {
         id: bookingRef.id,
         customerId,
@@ -80,8 +80,8 @@ class BookingService {
 
   // Customer or Owner cancels a booking
   async cancelBooking(userId, userRole, bookingId, reason) {
-    return await db.runTransaction(async (transaction) => {
-      const bookingRef = db.collection(COLLECTIONS.BOOKINGS).doc(bookingId);
+    return await getFirestore().runTransaction(async (transaction) => {
+      const bookingRef = getFirestore().collection(COLLECTIONS.BOOKINGS).doc(bookingId);
       const bookingDoc = await transaction.get(bookingRef);
       
       if (!bookingDoc.exists) throw new NotFoundError('Booking not found');
@@ -108,7 +108,7 @@ class BookingService {
       });
 
       // 2. Free up the slot
-      const slotRef = db.collection(COLLECTIONS.SLOTS).doc(booking.slotId);
+      const slotRef = getFirestore().collection(COLLECTIONS.SLOTS).doc(booking.slotId);
       transaction.update(slotRef, {
         status: SLOT_STATUS.AVAILABLE,
         heldBy: null,

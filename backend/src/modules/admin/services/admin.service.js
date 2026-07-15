@@ -1,4 +1,4 @@
-const { FirestoreRepository, db } = require('../../../infrastructure/database');
+const { FirestoreRepository, getFirestore } = require('../../../infrastructure/database');
 const { COLLECTIONS, NotFoundError, BusinessRuleError, BOOKING_STATUS } = require('../../../shared');
 const { createModuleLogger } = require('../../../infrastructure/logger');
 
@@ -8,15 +8,16 @@ class AdminService {
   async getGlobalAnalytics() {
     // Note: In Firestore, count() queries are efficient. 
     // We will use standard collection counting for analytics.
+    const db = getFirestore();
     
-    const usersCountSnap = await db.collection(COLLECTIONS.USERS).count().get();
-    const turfsCountSnap = await db.collection(COLLECTIONS.TURFS).count().get();
-    const bookingsCountSnap = await db.collection(COLLECTIONS.BOOKINGS).count().get();
+    const usersCountSnap = await getFirestore().collection(COLLECTIONS.USERS).count().get();
+    const turfsCountSnap = await getFirestore().collection(COLLECTIONS.TURFS).count().get();
+    const bookingsCountSnap = await getFirestore().collection(COLLECTIONS.BOOKINGS).count().get();
 
     // To get total revenue, we have to fetch all completed/confirmed bookings or aggregate.
     // For MVP, if there are many bookings this is slow, but acceptable for a small app.
     // In production, you'd use a Cloud Function to keep a running total.
-    const bookingsQuery = await db.collection(COLLECTIONS.BOOKINGS)
+    const bookingsQuery = await getFirestore().collection(COLLECTIONS.BOOKINGS)
       .where('status', 'in', [BOOKING_STATUS.CONFIRMED, BOOKING_STATUS.COMPLETED])
       .get();
       
@@ -25,7 +26,7 @@ class AdminService {
       totalRevenue += doc.data().amount || 0;
     });
 
-    const recentBookings = await db.collection(COLLECTIONS.BOOKINGS)
+    const recentBookings = await getFirestore().collection(COLLECTIONS.BOOKINGS)
       .orderBy('createdAt', 'desc')
       .limit(5)
       .get()
@@ -41,15 +42,20 @@ class AdminService {
   }
 
   async getPendingTurfs() {
-    const snap = await db.collection(COLLECTIONS.TURFS)
+    const db = getFirestore();
+    const snap = await getFirestore().collection(COLLECTIONS.TURFS)
       .where('status', '==', 'PENDING')
       .get();
-    return snap.docs.map(doc => doc.data());
+    return snap.docs.map(doc => {
+      const data = doc.data();
+      return { id: doc.id, ...data }; // ensure ID is included!
+    });
   }
 
   async verifyTurf(turfId, status, rejectionReason) {
-    return await db.runTransaction(async (transaction) => {
-      const turfRef = db.collection(COLLECTIONS.TURFS).doc(turfId);
+    const db = getFirestore();
+    return await getFirestore().runTransaction(async (transaction) => {
+      const turfRef = getFirestore().collection(COLLECTIONS.TURFS).doc(turfId);
       const turfDoc = await transaction.get(turfRef);
 
       if (!turfDoc.exists) throw new NotFoundError('Turf not found');
@@ -58,8 +64,7 @@ class AdminService {
         status,
         isVerified: status === 'APPROVED',
         rejectionReason: status === 'REJECTED' ? rejectionReason : null,
-        updatedAt: new Date(),
-      };
+        updatedAt: new Date()};
 
       transaction.update(turfRef, updateData);
       

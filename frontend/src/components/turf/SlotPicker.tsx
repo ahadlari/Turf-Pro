@@ -15,7 +15,14 @@ export const SlotPicker = ({ turfId }: SlotPickerProps) => {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   
-  const today = new Date().toISOString().split('T')[0];
+  const getLocalDateString = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
+  const today = getLocalDateString(new Date());
   const [selectedDate, setSelectedDate] = useState(today);
   const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
 
@@ -31,7 +38,7 @@ export const SlotPicker = ({ turfId }: SlotPickerProps) => {
   const next7Days = Array.from({ length: 7 }).map((_, i) => {
     const d = new Date();
     d.setDate(d.getDate() + i);
-    return d.toISOString().split('T')[0];
+    return getLocalDateString(d);
   });
 
   const bookingMutation = useMutation({
@@ -56,6 +63,16 @@ export const SlotPicker = ({ turfId }: SlotPickerProps) => {
     bookingMutation.mutate(selectedSlot.id);
   };
 
+  // Filter and process slots to hide past slots entirely
+  const visibleSlots = slots.filter(slot => {
+    if (selectedDate !== today) return true; // Show all for future dates
+    const now = new Date();
+    const [hours, minutes] = slot.startTime.split(':').map(Number);
+    const slotTime = new Date();
+    slotTime.setHours(hours, minutes, 0, 0);
+    return slotTime >= now; // Only keep slots that are in the future
+  });
+
   return (
     <div className="card p-6">
       <h3 className="text-xl font-bold text-navy-900 mb-4">Book a Slot</h3>
@@ -65,7 +82,8 @@ export const SlotPicker = ({ turfId }: SlotPickerProps) => {
         <label className="text-sm font-medium text-navy-700 block mb-2">Select Date</label>
         <div className="flex space-x-2 overflow-x-auto pb-2 custom-scrollbar">
           {next7Days.map(dateStr => {
-            const dateObj = new Date(dateStr);
+            const [y, m, d] = dateStr.split('-');
+            const dateObj = new Date(parseInt(y), parseInt(m) - 1, parseInt(d));
             const isSelected = selectedDate === dateStr;
             return (
               <button
@@ -102,10 +120,11 @@ export const SlotPicker = ({ turfId }: SlotPickerProps) => {
               <div key={i} className="h-12 bg-navy-100 animate-pulse rounded-md"></div>
             ))}
           </div>
-        ) : slots.length > 0 ? (
+        ) : visibleSlots.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {slots.map(slot => {
-              const isAvailable = slot.status === 'AVAILABLE';
+            {visibleSlots.map(slot => {
+              const status = slot.status ? slot.status.toUpperCase() : '';
+              const isAvailable = status === 'AVAILABLE';
               const isSelected = selectedSlot?.id === slot.id;
               
               return (

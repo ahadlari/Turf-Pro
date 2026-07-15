@@ -1,4 +1,4 @@
-const { FirestoreRepository, db } = require('../../../infrastructure/database');
+const { FirestoreRepository, getFirestore } = require('../../../infrastructure/database');
 const { BusinessRuleError, NotFoundError, COLLECTIONS } = require('../../../shared');
 const { createModuleLogger } = require('../../../infrastructure/logger');
 
@@ -8,7 +8,7 @@ const favRepository = new FirestoreRepository(COLLECTIONS.FAVORITES);
 class FavoriteService {
   async addFavorite(customerId, turfId) {
     // Check if turf exists
-    const turfDoc = await db.collection(COLLECTIONS.TURFS).doc(turfId).get();
+    const turfDoc = await getFirestore().collection(COLLECTIONS.TURFS).doc(turfId).get();
     if (!turfDoc.exists) throw new NotFoundError('Turf not found');
 
     // Check if already favorited
@@ -21,7 +21,7 @@ class FavoriteService {
       throw new BusinessRuleError('Turf is already in your favorites.');
     }
 
-    const favRef = db.collection(COLLECTIONS.FAVORITES).doc();
+    const favRef = getFirestore().collection(COLLECTIONS.FAVORITES).doc();
     const favData = {
       id: favRef.id,
       customerId,
@@ -69,7 +69,7 @@ class FavoriteService {
     const enrichedFavorites = [];
     
     for (const chunk of chunks) {
-      const turfSnaps = await db.collection(COLLECTIONS.TURFS)
+      const turfSnaps = await getFirestore().collection(COLLECTIONS.TURFS)
         .where('id', 'in', chunk)
         .get();
         

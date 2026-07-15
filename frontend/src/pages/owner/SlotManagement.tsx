@@ -78,10 +78,11 @@ export const SlotManagement = () => {
   };
 
   const toggleSlotStatus = (slot: Slot) => {
-    if (slot.status === 'BOOKED' || slot.status === 'HELD') {
+    const currentStatus = slot.status ? slot.status.toUpperCase() : '';
+    if (currentStatus === 'BOOKED' || currentStatus === 'HELD' || currentStatus === 'HOLD') {
       return toast.error('Cannot modify booked or held slots');
     }
-    const newStatus = slot.status === 'AVAILABLE' ? 'BLOCKED' : 'AVAILABLE';
+    const newStatus = currentStatus === 'AVAILABLE' ? 'BLOCKED' : 'AVAILABLE';
     statusMutation.mutate({ slotId: slot.id, status: newStatus });
   };
 
@@ -181,18 +182,19 @@ export const SlotManagement = () => {
           ) : slots.length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {slots.map(slot => {
+                const status = slot.status ? slot.status.toUpperCase() : '';
                 let statusClasses = 'bg-white border-navy-200 text-navy-700 hover:border-primary-500';
-                if (slot.status === 'BOOKED') statusClasses = 'bg-red-50 border-red-200 text-red-700 opacity-70 cursor-not-allowed';
-                if (slot.status === 'BLOCKED') statusClasses = 'bg-gray-100 border-gray-300 text-gray-500 line-through';
-                if (slot.status === 'HELD') statusClasses = 'bg-yellow-50 border-yellow-200 text-yellow-700 opacity-70 cursor-not-allowed';
+                if (status === 'BOOKED') statusClasses = 'bg-red-50 border-red-200 text-red-700 opacity-70 cursor-not-allowed';
+                if (status === 'BLOCKED') statusClasses = 'bg-gray-100 border-gray-300 text-gray-500 line-through';
+                if (status === 'HELD' || status === 'HOLD') statusClasses = 'bg-yellow-50 border-yellow-200 text-yellow-700 opacity-70 cursor-not-allowed';
 
                 return (
                   <button
                     key={slot.id}
                     onClick={() => toggleSlotStatus(slot)}
-                    disabled={slot.status === 'BOOKED' || slot.status === 'HELD' || statusMutation.isPending}
+                    disabled={status === 'BOOKED' || status === 'HELD' || status === 'HOLD' || statusMutation.isPending}
                     className={`py-3 px-2 rounded-lg border flex flex-col items-center justify-center transition-all ${statusClasses}`}
-                    title={slot.status === 'AVAILABLE' ? 'Click to Block' : slot.status === 'BLOCKED' ? 'Click to Unblock' : ''}
+                    title={status === 'AVAILABLE' ? 'Click to Block' : status === 'BLOCKED' ? 'Click to Unblock' : ''}
                   >
                     <span className="font-semibold">{slot.startTime}</span>
                     <span className="text-xs mt-1 opacity-80">{formatCurrency(slot.price)}</span>

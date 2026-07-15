@@ -56,54 +56,35 @@ app.get('/api/v1/health', (req, res) => {
 });
 
 const registerRoutes = () => {
-  try {
-    app.use('/api/v1/auth', authRoutes);
-    app.use('/api/v1/users', userRoutes);
-    app.use('/api/v1/owners', ownerRoutes);
+  const safeRegister = (path, moduleRequirePath) => {
+    try {
+      const routes = require(moduleRequirePath);
+      app.use(path, routes);
+      logger.info(`Registered route ${path}`);
+    } catch (error) {
+      logger.warn(`Route ${path} not available: ${error.message}`);
+    }
+  };
 
-    const turfRoutes = require('./modules/turfs/routes/turf.routes');
-    app.use('/api/v1/turfs', turfRoutes);
+  app.use('/api/v1/auth', authRoutes);
+  app.use('/api/v1/users', userRoutes);
+  app.use('/api/v1/owners', ownerRoutes);
 
-    const slotRoutes = require('./modules/slots/routes/slot.routes');
-    app.use('/api/v1/slots', slotRoutes);
+  safeRegister('/api/v1/turfs', './modules/turfs/routes/turf.routes');
+  safeRegister('/api/v1/slots', './modules/slots/routes/slot.routes');
+  safeRegister('/api/v1/bookings', './modules/bookings/routes/booking.routes');
+  safeRegister('/api/v1/payments', './modules/payments/routes/payment.routes');
+  safeRegister('/api/v1/wallet', './modules/wallets/routes/wallet.routes'); // Fixed path
+  safeRegister('/api/v1/promotions', './modules/promotions/routes/promotion.routes');
+  safeRegister('/api/v1/notifications', './modules/notifications/routes/notification.routes');
+  safeRegister('/api/v1/reviews', './modules/reviews/routes/review.routes');
+  safeRegister('/api/v1/favorites', './modules/favorites/routes/favorite.routes');
+  safeRegister('/api/v1/support', './modules/support/routes/support.routes');
+  safeRegister('/api/v1/admin', './modules/admin/routes/admin.routes');
+  safeRegister('/api/v1/analytics', './modules/analytics/routes/analytics.routes');
+  safeRegister('/api/v1/settings', './modules/settings/routes/settings.routes');
 
-    const bookingRoutes = require('./modules/bookings/routes/booking.routes');
-    app.use('/api/v1/bookings', bookingRoutes);
-
-    const paymentRoutes = require('./modules/payments/routes/payment.routes');
-    app.use('/api/v1/payments', paymentRoutes);
-
-    const walletRoutes = require('./modules/wallet/routes/wallet.routes');
-    app.use('/api/v1/wallet', walletRoutes);
-
-    const promotionRoutes = require('./modules/promotions/routes/promotion.routes');
-    app.use('/api/v1/promotions', promotionRoutes);
-
-    const notificationRoutes = require('./modules/notifications/routes/notification.routes');
-    app.use('/api/v1/notifications', notificationRoutes);
-
-    const reviewRoutes = require('./modules/reviews/routes/review.routes');
-    app.use('/api/v1/reviews', reviewRoutes);
-
-    const favoriteRoutes = require('./modules/favorites/routes/favorite.routes');
-    app.use('/api/v1/favorites', favoriteRoutes);
-
-    const supportRoutes = require('./modules/support/routes/support.routes');
-    app.use('/api/v1/support', supportRoutes);
-
-    const adminRoutes = require('./modules/admin/routes/admin.routes');
-    app.use('/api/v1/admin', adminRoutes);
-
-    const analyticsRoutes = require('./modules/analytics/routes/analytics.routes');
-    app.use('/api/v1/analytics', analyticsRoutes);
-
-    const settingsRoutes = require('./modules/settings/routes/settings.routes');
-    app.use('/api/v1/settings', settingsRoutes);
-
-    logger.info('All module routes registered successfully.');
-  } catch (error) {
-    logger.warn(`Some module routes not yet available: ${error.message}`);
-  }
+  logger.info('Module routes registration completed.');
 };
 
 registerRoutes();

@@ -2,12 +2,11 @@ const { getFirestore, Timestamp } = require('../infrastructure/database');
 const { COLLECTIONS, BUSINESS_ID_PREFIX } = require('./constants');
 
 const generateBusinessId = async (prefix) => {
-  const db = getFirestore();
   const year = new Date().getFullYear();
   const counterKey = `${prefix}-${year}`;
-  const counterRef = db.collection(COLLECTIONS.ID_COUNTERS).doc(counterKey);
+  const counterRef = getFirestore().collection(COLLECTIONS.ID_COUNTERS).doc(counterKey);
 
-  const newValue = await db.runTransaction(async (transaction) => {
+  const newValue = await getFirestore().runTransaction(async (transaction) => {
     const counterDoc = await transaction.get(counterRef);
 
     let currentValue = 0;

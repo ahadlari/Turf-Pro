@@ -51,7 +51,7 @@ async function makeAdmin() {
     console.log(`✅ Found Firebase User: ${firebaseUser.uid}`);
 
     // Find user in Firestore 'users' collection
-    const usersRef = db.collection('users');
+    const usersRef = getFirestore().collection('users');
     const snapshot = await usersRef.where('authUid', '==', firebaseUser.uid).get();
 
     if (snapshot.empty) {

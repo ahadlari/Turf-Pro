@@ -1,4 +1,4 @@
-const { FirestoreRepository, db } = require('../../../infrastructure/database');
+const { FirestoreRepository, getFirestore } = require('../../../infrastructure/database');
 const { BusinessRuleError, NotFoundError, AuthorizationError, COLLECTIONS } = require('../../../shared');
 const { createModuleLogger } = require('../../../infrastructure/logger');
 
@@ -34,7 +34,7 @@ class PromotionService {
     }
 
     // 3. Create Promotion
-    const promoRef = db.collection(COLLECTIONS.PROMOTIONS).doc();
+    const promoRef = getFirestore().collection(COLLECTIONS.PROMOTIONS).doc();
     const promoData = {
       id: promoRef.id,
       code: data.code,
@@ -113,8 +113,8 @@ class PromotionService {
   }
 
   async incrementUsage(promoId) {
-    return await db.runTransaction(async (transaction) => {
-      const promoRef = db.collection(COLLECTIONS.PROMOTIONS).doc(promoId);
+    return await getFirestore().runTransaction(async (transaction) => {
+      const promoRef = getFirestore().collection(COLLECTIONS.PROMOTIONS).doc(promoId);
       const promoDoc = await transaction.get(promoRef);
       if (!promoDoc.exists) return null;
       

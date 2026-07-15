@@ -1,7 +1,7 @@
 const crypto = require('crypto');
-const { razorpay } = require('../../../config');
+const { getRazorpayInstance } = require('../../../config');
 const { env } = require('../../../config');
-const { FirestoreRepository, db } = require('../../../infrastructure/database');
+const { FirestoreRepository, getFirestore } = require('../../../infrastructure/database');
 const { 
   NotFoundError, 
   BusinessRuleError, 
@@ -11,6 +11,7 @@ const {
   PAYMENT_STATUS 
 } = require('../../../shared');
 const { createModuleLogger } = require('../../../infrastructure/logger');
+const promotionService = require('../../promotions/services/promotion.service');
 
 const logger = createModuleLogger('PaymentService');
 const bookingRepository = new FirestoreRepository(COLLECTIONS.BOOKINGS);
@@ -40,6 +41,8 @@ class PaymentService {
     };
 
     try {
+      const razorpay = getRazorpayInstance();
+      if (!razorpay) throw new Error('Razorpay is not configured');
       const order = await razorpay.orders.create(options);
       logger.info(`Razorpay order created for booking ${bookingId}`);
       return order;
@@ -68,6 +71,8 @@ class PaymentService {
     // we'll fetch the order details from Razorpay to get the bookingId from notes.
     let razorpayOrder;
     try {
+      const razorpay = getRazorpayInstance();
+      if (!razorpay) throw new Error('Razorpay is not configured');
       razorpayOrder = await razorpay.orders.fetch(razorpay_order_id);
     } catch (error) {
       logger.error('Error fetching Razorpay order details:', error);
@@ -78,8 +83,8 @@ class PaymentService {
     if (!bookingId) throw new BusinessRuleError('Booking ID missing from Razorpay order notes.');
 
     // 3. Atomically update Booking, Slot, and create Payment record
-    return await db.runTransaction(async (transaction) => {
-      const bookingRef = db.collection(COLLECTIONS.BOOKINGS).doc(bookingId);
+    return await getFirestore().runTransaction(async (transaction) => {
+      const bookingRef = getFirestore().collection(COLLECTIONS.BOOKINGS).doc(bookingId);
       const bookingDoc = await transaction.get(bookingRef);
       
       if (!bookingDoc.exists) throw new NotFoundError('Booking not found');
@@ -100,14 +105,14 @@ class PaymentService {
       });
 
       // Update Slot
-      const slotRef = db.collection(COLLECTIONS.SLOTS).doc(booking.slotId);
+      const slotRef = getFirestore().collection(COLLECTIONS.SLOTS).doc(booking.slotId);
       transaction.update(slotRef, {
         status: SLOT_STATUS.BOOKED,
         updatedAt: new Date(),
       });
 
       // Create Payment Record
-      const paymentRef = db.collection(COLLECTIONS.PAYMENTS).doc();
+      const paymentRef = getFirestore().collection(COLLECTIONS.PAYMENTS).doc();
       const paymentData = {
         id: paymentRef.id,
         bookingId,
@@ -126,6 +131,78 @@ class PaymentService {
 
       logger.info(`Payment verified and booking ${bookingId} confirmed.`);
       return { ...booking, status: BOOKING_STATUS.CONFIRMED };
+    });
+  }
+  async confirmFreeBooking(customerId, bookingId, promoCode) {
+    const booking = await bookingRepository.findById(bookingId);
+    if (!booking) throw new NotFoundError('Booking not found');
+    if (booking.customerId !== customerId) throw new NotFoundError('Booking not found');
+    
+    if (booking.status !== BOOKING_STATUS.PENDING) {
+      throw new BusinessRuleError(`Cannot confirm booking with status: ${booking.status}`);
+    }
+
+    // 1. Validate promo code
+    const promo = await promotionService.validatePromotion(promoCode, booking.turfId);
+    
+    // 2. Check if discount is 100%
+    if (promo.discountPercentage !== 100) {
+      throw new BusinessRuleError('This endpoint is only for 100% free bookings.');
+    }
+
+    return await getFirestore().runTransaction(async (transaction) => {
+      // Get fresh booking
+      const bookingRef = getFirestore().collection(COLLECTIONS.BOOKINGS).doc(bookingId);
+      const bookingDoc = await transaction.get(bookingRef);
+      if (!bookingDoc.exists) throw new NotFoundError('Booking not found');
+      
+      const currentBooking = bookingDoc.data();
+      if (currentBooking.status !== BOOKING_STATUS.PENDING) {
+        throw new BusinessRuleError('Booking is no longer pending.');
+      }
+
+      // Update Booking
+      transaction.update(bookingRef, {
+        status: BOOKING_STATUS.CONFIRMED,
+        paymentStatus: PAYMENT_STATUS.COMPLETED,
+        updatedAt: new Date(),
+        promoCodeApplied: promoCode,
+        discountPercentage: promo.discountPercentage
+      });
+
+      // Update Slot
+      const slotRef = getFirestore().collection(COLLECTIONS.SLOTS).doc(currentBooking.slotId);
+      transaction.update(slotRef, {
+        status: SLOT_STATUS.BOOKED,
+        updatedAt: new Date(),
+      });
+
+      // Create Payment Record for 0 amount
+      const paymentRef = getFirestore().collection(COLLECTIONS.PAYMENTS).doc();
+      const paymentData = {
+        id: paymentRef.id,
+        bookingId: bookingId,
+        customerId: customerId,
+        ownerId: currentBooking.ownerId,
+        turfId: currentBooking.turfId,
+        amount: 0,
+        currency: 'INR',
+        status: PAYMENT_STATUS.COMPLETED,
+        gateway: 'FreePromo',
+        paymentMethod: 'PromoCode',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
+      transaction.set(paymentRef, paymentData);
+
+      // We cannot easily increment usage inside this transaction without fetching promoRef,
+      // But we can do it after transaction.
+      return { ...currentBooking, status: BOOKING_STATUS.CONFIRMED };
+    }).then(async (result) => {
+      // Increment usage count of promo code
+      await promotionService.incrementUsage(promo.id);
+      logger.info(`Free Booking ${bookingId} confirmed with promo ${promoCode}`);
+      return result;
     });
   }
 }

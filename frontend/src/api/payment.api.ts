@@ -30,4 +30,11 @@ export const paymentApi = {
   }): Promise<ApiResponse<Booking>> => {
     return apiClient.post(`${BASE_PATH}/verify`, data);
   },
+
+  confirmFreeBooking: async (data: {
+    bookingId: string;
+    promoCode: string;
+  }): Promise<ApiResponse<Booking>> => {
+    return apiClient.post(`${BASE_PATH}/confirm-free`, data);
+  },
 };

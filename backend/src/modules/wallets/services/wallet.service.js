@@ -1,4 +1,4 @@
-const { FirestoreRepository, db } = require('../../../infrastructure/database');
+const { FirestoreRepository, getFirestore } = require('../../../infrastructure/database');
 const { BusinessRuleError, COLLECTIONS } = require('../../../shared');
 const { createModuleLogger } = require('../../../infrastructure/logger');
 
@@ -12,7 +12,7 @@ class WalletService {
     if (wallets.length > 0) return wallets[0];
 
     // Lazy creation if not exists
-    const walletRef = db.collection(COLLECTIONS.WALLETS).doc();
+    const walletRef = getFirestore().collection(COLLECTIONS.WALLETS).doc();
     const walletData = {
       id: walletRef.id,
       userId,
@@ -36,9 +36,9 @@ class WalletService {
   async credit(userId, amount, description, referenceId = null) {
     if (amount <= 0) throw new BusinessRuleError('Credit amount must be positive');
 
-    return await db.runTransaction(async (transaction) => {
+    return await getFirestore().runTransaction(async (transaction) => {
       const wallet = await this.getOrCreateWallet(userId);
-      const walletRef = db.collection(COLLECTIONS.WALLETS).doc(wallet.id);
+      const walletRef = getFirestore().collection(COLLECTIONS.WALLETS).doc(wallet.id);
       
       const newBalance = wallet.balance + amount;
 
@@ -47,7 +47,7 @@ class WalletService {
         updatedAt: new Date(),
       });
 
-      const txnRef = db.collection(COLLECTIONS.WALLET_TRANSACTIONS).doc();
+      const txnRef = getFirestore().collection(COLLECTIONS.WALLET_TRANSACTIONS).doc();
       const txnData = {
         id: txnRef.id,
         walletId: wallet.id,
@@ -69,9 +69,9 @@ class WalletService {
   async debit(userId, amount, description, referenceId = null) {
     if (amount <= 0) throw new BusinessRuleError('Debit amount must be positive');
 
-    return await db.runTransaction(async (transaction) => {
+    return await getFirestore().runTransaction(async (transaction) => {
       const wallet = await this.getOrCreateWallet(userId);
-      const walletRef = db.collection(COLLECTIONS.WALLETS).doc(wallet.id);
+      const walletRef = getFirestore().collection(COLLECTIONS.WALLETS).doc(wallet.id);
       
       if (wallet.balance < amount) {
         throw new BusinessRuleError('Insufficient wallet balance');
@@ -84,7 +84,7 @@ class WalletService {
         updatedAt: new Date(),
       });
 
-      const txnRef = db.collection(COLLECTIONS.WALLET_TRANSACTIONS).doc();
+      const txnRef = getFirestore().collection(COLLECTIONS.WALLET_TRANSACTIONS).doc();
       const txnData = {
         id: txnRef.id,
         walletId: wallet.id,

@@ -7,7 +7,7 @@ const { validateBody, authenticate, authorize } = require('../../../middleware')
 const { ROLES } = require('../../../shared');
 
 // All routes require SUPERADMIN access
-router.use(authenticate, authorize(ROLES.SUPERADMIN));
+router.use(authenticate, authorize(ROLES.ADMIN));
 
 router.get('/analytics', adminController.getAnalytics);
 

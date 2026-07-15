@@ -29,6 +29,23 @@ const turfCreateSchema = z.object({
   rules: z.array(z.string()).optional(),
   basePricePerHour: z.number().positive(),
   isActive: z.boolean().default(true),
+  
+  // New Fields
+  sportTypes: z.array(z.string()).optional(),
+  turfType: z.string().optional(),
+  groundSize: z.string().optional(),
+  numberOfPlayers: z.string().optional(),
+  amenities: z.object({
+    parking: z.boolean().optional(),
+    washroom: z.boolean().optional(),
+    lighting: z.boolean().optional(),
+    drinkingWater: z.boolean().optional(),
+    changingRoom: z.boolean().optional()
+  }).optional(),
+  workingDays: z.array(z.string()).optional(),
+  openingTime: z.string().optional(),
+  closingTime: z.string().optional(),
+  contactNumber: z.string().optional(),
 });
 
 const turfUpdateSchema = turfCreateSchema.partial();

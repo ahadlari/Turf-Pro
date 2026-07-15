@@ -4,7 +4,8 @@ const router = express.Router();
 const paymentController = require('../controllers/payment.controller');
 const { 
   createOrderSchema, 
-  verifyPaymentSchema 
+  verifyPaymentSchema,
+  confirmFreeSchema
 } = require('../validators/payment.validator');
 const { validateBody, authenticate, authorize } = require('../../../middleware');
 const { ROLES } = require('../../../shared');
@@ -24,6 +25,14 @@ router.post(
   authorize(ROLES.CUSTOMER),
   validateBody(verifyPaymentSchema),
   paymentController.verifyPayment
+);
+
+router.post(
+  '/confirm-free',
+  authenticate,
+  authorize(ROLES.CUSTOMER),
+  validateBody(confirmFreeSchema),
+  paymentController.confirmFreeBooking
 );
 
 module.exports = router;

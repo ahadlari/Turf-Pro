@@ -20,7 +20,18 @@ const verifyPayment = async (req, res, next) => {
   }
 };
 
+const confirmFreeBooking = async (req, res, next) => {
+  try {
+    const { bookingId, promoCode } = req.body;
+    const booking = await paymentService.confirmFreeBooking(req.user.id, bookingId, promoCode);
+    return sendSuccess(res, booking, 'Free booking confirmed successfully.');
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   createOrder,
   verifyPayment,
+  confirmFreeBooking,
 };

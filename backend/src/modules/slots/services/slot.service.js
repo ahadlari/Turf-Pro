@@ -1,4 +1,4 @@
-const { FirestoreRepository, db } = require('../../../infrastructure/database');
+const { FirestoreRepository, getFirestore } = require('../../../infrastructure/database');
 const { NotFoundError, AuthorizationError, BusinessRuleError, COLLECTIONS, SLOT_STATUS } = require('../../../shared');
 const { createModuleLogger } = require('../../../infrastructure/logger');
 
@@ -20,6 +20,7 @@ class SlotService {
   // This is a simplified slot generator. In a real application, you'd handle edge cases 
   // around overlapping slots, existing slots, timezones, etc.
   async generateSlots(ownerId, { turfId, startDate, endDate, startTime, endTime, durationMinutes, priceMultiplier }) {
+    const db = getFirestore();
     const turf = await this._verifyTurfOwnership(ownerId, turfId);
     
     const start = new Date(startDate);
@@ -33,7 +34,20 @@ class SlotService {
     const finalPrice = Math.round(basePrice * priceMultiplier * (durationMinutes / 60));
 
     const generatedSlots = [];
-    const batch = db.batch();
+    const batch = getFirestore().batch();
+
+    // Find and delete existing AVAILABLE slots in this date range to prevent duplicates
+    const existingSlots = await slotRepository.findMany([
+      { field: 'turfId', operator: '==', value: turfId },
+      { field: 'date', operator: '>=', value: startDate },
+      { field: 'date', operator: '<=', value: endDate }
+    ]);
+
+    existingSlots.forEach(slot => {
+      if (slot.status === SLOT_STATUS.AVAILABLE) {
+        batch.delete(getFirestore().collection(COLLECTIONS.SLOTS).doc(slot.id));
+      }
+    });
     
     // Iterate through dates
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
@@ -55,7 +69,7 @@ class SlotService {
         const slotTimeEnd = `${eHour}:${eMin}`;
 
         // Create document reference
-        const slotRef = db.collection(COLLECTIONS.SLOTS).doc();
+        const slotRef = getFirestore().collection(COLLECTIONS.SLOTS).doc();
         
         const slotData = {
           id: slotRef.id,
@@ -133,10 +147,11 @@ class SlotService {
 
   // Used by Booking engine to temporarily hold a slot during payment
   async holdSlotForBooking(slotId, customerId) {
+    const db = getFirestore();
     // This requires a Firestore transaction in a real implementation
     // to prevent race conditions when two users click book at exact same time.
-    return await db.runTransaction(async (transaction) => {
-      const slotRef = db.collection(COLLECTIONS.SLOTS).doc(slotId);
+    return await getFirestore().runTransaction(async (transaction) => {
+      const slotRef = getFirestore().collection(COLLECTIONS.SLOTS).doc(slotId);
       const slotDoc = await transaction.get(slotRef);
       
       if (!slotDoc.exists) throw new NotFoundError('Slot not found');
